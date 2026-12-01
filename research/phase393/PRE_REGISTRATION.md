@@ -1,0 +1,11 @@
+# Phase393 pre-registration — direct thin-radius collision at 288
+
+2026-12-01 · Research-only stack on exact Phase364 head c86f31b24296d36ad921079690702238daf21530 (#275), not public main.
+
+Object: unchanged original integer trace Gram of Q=ellipsePairs D (thinRadius D), R=floor(D/4), S=J=floor(R/25), ordinary Z jets at fixed W, original trace weights and comparisonScale=R^2*S. Preserve the Phase331 complete coprime row-factor budget; no Phase392 column weight, new prime or mixed binary gain.
+
+Prediction: uniform bounds at D>=288^4: lower 0.999997 log D - 5.7103 plus exactly the existing Phase331 binary and horizontal terms and rounding debts; upper 0.8 log D - 0.9899 by directly evaluating the normalized Ender-B expression at thinRadius (no padded-to-thin saving), then the existing generic tight radial correction 23/2000. Both must concern the same positive original Gram. Scalar log288 lower 5.6629, log2 lower .6931, rounding debts <=.00001 and .000001 should give positive exact rational margin; the proposed affine envelopes at 287^4 should fail to separate.
+
+Proof plan: use the existing general aspect-ratio lemma at K=250001/10000 with actual floor guards, a sharp log R interval log D-1.3863<=log R<=log D-1.3862, direct thinRadius<=440001/1000000 * D^(3/4), log factor <=-.8209, R>=70*D^(3/4), log D/R<=1/1000000, and a cardinality-only upper 4D via the original ellipse. Endpoint/count errors <=51/100000 and 3/1000000. Reuse thin positivity at 14^4, generic tight radial lemma, same class-number inertness and field chart return. Never apply the 301-domain inequality with weaker hypotheses. No classification shortcut.
+
+Controls: exact rational odd-power log enclosures with independent BigInt implementation; exact affine margin and 287 negative control; source radius/count/rounding checks, pinned source review. Kill if any coefficient fails, row/column budget changes, source support changes, or any Lean proof fails. A new draft is H as a formal claim until exact-head Lean root, source/axiom/negative controls and independent review #50. No CI dispatch, no toolchain change, no public theorem promotion. Phase392 remains an orthogonal unformalized arithmetic gain rather than a necessary premise.
