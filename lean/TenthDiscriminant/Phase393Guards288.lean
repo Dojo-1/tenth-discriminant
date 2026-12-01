@@ -45,15 +45,12 @@ theorem log_thin_factor :
       (8209/10000) (8211/10000) = true := by
     norm_num [checkPositiveLogBounds, binaryLogLowerRat,
       binaryLogUpperRat, oddLogPrefixRat, oddLogRemainderRat, Finset.sum_range_succ]
-  have h := (checkPositiveLogBounds_sound 8 (1000000/440001) 1
-      (8209/10000) (8211/10000) hc).1
-  have hh : (8209/10000 : Real) ≤ Real.log (1000000/440001 : Real) := by
-    exact_mod_cast h
-  rw [Real.log_div (by norm_num : (1000000 : Real) ≠ 0)
-      (by norm_num : (440001 : Real) ≠ 0)] at hh
-  rw [Real.log_div (by norm_num : (440001 : Real) ≠ 0)
-      (by norm_num : (1000000 : Real) ≠ 0)]
-  linarith
+  have h := checkPositiveLogBounds_sound 8 (1000000/440001) 1
+      (8209/10000) (8211/10000) hc
+  push_cast at h
+  have he : (440001/1000000 : Real) = (1000000/440001 : Real)⁻¹ := by norm_num
+  rw [he, Real.log_inv]
+  linarith [h.1]
 
 theorem log_floor_from_288 (D : Nat) (hD : (288 : Nat)^4 ≤ D) :
     (226516/10000 : Real) ≤ Real.log (D : Real) := by
