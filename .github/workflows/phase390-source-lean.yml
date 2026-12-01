@@ -48,9 +48,11 @@ jobs:
         run: |
           cat >/tmp/phase390-axioms.lean <<'LEAN'
           import TenthDiscriminant.Phase390FullJetMaximalChart
+          import TenthDiscriminant.Phase359Field302Candidate
           #check TenthDiscriminant.Phase390.full_original_gram_eq_same_samples_maximal_chart
           #print axioms TenthDiscriminant.Phase390.full_original_gram_eq_same_samples_maximal_chart
           #check TenthDiscriminant.Threshold302.totallyComplex_degree_two_classNumber_one_discriminant_bound_302
+          #print axioms TenthDiscriminant.Threshold302.totallyComplex_degree_two_classNumber_one_discriminant_bound_302
           LEAN
           set -o pipefail
           lake env lean /tmp/phase390-axioms.lean 2>&1 | tee /tmp/phase390-axioms.log
