@@ -1,6 +1,8 @@
 # Start here — current Tenth Discriminant research state
 
-**Latest checked research status — 20 November 2026, post Phase360:** [Updated formal and semantic evidence map](research/ROUND_20261120_PHASE360_362_HOUSEKEEPING.md). Public main keeps the Lean-encoded strict **322⁴** actual-field theorem (#126). The **302⁴** same original integer-Gram upper and lower, scalar separation and actual-field theorem were verified on one unified Lean source/root at #268 and merged into a research parent, not into main. The **301⁴** source-exact sharper radius and conditional scalar contradiction (#270) are checked and research-merged. A complete **301⁴** original-Gram analytic upper (#272) is open pending exact-head Lean; its corresponding arithmetic lower and actual-field theorem remain unclaimed. E30/E31 conductor kernel controls (#234) were research-merged and their parallel finite ZMod module is in source-clean #271. Historical data below is not the publication authority. Independent source-to-field review in [issue #50](https://github.com/Dojo-1/tenth-discriminant/issues/50) remains open.
+**Latest research status — 1 December 2026, Phase392:** Public main retains the Lean-encoded **322⁴ determinant-route field theorem** ([#126](https://github.com/Dojo-1/tenth-discriminant/pull/126)); **302⁴** is integrated in research ([#268](https://github.com/Dojo-1/tenth-discriminant/pull/268)); the **301⁴ actual-field declaration** in draft [#275](https://github.com/Dojo-1/tenth-discriminant/pull/275) passed full-root, source and permitted-axiom audit on the tested synthetic merge ([run 44719166666](https://github.com/Dojo-1/tenth-discriminant/actions/runs/44719166666)), which has identical files to the recorded head. The **300⁴ target** is a new paper-level conditional scalar collision using an extra same-Gram column-filtration budget; it is not a Lean-checked field theorem. No independent review or new classification is claimed. [Phase392 evidence and derivation](research/ROUND_20261201_PHASE392_HOUSEKEEPING_AND_COLUMN_FILTRATION.md); [independent review #50](https://github.com/Dojo-1/tenth-discriminant/issues/50) remains open.
+
+**Housekeeping:** [#271](https://github.com/Dojo-1/tenth-discriminant/pull/271) merged into its E29 research parent after the complete observed root audit; historical duplicate #233 closed with provenance retained. Phase390 audit-harness missing import repaired at 6611123, not rerun. [Exact Phase392 controls](research/phase392/exact_controls.js) passed in the research session; no new Lean/CI execution is implied.
 
 **Chronology rule:** historical panels below preserve what was believed and checked at their dates. They are not current public proof endorsements or permission to reuse a stronger theorem at a weaker domain.
 
@@ -9,7 +11,7 @@
 
 **Canonical branch: [main](https://github.com/Dojo-1/tenth-discriminant/tree/main).** This is the sole publication and reader entry point. Old PRs and commits are evidence provenance, not competing versions readers must follow. The register below separates *integrated mathematics*, *bounded experiments*, *proposed improvements*, and *independent review*.
 
-## What a reader can currently rely on
+## Historical evidence register — 3 November snapshot and subsequent dated additions
 
 **Mainline formal field theorem [P relative to encoded definitions and standard axioms] — 3 November 2026.** [Phase195 PR #116](https://github.com/Dojo-1/tenth-discriminant/pull/116) merged at [1d74a750](https://github.com/Dojo-1/tenth-discriminant/commit/1d74a7506506feb350ac771329f372e2f4b089bd) with the declaration [Threshold328.totallyComplex_degree_two_classNumber_one_discriminant_bound_328](lean/TenthDiscriminant/ActualField328.lean):
 
