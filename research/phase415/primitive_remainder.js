@@ -52,12 +52,13 @@ function primitiveLift415(){
  function crtResidues(ps){let x=3n,M=8n;for(const p of ps){if(p===2)continue;let r=BigInt(Array.from({length:p},(_,i)=>i).filter(i=>i&&chi(-i,p)===-1)[Number(rand(BigInt((p-1)/2)))]);let P=BigInt(p),k=0n;while((x+M*k)%P!==r)k++;x+=M*k;M*=P;}return[x,M]}
  function isqrt(x){if(x<2n)return x;let r=1n<<BigInt(Math.ceil(x.toString(2).length/2));while(true){let q=(r+x/r)/2n;if(q>=r)return r;r=q}}
  function testNorm(d,a,b){let m=(d+1n)/4n,n=a*a+a*b+m*b*b;check(bgcd(a,b)===1n&&n>1n&&n<m*m,"actual primitive window");return{n,reject:!mr(n,2n)}}
- let large=[],attempts=0;
+ let large=[],attempts=0,seen=new Set();
  for(const [bits,prefixMax] of [[34,13],[44,29],[60,41]]){
   const lo=1n<<BigInt(bits),hi=lo*2n,ps=primes.filter(p=>p<=prefixMax),next=primes.filter(p=>p>prefixMax).slice(0,8);
   const c={bits,prefixMax,fields:0,attempts:0,baselineReject:0,boundaryReject:0,movingReject:0,boundaryOnly:0,movingOnly:0,bothNormMiss:0,baselineProbes:0,boundaryProbes:0,movingProbes:0,boundaryMult:0,movingMult:0,example:null};
   while(c.fields<256&&c.attempts<50000){c.attempts++;attempts++;let[x,M]=crtResidues(ps);let k0=(lo-x+M-1n)/M,k1=(hi-1n-x)/M;if(k1<k0)continue;let d=x+M*(k0+rand(k1-k0+1n));check(d>=lo&&d<hi&&d%8n===3n&&ps.filter(p=>p!==2).every(p=>residueOK(d,p)),"CRT source");
    if(![2n,3n,5n,7n,11n].every(a=>mr(d,a)))continue;
+   if(seen.has(String(d)))continue;seen.add(String(d));
    c.fields++;
    let br=false,er=false,mrj=false;
    for(const p of next){c.baselineProbes++;if(!residueOK(d,p)){br=true;break}}
