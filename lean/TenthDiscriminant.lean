@@ -414,3 +414,6 @@ import TenthDiscriminant.Phase406JointColumnReplacement
 import TenthDiscriminant.Phase407IntegralCoefficientFiltration
 
 import TenthDiscriminant.Phase407FoldedColumnTransport
+
+-- Phase408: exact folded selection cost
+import TenthDiscriminant.Phase408ExactSelection
