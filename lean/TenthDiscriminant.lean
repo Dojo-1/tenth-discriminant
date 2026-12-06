@@ -401,3 +401,6 @@ import TenthDiscriminant.E41ComplexSourceSignObserver
 -- Phase402 integration: E40_jet_clocks
 import TenthDiscriminant.E37GeneralIntegralGramCertificate
 import TenthDiscriminant.E40ThreeClockOriginalGram
+
+-- Phase402 integration: E41_conductor_kernel
+import TenthDiscriminant.E41UniversalKernelTransition
