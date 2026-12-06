@@ -371,3 +371,6 @@ import TenthDiscriminant.Phase388SchwarzReflection
 
 -- Phase402 integration: finite653
 import TenthDiscriminant.Phase381Finite653
+
+-- Phase402 integration: finite199
+import TenthDiscriminant.Phase383TwoOddPrimes
