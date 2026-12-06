@@ -35,7 +35,7 @@ theorem det_rect_product_expansion (A : Matrix ι κ Int)
         ∑ f : ι → κ, ∑ σ : Perm ι,
           ε σ * ∏ i : ι, A (σ i) (f i) * C (f i) i := by
             simp only [Matrix.det_apply', Matrix.mul_apply, prod_univ_sum,
-              mul_sum, Fintype.piFinset_univ]
+              mul_sum, Fintype.piFinset_univ, Int.cast_id]
             rw [Finset.sum_comm]
     _ = _ := by
       apply Finset.sum_congr rfl
@@ -43,7 +43,7 @@ theorem det_rect_product_expansion (A : Matrix ι κ Int)
       rw [Matrix.det_apply', Finset.sum_mul]
       apply Finset.sum_congr rfl
       intro σ hσ
-      simp only [selection, Finset.prod_mul_distrib]
+      simp only [selection, Finset.prod_mul_distrib, Int.cast_id]
       ring
 
 /-- Repeated selections contribute zero; no independence is inferred from
