@@ -110,7 +110,7 @@ theorem budget_binary_shift (z : A) (hz : (2 : A) ∣ z^4-z^2) :
   · have hh : j=0 ∨ j=1 := by omega
     rcases hh with h|h
     · subst j
-      norm_num only [Nat.reduceDiv, Nat.sub_zero, pow_one]
+      change (2 : A) ∣ (taylor z (X^4-X^2)).coeff 0
       rw [taylor_coeff_zero]
       simpa using hz
     · subst j
@@ -120,8 +120,8 @@ theorem budget_binary_shift (z : A) (hz : (2 : A) ∣ z^4-z^2) :
         change (((taylor z X)^4)-((taylor z X)^2)).coeff 1 = _
         rw [taylor_X,coeff_sub,coeff_X_add_C_pow,coeff_X_add_C_pow]
         norm_num <;> ring
+      change (2 : A) ∣ (taylor z (X^4-X^2)).coeff 1
       rw [hcoeff]
-      norm_num only [Nat.reduceDiv, Nat.sub_zero, pow_one]
       exact ⟨2*z^3-z,by ring⟩
 
 end Filter
@@ -164,7 +164,7 @@ theorem ordinary_from_budget (p k j : Nat) [Fact p.Prime]
   have he : (derivative^[j] P).eval z =
       (j.factorial : A)*(taylor z P).coeff j := by
     rw [← factorial_smul_hasseDeriv,taylor_coeff]
-    simp [nsmul_eq_mul]
+    simp [LinearMap.smul_apply,eval_smul,nsmul_eq_mul]
   obtain ⟨u,hu⟩ := factorial_fiveWeight_dvd p j
   obtain ⟨v,hv⟩ := h j
   have hk : k+fiveWeight p j ≤ j/p+fiveWeight p j+(k-j/p) := by omega

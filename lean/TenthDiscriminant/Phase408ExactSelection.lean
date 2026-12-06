@@ -31,7 +31,8 @@ theorem layer_deficit_twice (J P q : Nat) (hP : 0 < P)
   have hpoint : ∀ j ∈ Finset.range (q*P), j/P ≤ q := by
     intro j hj
     have hj' := Finset.mem_range.mp hj
-    exact Nat.div_le_of_le_mul (by omega : j ≤ q*P)
+    apply Nat.div_le_of_le_mul
+    simpa only [Nat.mul_comm] using hj'.le
   have he : (∑ j ∈ Finset.range (q*P), q-j/P) =
       q*P*q-floorSum (q*P) P := by
     rw [Finset.sum_tsub_distrib _ hpoint]
@@ -72,7 +73,7 @@ theorem layer_floorSum_le_selection {κ : Type*} [Fintype κ] [DecidableEq κ]
         C*(q*P) = B*q := by dsimp [B]; ring
         _ ≤ n := by omega
         _ ≤ C*J := hcap
-    exact (Nat.le_of_mul_le_mul_left hh hC)
+    exact (Nat.mul_le_mul_left hC).mp hh
   have hdual := injection_threshold_bound n
     (fun c : Fin J × κ => c.1.val/P) q f hf
   have hsum : (∑ c : Fin J × κ, q-c.1.val/P) =
@@ -143,10 +144,7 @@ theorem binary_original_selection_dvd (D rho J R S : Nat)
     (fun f hf => selectionCost_le_folded_selection
       D rho J (R*S) 2 hD (by decide) hC hcap f hf)
   rw [binaryNullBidirectionalBasisExponent_sum] at h
-  convert h using 1
-  unfold Phase331.jointBinaryGramExponent
-  congr 1
-  ring
+  simpa only [Phase331.jointBinaryGramExponent, Nat.mul_add, Nat.add_assoc] using h
 
 /-- The selected odd prime receives a replacement row-plus-column
 exponent on the original Gram. -/
