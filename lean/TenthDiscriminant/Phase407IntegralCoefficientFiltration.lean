@@ -149,8 +149,7 @@ theorem factorial_fiveWeight_dvd (p j : Nat) [Fact p.Prime] :
   have hsum : (∑ e ∈ Finset.Ico 1 7, j/p^e) =
       j/p+fiveWeight p j := by
     have hI : Finset.Ico 1 7 = insert 1 (Finset.Ico 2 7) := by decide
-    rw [hI,Finset.sum_insert (by decide),pow_one]
-    rfl
+    simp only [fiveWeight,hI,Finset.sum_insert (by decide : 1 ∉ Finset.Ico 2 7),pow_one]
   rw [← hsum]
   exact Finset.sum_le_sum_of_subset_of_nonneg hs (fun _ _ _ => Nat.zero_le _)
 

@@ -131,8 +131,9 @@ theorem folded_row_action (Q : Finset (Int × Int)) (D J R S : Nat)
     (U * rawFoldEvaluation Q D J R S) i c =
       foldRead D c.2 (zsqrtdJetTransform U
         (rectangularCanonicalJet D R S) i (foldSample c.2) c.1.val) := by
-  simp [Matrix.mul_apply,rawFoldEvaluation,zsqrtdJetTransform,
-    map_sum,map_zsmul,zsmul_eq_mul]
+  simp only [Matrix.mul_apply,rawFoldEvaluation,zsqrtdJetTransform]
+  rw [map_sum]
+  simp_rw [map_zsmul,zsmul_eq_mul]
 
 /-- Every retained ACTUAL column pays its joint exponent. No global
 quotient is chosen until after folding the old source. -/
@@ -191,7 +192,9 @@ theorem weightedGram_double_metric (A : Matrix ι κ Int) (b : κ → Int)
   ext i l
   unfold weightedGram
   simp only [Matrix.diagonal_mul]
-  rw [Matrix.mul_apply,Matrix.mul_apply]
+  rw [Matrix.mul_apply]
+  simp only [Matrix.mul_diagonal,Matrix.transpose_apply]
+  rw [Matrix.mul_apply]
   simp only [Matrix.mul_diagonal,Matrix.transpose_apply,Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro c hc
