@@ -1,0 +1,89 @@
+{
+  "scope": "exact bounded ideal/form coefficients and square inversion; conditional prime-window witnesses on CRT probable-prime-screened candidates; MR failure only certifies composite; no uniform endpoint or independent novelty claim",
+  "counts": {
+    "fields": 303,
+    "forms": 2939,
+    "allCoefficients": 77568,
+    "primitiveCoefficients": 77568,
+    "squareMobius": 77568,
+    "squareReconstruction": 77568,
+    "oneClassFields": 7,
+    "primeWindowCoefficients": 2119,
+    "primeWindowPrimitiveNorms": 373,
+    "strictBoundary": 6,
+    "nonprimitiveNegative": 5
+  },
+  "N": 256,
+  "large": [
+    {
+      "bits": 34,
+      "prefixMax": 13,
+      "fields": 256,
+      "attempts": 1140,
+      "baselineReject": 255,
+      "boundaryReject": 256,
+      "movingReject": 256,
+      "boundaryOnly": 1,
+      "movingOnly": 1,
+      "bothNormMiss": 0,
+      "baselineProbes": 547,
+      "boundaryProbes": 341,
+      "movingProbes": 337,
+      "boundaryMult": 16131,
+      "movingMult": 16863,
+      "example": {
+        "d": "22677634387",
+        "witness": {
+          "a": "0",
+          "b": "1",
+          "norm": "5669408597"
+        }
+      }
+    },
+    {
+      "bits": 44,
+      "prefixMax": 29,
+      "fields": 256,
+      "attempts": 1208,
+      "baselineReject": 254,
+      "boundaryReject": 256,
+      "movingReject": 256,
+      "boundaryOnly": 2,
+      "movingOnly": 2,
+      "bothNormMiss": 0,
+      "baselineProbes": 518,
+      "boundaryProbes": 323,
+      "movingProbes": 325,
+      "boundaryMult": 20228,
+      "movingMult": 21077,
+      "example": {
+        "d": "33128049321907",
+        "witness": {
+          "a": "0",
+          "b": "1",
+          "norm": "8282012330477"
+        }
+      }
+    },
+    {
+      "bits": 60,
+      "prefixMax": 41,
+      "fields": 256,
+      "attempts": 1552,
+      "baselineReject": 256,
+      "boundaryReject": 256,
+      "movingReject": 256,
+      "boundaryOnly": 0,
+      "movingOnly": 0,
+      "bothNormMiss": 0,
+      "baselineProbes": 531,
+      "boundaryProbes": 311,
+      "movingProbes": 303,
+      "boundaryMult": 26781,
+      "movingMult": 26869,
+      "example": null
+    }
+  ],
+  "attempts": 3900,
+  "negativePseudoprime": "2047=23*89"
+}
