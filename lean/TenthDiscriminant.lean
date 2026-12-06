@@ -368,3 +368,6 @@ import TenthDiscriminant.Phase385CentralSign
 import TenthDiscriminant.Phase386ComplexDirichlet
 import TenthDiscriminant.Phase387QuadraticReality
 import TenthDiscriminant.Phase388SchwarzReflection
+
+-- Phase402 integration: finite653
+import TenthDiscriminant.Phase381Finite653
