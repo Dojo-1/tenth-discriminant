@@ -412,3 +412,5 @@ import TenthDiscriminant.Phase406JointColumnReplacement
 
 -- Phase407: integral coefficient-filtration source return
 import TenthDiscriminant.Phase407IntegralCoefficientFiltration
+
+import TenthDiscriminant.Phase407FoldedColumnTransport
