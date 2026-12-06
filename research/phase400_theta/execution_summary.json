@@ -1,0 +1,160 @@
+{
+  "parent": "71d65cc203be1020266dd093d49af1a852d68014",
+  "status": "M: exact local execution receipts; paper-level derivation with classical dependencies; no Lean build",
+  "source_expected_git_blob_sha": {
+    "theta_breath_py": "6faaaba1d4eb3fe2be7fa85a63471bdf30bafb9b",
+    "controls_py": "123f9e4a7e7e8db6b6010ca94e6436c9d93d2dea"
+  },
+  "uniform": {
+    "H": [
+      1,
+      10,
+      100,
+      1000
+    ],
+    "c": [
+      "1",
+      "1/10",
+      "1/100",
+      "3/1000"
+    ],
+    "phase399": [
+      [
+        2980,
+        178234,
+        32547877,
+        5391767773
+      ],
+      [
+        57638,
+        11609969,
+        1993020206,
+        303531445372
+      ],
+      [
+        10467737,
+        1803726378,
+        275262464512,
+        38838669710722
+      ],
+      [
+        156260868,
+        25104566803,
+        3662969018478,
+        501446366277819
+      ]
+    ],
+    "theta": [
+      [
+        1778,
+        196135,
+        34020824,
+        5477220657
+      ],
+      [
+        54446,
+        10833924,
+        1858699195,
+        283010210722
+      ],
+      [
+        9651200,
+        1667306393,
+        254851258921,
+        35991375862523
+      ],
+      [
+        144148311,
+        23214207059,
+        3391452144611,
+        464651656735552
+      ]
+    ],
+    "improved": 13,
+    "weaker": 3
+  },
+  "proximity": {
+    "H": [
+      1,
+      10,
+      100,
+      1000
+    ],
+    "k": [
+      "2",
+      "21/10",
+      "5/2"
+    ],
+    "force_from": [
+      [
+        399084,
+        20409086,
+        2809030013,
+        405925653806
+      ],
+      [
+        80848,
+        4450342,
+        628637089,
+        93021857557
+      ],
+      [
+        9546,
+        614528,
+        91481912,
+        14008431778
+      ]
+    ],
+    "k2_H1_M": 256,
+    "k2_H1_margin": 2.602894202839749e-8
+  },
+  "branches": {
+    "prime_family": [
+      2,
+      3,
+      5,
+      7
+    ],
+    "norm_budget": 64,
+    "guard": 16385,
+    "signatures": 81,
+    "entries": 243,
+    "packing": 59,
+    "conditional_sign": 184,
+    "all_split_H1000_c_point1": 2372264638,
+    "universal_H1000_c_point1": 283010210722
+  },
+  "controls": {
+    "actual_field_signature_witnesses": 81,
+    "exact_shell_checks": 2916,
+    "theta_local": 144,
+    "global": 54,
+    "scale_invariance": 96,
+    "local_envelope": 192,
+    "norm_cutoff": 1024,
+    "max_local_error": 2.4868995751603507e-14,
+    "max_global_error": 1.4210854715202004e-14,
+    "min_local_gap": 0.02958243301831187,
+    "interval_proof": false
+  },
+  "source_replay": {
+    "byte_identical": true,
+    "engine_cases": 45,
+    "volcano_levels": 15,
+    "life_neighbourhoods": 714,
+    "images": 13726,
+    "conductors": 23,
+    "forms": 1419,
+    "independent_parent_extensions": 3498,
+    "commuting_ascents": 3426
+  },
+  "local_audit_validation": {
+    "errors": 0,
+    "warnings": 1,
+    "warning": "round_trip.edges should normally cover the full requirement-to-interpretation cycle"
+  },
+  "independent_human_review": false,
+  "lean_build": false,
+  "main_changed": false,
+  "zero_free_theorem": false
+}
