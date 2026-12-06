@@ -73,7 +73,7 @@ theorem layer_floorSum_le_selection {κ : Type*} [Fintype κ] [DecidableEq κ]
         C*(q*P) = B*q := by dsimp [B]; ring
         _ ≤ n := by omega
         _ ≤ C*J := hcap
-    exact (Nat.mul_le_mul_left hC).mp hh
+    exact Nat.le_of_mul_le_mul_left hh hC
   have hdual := injection_threshold_bound n
     (fun c : Fin J × κ => c.1.val/P) q f hf
   have hsum : (∑ c : Fin J × κ, q-c.1.val/P) =

@@ -20,3 +20,6 @@ Use the pinned Nat.div_le_of_le_mul orientation j<=P*q rather than j<=q*P, cance
 
 ## Verification promotion rule
 Submit the full frozen candidate to the existing PR CI after Phase406 completed. Inspect actual checkout tree, exact module builds, endpoint #print axioms and global proof-dependency/source/negative-control receipts. If any compile failure occurs, repair against logs without weakening the statement; if any mathematical/source discrepancy appears, demote and retain the counterexample. No field-theorem promotion before these gates and independent source review. No new analytic exclusion claimed. Preserve Phase404 genus/class-clock baseline, Phase406 common-clock negative result, composite primitive-character transport, Epstein/Dedekind, Hecke/Ihara/conductor/Smith and real-zero exclusion at prior evidence levels.
+
+## Correction to the static cleanup
+Pinned Lean v4.19.0 `Init/Data/Nat/Basic.lean` confirms `Nat.le_of_mul_le_mul_left (h : c*a <= c*b) (hc : 0<c) : a<=b`. The original call was correct; the interim replacement by `Nat.mul_le_mul_left hC` was not. Restore the original call immediately; this supersedes head d7d421e6 and its early CI run, without weakening any theorem. The other multiplication-orientation correction is retained. PR #309 remains the sole new verification PR.
