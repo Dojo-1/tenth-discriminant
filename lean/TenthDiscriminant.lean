@@ -397,3 +397,7 @@ import TenthDiscriminant.E37SourceCertificateNoFake
 import TenthDiscriminant.E38CoherentKernelThread
 import TenthDiscriminant.E39OriginalTwoPointSeparation
 import TenthDiscriminant.E41ComplexSourceSignObserver
+
+-- Phase402 integration: E40_jet_clocks
+import TenthDiscriminant.E37GeneralIntegralGramCertificate
+import TenthDiscriminant.E40ThreeClockOriginalGram
