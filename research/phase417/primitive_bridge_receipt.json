@@ -1,0 +1,45 @@
+{
+  "scope": "exact signed primitive coordinates and least-prime residue extraction on bounded odd fundamental discriminants; class count validation only; not Lean proof",
+  "dMax": 1000,
+  "coordinateRadius": 32,
+  "counts": {
+    "fields": 100,
+    "classOneFields": 5,
+    "primitiveParity": 259200,
+    "strictWindow": 81008,
+    "primeNorms": 24084,
+    "compositeNorms": 56924,
+    "oddMinFac": 56924,
+    "strictSmallPrime": 56924,
+    "nonzeroDenominator": 56924,
+    "completedSquare": 56924,
+    "rootWitnesses": 56924,
+    "ramifiedWitnesses": 8642,
+    "splitWitnesses": 48282,
+    "classOneWindow": 682,
+    "boundaryControls": 100
+  },
+  "largestPrimeWitness": {
+    "d": 939,
+    "h": 8,
+    "a": -16,
+    "b": 15,
+    "n": 52891,
+    "p": 227,
+    "z": 14
+  },
+  "ramifiedExample": {
+    "d": 35,
+    "h": 2,
+    "a": -8,
+    "b": 1,
+    "n": 65,
+    "p": 5,
+    "z": 0
+  },
+  "negativeControls": [
+    "d=7, norm(0,1)=2",
+    "nonprimitive (2,0), norm=4",
+    "d=163, norm(40,1)=41^2 at boundary"
+  ]
+}
