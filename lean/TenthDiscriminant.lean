@@ -358,3 +358,13 @@ import TenthDiscriminant.Phase373ClockAuthoritySquare
 import TenthDiscriminant.Phase374ManifestRefinement
 import TenthDiscriminant.Phase375PolicyTransport
 import TenthDiscriminant.Phase376IndependentWitness
+
+-- Phase402 research integration: preserve analytic and E-source imports from Phase401.
+import TenthDiscriminant.EuclidCellBridge
+import TenthDiscriminant.Euclid252Count
+import TenthDiscriminant.E15EuclidUpper
+import TenthDiscriminant.E14MovingFrameJet
+import TenthDiscriminant.Phase385CentralSign
+import TenthDiscriminant.Phase386ComplexDirichlet
+import TenthDiscriminant.Phase387QuadraticReality
+import TenthDiscriminant.Phase388SchwarzReflection

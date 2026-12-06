@@ -1,0 +1,119 @@
+{
+  "parent": "b9de768221ab07037420f48a6e112dd562a0113c",
+  "python": "3.13.5",
+  "source_expected_git_blob_sha": {
+    "simultaneum_py": "7c5e9eed05eccb3f8bc0f54b3edef74579c3a8b5",
+    "moving_spin_py": "ddc744c4d4d28ca255a4a505bc3eaccdeb9c97ff"
+  },
+  "packing": {
+    "upper_d": 20000,
+    "fields": 6079,
+    "shell_checks": 283417,
+    "strict_gain_fields": 5325,
+    "exact_class_count_fields": 2171,
+    "orientation_and_order_controls": 10,
+    "exclusions": {
+      "1": [
+        6065,
+        6065
+      ],
+      "2": [
+        6052,
+        6052
+      ],
+      "5": [
+        5905,
+        5944
+      ],
+      "10": [
+        5336,
+        5578
+      ],
+      "20": [
+        2817,
+        4340
+      ]
+    },
+    "counts_order": "axis,full",
+    "best": {
+      "d": 18191,
+      "h": 213,
+      "X": 67,
+      "axis": 43,
+      "full": 203,
+      "gain": 160
+    }
+  },
+  "triple": {
+    "d": 23,
+    "primes": [
+      2,
+      3,
+      13
+    ],
+    "roots": [
+      0,
+      1,
+      5
+    ],
+    "generator": [
+      8,
+      1
+    ],
+    "proper_nonempty_returns": 0
+  },
+  "clifford": {
+    "d": 15,
+    "h": 2,
+    "primes": [
+      2,
+      17,
+      23
+    ],
+    "matching_marginals": 6,
+    "principal_counts": [
+      4,
+      0
+    ],
+    "checks": 72
+  },
+  "moving_spin": {
+    "dimension": 8,
+    "epochs": 5,
+    "local_operator_checks": 70,
+    "cross_epoch_operator_checks": 28,
+    "frozen_observer": "9/25",
+    "covariant": "1"
+  },
+  "analytic": {
+    "beta_upper_decimal": 3.8558065926015432,
+    "H": [
+      1,
+      10,
+      100,
+      1000
+    ],
+    "integer_ceiling": {
+      "1": [
+        3498,
+        822964,
+        154991401,
+        24930196856
+      ],
+      "1/10": [
+        118553,
+        52594608,
+        9256803239,
+        1380928283635
+      ],
+      "1/100": [
+        20572149,
+        7844039637,
+        1245242252098,
+        173621712435993
+      ]
+    },
+    "exact_positive_thresholds": 12,
+    "zero_free_assumption": "actual primitive character L has no zero in (1-c/log(d),1)"
+  }
+}

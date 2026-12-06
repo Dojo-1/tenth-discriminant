@@ -1,0 +1,112 @@
+{
+  "parent": "45ff7e1bd8c2efdd3ab703ac2d4db2d241cdea9d",
+  "source_git_blob_sha": {
+    "full_ray_py": "6c6ff5423a4b03c7f84e72e758f5333c0fac5c76",
+    "fourier_cone_py": "520bd32fb571b21e243a70980bb373dd2c3d57a0"
+  },
+  "scope": "exact rational sufficient thresholds; classical analytic identities external; finite character algebra checks and noninterval numerical controls",
+  "H": [
+    1,
+    10,
+    100,
+    1000
+  ],
+  "k": [
+    "2",
+    "39/20",
+    "48/25",
+    "191/100",
+    "19/10"
+  ],
+  "force_from": [
+    [
+      239804,
+      10696776,
+      1628478123,
+      259282837377
+    ],
+    [
+      1514655,
+      63650086,
+      9091742101,
+      1391173574748
+    ],
+    [
+      34738994,
+      1364303276,
+      179151533377,
+      25928108619104
+    ],
+    [
+      444528406689,
+      15803873175631,
+      1791912507519831,
+      232605961261225100
+    ],
+    [
+      null,
+      null,
+      null,
+      null
+    ]
+  ],
+  "phase400_k2": [
+    399084,
+    20409086,
+    2809030013,
+    405925653806
+  ],
+  "universal_success": 16,
+  "universal_guard_rejections": 4,
+  "signature_success": 14,
+  "signature_guard_rejections": 14,
+  "all_split": {
+    "P": 127,
+    "S": "9514949/1058400",
+    "H": 1000,
+    "k": [
+      "2",
+      "1",
+      "1/2",
+      "1/4"
+    ],
+    "force_from": [
+      72205780,
+      30859018,
+      22268705,
+      192428248
+    ]
+  },
+  "cone": {
+    "residual_states": 592,
+    "eigenvector_checks": 8832,
+    "V4_witness": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "individual_floor": 1,
+    "joint_floor": 3,
+    "constant_shift_counterexample": true
+  },
+  "numeric": {
+    "fields": [
+      15,
+      31,
+      84,
+      39
+    ],
+    "comparisons": 36,
+    "ray_checks": 39,
+    "max_local_error": 2.220446049250313e-14,
+    "interval_proof": false,
+    "moments_independent": false
+  },
+  "audit": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "lean_build": false,
+  "independent_review": false
+}
