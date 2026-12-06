@@ -97,7 +97,9 @@ private theorem fold_sum_entry (Q : Finset (Int × Int)) (D : Nat)
       ∑ a : ↥(Q.filter (fun q => q.2=0)), 2*(v a.val).re*(u a.val).re := by
     apply Finset.sum_congr rfl
     intro a ha
-    simp [foldRead,foldSample,foldHalfWeight,reHom] <;> ring
+    change (v a.val).re * (2 * 1) * (u a.val).re =
+      2 * (v a.val).re * (u a.val).re
+    ring
   have hpos :
       (∑ a : ↥(Q.filter (fun q => 0<q.2)),
         ∑ b : Fin 2,
@@ -110,7 +112,12 @@ private theorem fold_sum_entry (Q : Finset (Int × Int)) (D : Nat)
     intro a ha
     rw [Fin.sum_univ_two]
     simp [foldRead,foldSample,foldHalfWeight,reHom,imHom] <;> ring
-  rw [hreal,hpos,Finset.sum_coe_sort,Finset.sum_coe_sort]
+  rw [hreal,hpos]
+  exact congrArg₂ (fun x y : Int => x+y)
+    (Finset.sum_coe_sort (Q.filter (fun q => q.2=0))
+      (fun q => 2*(v q).re*(u q).re))
+    (Finset.sum_coe_sort (Q.filter (fun q => 0<q.2))
+      (fun q => 4*(v q).re*(u q).re+4*(D : Int)*(v q).im*(u q).im))
 
 theorem original_gram_eq_folded_columns (D rho J R S : Nat)
     (hD : 0 < D) :
@@ -145,7 +152,16 @@ theorem original_gram_eq_folded_columns (D rho J R S : Nat)
       exact fold_sum_entry (ellipsePairs D rho) D (v j) (u j)
     _ = _ := by
       dsimp [v,u,rectangularCanonicalJet,pairZsqrtdEquiv]
-      rw [Fin.sum_univ_eq_sum_range]
+      exact Fin.sum_univ_eq_sum_range
+        (fun j : Nat =>
+          (∑ q ∈ (ellipsePairs D rho).filter (fun a => a.2=0),
+            2*(integerDerivativeRow D (i.val/S) (i.val%S) j q).1*
+              (integerDerivativeRow D (l.val/S) (l.val%S) j q).1) +
+          (∑ q ∈ (ellipsePairs D rho).filter (fun a => 0<a.2),
+            (4*(integerDerivativeRow D (i.val/S) (i.val%S) j q).1*
+              (integerDerivativeRow D (l.val/S) (l.val%S) j q).1+
+              4*(D : Int)*(integerDerivativeRow D (i.val/S) (i.val%S) j q).2*
+                (integerDerivativeRow D (l.val/S) (l.val%S) j q).2))) J
 
 theorem folded_row_action (Q : Finset (Int × Int)) (D J R S : Nat)
     (U : Matrix (Fin (R*S)) (Fin (R*S)) Int)
