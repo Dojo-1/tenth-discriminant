@@ -85,5 +85,37 @@
     }
   ],
   "attempts": 3900,
+  "extraWitnesses": [
+    {
+      "d": "22677634387",
+      "a": "0",
+      "b": "1",
+      "norm": "5669408597",
+      "p": "241",
+      "cofactor": "23524517",
+      "completedSquareNumerator": "1",
+      "denominator": "1"
+    },
+    {
+      "d": "33128049321907",
+      "a": "0",
+      "b": "1",
+      "norm": "8282012330477",
+      "p": "50047",
+      "cofactor": "165484691",
+      "completedSquareNumerator": "1",
+      "denominator": "1"
+    },
+    {
+      "d": "20971891055707",
+      "a": "1",
+      "b": "1",
+      "norm": "5242972763929",
+      "p": "237547",
+      "cofactor": "22071307",
+      "completedSquareNumerator": "3",
+      "denominator": "1"
+    }
+  ],
   "negativePseudoprime": "2047=23*89"
 }

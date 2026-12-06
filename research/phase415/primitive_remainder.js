@@ -52,7 +52,7 @@ function primitiveLift415(){
  function crtResidues(ps){let x=3n,M=8n;for(const p of ps){if(p===2)continue;let r=BigInt(Array.from({length:p},(_,i)=>i).filter(i=>i&&chi(-i,p)===-1)[Number(rand(BigInt((p-1)/2)))]);let P=BigInt(p),k=0n;while((x+M*k)%P!==r)k++;x+=M*k;M*=P;}return[x,M]}
  function isqrt(x){if(x<2n)return x;let r=1n<<BigInt(Math.ceil(x.toString(2).length/2));while(true){let q=(r+x/r)/2n;if(q>=r)return r;r=q}}
  function testNorm(d,a,b){let m=(d+1n)/4n,n=a*a+a*b+m*b*b;check(bgcd(a,b)===1n&&n>1n&&n<m*m,"actual primitive window");return{n,reject:!mr(n,2n)}}
- let large=[],attempts=0,seen=new Set();
+ let large=[],attempts=0,seen=new Set(),extraWitnesses=[];
  for(const [bits,prefixMax] of [[34,13],[44,29],[60,41]]){
   const lo=1n<<BigInt(bits),hi=lo*2n,ps=primes.filter(p=>p<=prefixMax),next=primes.filter(p=>p>prefixMax).slice(0,8);
   const c={bits,prefixMax,fields:0,attempts:0,baselineReject:0,boundaryReject:0,movingReject:0,boundaryOnly:0,movingOnly:0,bothNormMiss:0,baselineProbes:0,boundaryProbes:0,movingProbes:0,boundaryMult:0,movingMult:0,example:null};
@@ -71,13 +71,27 @@ function primitiveLift415(){
    c.movingMult+=modMult-t0;
    if(br)c.baselineReject++;if(er)c.boundaryReject++;if(mrj)c.movingReject++;
    if(!br&&er)c.boundaryOnly++;if(!br&&mrj)c.movingOnly++;if(!er&&!mrj)c.bothNormMiss++;
-   if(!br&&(er||mrj)&&!c.example)c.example={d:String(d),witness};
+   if(!br&&(er||mrj)){
+    if(!c.example)c.example={d:String(d),witness};
+    // Recover a small inertness violation from the compositeness witness
+    // as a separate audit. Bounded trial division: no factorization
+    // needed for the primary certificate; all observed extras are small.
+    let n=BigInt(witness.norm),p=3n;
+    while(p<=10000000n&&p*p<=n&&n%p!==0n)p+=2n;
+    check(p*p<=n&&n%p===0n&&p<m,"small prime divisor recovered");
+    let a=BigInt(witness.a),b=BigInt(witness.b);
+    check(bgcd(b,p)===1n,"primitive coordinate nonzero mod p");
+    // Root of T^2+T+m at a/b; use completed square without inversion.
+    check(((2n*a+b)**2n+d*b*b)%p===0n,"completed-square residue witness");
+    check(p<=10000000n&&factors(Number(p)).length===1&&factors(Number(p))[0][1]===1,"prime divisor");
+    extraWitnesses.push({d:String(d),...witness,p:String(p),cofactor:String(n/p),completedSquareNumerator:String((2n*a+b)%p),denominator:String(b%p)});
+   }
   }
   check(c.fields===256,"sample budget");large.push(c)
  }
  // Composite n can pass a strong probable prime test. A pass cannot
  // certify primality or h=1. 2047=23*89 passes base 2.
  check(mr(2047n,2n)&&2047n===23n*89n,"pseudoprime control");
- return{scope:"exact bounded ideal/form coefficients and square inversion; conditional prime-window witnesses on CRT probable-prime-screened candidates; MR failure only certifies composite; no uniform endpoint or independent novelty claim",counts,N,large,attempts,negativePseudoprime:"2047=23*89"};
+ return{scope:"exact bounded ideal/form coefficients and square inversion; conditional prime-window witnesses on CRT probable-prime-screened candidates; MR failure only certifies composite; no uniform endpoint or independent novelty claim",counts,N,large,attempts,extraWitnesses,negativePseudoprime:"2047=23*89"};
 }
 console.log(JSON.stringify(primitiveLift415(),null,2));
