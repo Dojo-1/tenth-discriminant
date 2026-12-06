@@ -1,0 +1,57 @@
+{
+  "scope": "bounded exact class-group matrices on actual ideal products; classical operator identities; full reduced forms used for validation, not a uniform class-number argument",
+  "dMax": 1000,
+  "primes": [
+    2,
+    3,
+    5,
+    7,
+    11
+  ],
+  "maxPower": 4,
+  "counts": {
+    "fields": 303,
+    "classRepresentatives": 2939,
+    "primeFields": 1515,
+    "split": 622,
+    "inert": 606,
+    "ramified": 287,
+    "primitiveMatrices": 7575,
+    "primitiveEntries": 1077375,
+    "squareInversion": 4545,
+    "squareReconstruction": 7575,
+    "splitChebyshev": 1866,
+    "orientedPowerChecks": 2488,
+    "skewSquareChecks": 622,
+    "orientedPairGluings": 515,
+    "nonzeroSkew": 581,
+    "nonzeroMixedSkew": 498,
+    "orientationReversalChecks": 515,
+    "genusEigenvectors": 9000,
+    "gaugeChecks": 622,
+    "nonzeroWeightCommutators": 581,
+    "commutatorTransportChecks": 622,
+    "oneClassFields": 7
+  },
+  "products": 245575,
+  "example": {
+    "d": 23,
+    "p": 3,
+    "q": 2,
+    "h": 3,
+    "crossPrincipal": [
+      2,
+      0,
+      0
+    ],
+    "antiPrincipal": [
+      0,
+      1,
+      1
+    ],
+    "orientedRoots": [
+      0,
+      0
+    ]
+  }
+}
