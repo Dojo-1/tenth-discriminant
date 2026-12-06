@@ -17,7 +17,9 @@ theorem log_288_enclosure :
       binaryLogUpperRat, oddLogPrefixRat, oddLogRemainderRat, Finset.sum_range_succ]
   have h := checkPositiveLogBounds_sound 8 288 8 (56629/10000) (56630/10000) hc
   norm_num at h
-  exact h
+  constructor
+  · linarith only [h.1]
+  · linarith only [h.2]
 
 theorem log_287_enclosure :
     (56594/10000 : Real) ≤ Real.log 287 ∧
@@ -27,7 +29,9 @@ theorem log_287_enclosure :
       binaryLogUpperRat, oddLogPrefixRat, oddLogRemainderRat, Finset.sum_range_succ]
   have h := checkPositiveLogBounds_sound 8 287 8 (56594/10000) (56595/10000) hc
   norm_num at h
-  exact h
+  constructor
+  · linarith only [h.1]
+  · linarith only [h.2]
 
 theorem log_two_sharp :
     (693147/1000000 : Real) ≤ Real.log 2 ∧
@@ -37,7 +41,9 @@ theorem log_two_sharp :
       binaryLogUpperRat, oddLogPrefixRat, oddLogRemainderRat, Finset.sum_range_succ]
   have h := checkPositiveLogBounds_sound 8 2 1 (693147/1000000) (693148/1000000) hc
   norm_num at h
-  exact h
+  constructor
+  · linarith only [h.1]
+  · linarith only [h.2]
 
 theorem log_thin_factor :
     Real.log (440001/1000000 : Real) ≤ -8209/10000 := by
