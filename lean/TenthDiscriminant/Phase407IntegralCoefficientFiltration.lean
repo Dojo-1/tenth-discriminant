@@ -110,8 +110,7 @@ theorem budget_binary_shift (z : A) (hz : (2 : A) ∣ z^4-z^2) :
   · have hh : j=0 ∨ j=1 := by omega
     rcases hh with h|h
     · subst j
-      change (2 : A) ∣ (taylor z (X^4-X^2)).coeff 0
-      rw [taylor_coeff_zero]
+      rw [show (1 : Nat)-0/2=1 by decide, pow_one, taylor_coeff_zero]
       simpa using hz
     · subst j
       have hcoeff : (taylor z (X^4-X^2)).coeff 1 = 4*z^3-2*z := by
@@ -120,9 +119,9 @@ theorem budget_binary_shift (z : A) (hz : (2 : A) ∣ z^4-z^2) :
         change (((taylor z X)^4)-((taylor z X)^2)).coeff 1 = _
         rw [taylor_X,coeff_sub,coeff_X_add_C_pow,coeff_X_add_C_pow]
         norm_num <;> ring
-      change (2 : A) ∣ (taylor z (X^4-X^2)).coeff 1
-      rw [hcoeff]
-      exact ⟨2*z^3-z,by ring⟩
+      rw [show (1 : Nat)-1/2=1 by decide, pow_one, hcoeff]
+      simpa only [Nat.cast_ofNat] using
+        (show (2 : A) ∣ 4*z^3-2*z from ⟨2*z^3-z,by ring⟩)
 
 end Filter
 
@@ -259,8 +258,8 @@ theorem binary_original_joint_jet_dvd (D R S : Nat)
         (C (w^4-w^2))^l : (Zsqrtd (-(D : Int)))[X]) =
       (X^(r-4*k)*(X^4-X^2)^k)*
         C (w^(s-4*l)*(w^4-w^2)^l) := by
-    rw [map_mul,map_pow]
-    ring
+    simp only [map_mul,map_pow]
+    <;> ring
   rw [he] at h
   simpa only [binaryNullBidirectionalExponent,k,l,r,s,z,w] using h
 

@@ -60,7 +60,8 @@ theorem count_le_256 (D : Nat) (hD : (256 : Nat)^4 ≤ D) :
     ellipsePaddedUpperCount D (radius256 D) (ellipseVerticalBound D (radius256 D)) ≤
       4*(D : Real) := by
   have h := count_le_sharp_256 D hD
-  linarith [Nat.cast_nonneg (R := Real) D]
+  have hD0 : (0 : Real) ≤ D := by exact_mod_cast Nat.zero_le D
+  linarith only [h,hD0]
 
 theorem log_ratio_bounds_256 (D : Nat) (hD : (256 : Nat)^4 ≤ D) :
     0 ≤ Real.log ((R D : Real)/radius256 D) ∧
