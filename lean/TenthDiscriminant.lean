@@ -374,3 +374,7 @@ import TenthDiscriminant.Phase381Finite653
 
 -- Phase402 integration: finite199
 import TenthDiscriminant.Phase383TwoOddPrimes
+
+-- Phase402 integration: cubic_translation
+import TenthDiscriminant.OrderIndexTwoTraceBridge
+import TenthDiscriminant.Phase389CubicTranslation
