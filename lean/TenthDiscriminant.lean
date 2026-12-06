@@ -334,7 +334,6 @@ import TenthDiscriminant.Phase362ThinUpper301
 import TenthDiscriminant.Phase364Field301Candidate
 import TenthDiscriminant.Phase353DirectCellAreaCount
 import TenthDiscriminant.Phase354OriginalGram14
-import TenthDiscriminant.Phase355Scalar302
 import TenthDiscriminant.Phase357Dimensions302
 import TenthDiscriminant.Phase358ThinUpper302
 import TenthDiscriminant.Phase359Field302Candidate
@@ -404,3 +403,6 @@ import TenthDiscriminant.E40ThreeClockOriginalGram
 
 -- Phase402 integration: E41_conductor_kernel
 import TenthDiscriminant.E41UniversalKernelTransition
+
+-- Phase404: repaired and independently checked-head Phase394 imports
+import TenthDiscriminant.Phase394OriginalColumnBridge
