@@ -85,19 +85,32 @@ private theorem fold_sum_entry (Q : Finset (Int × Int)) (D : Nat)
     (∑ q ∈ Q.filter (fun a => a.2=0),
       2*(v q).re*(u q).re) +
     (∑ q ∈ Q.filter (fun a => 0<a.2),
-      4*(v q).re*(u q).re+4*(D : Int)*(v q).im*(u q).im) := by
+      (4*(v q).re*(u q).re+4*(D : Int)*(v q).im*(u q).im)) := by
   classical
   rw [Fintype.sum_sum_type]
   simp only [Fintype.sum_prod_type]
-  rw [Finset.sum_coe_sort,Finset.sum_coe_sort]
-  congr 1
-  · apply Finset.sum_congr rfl
-    intro q hq
+  have hreal :
+      (∑ a : ↥(Q.filter (fun q => q.2=0)),
+        foldRead (Q := Q) D (Sum.inl a) (v (foldSample (Q := Q) (Sum.inl a))) *
+          (2*foldHalfWeight (Q := Q) D (Sum.inl a)) *
+          foldRead (Q := Q) D (Sum.inl a) (u (foldSample (Q := Q) (Sum.inl a)))) =
+      ∑ a : ↥(Q.filter (fun q => q.2=0)), 2*(v a.val).re*(u a.val).re := by
+    apply Finset.sum_congr rfl
+    intro a ha
     simp [foldRead,foldSample,foldHalfWeight,reHom] <;> ring
-  · apply Finset.sum_congr rfl
-    intro q hq
+  have hpos :
+      (∑ a : ↥(Q.filter (fun q => 0<q.2)),
+        ∑ b : Fin 2,
+          foldRead (Q := Q) D (Sum.inr (a,b)) (v (foldSample (Q := Q) (Sum.inr (a,b)))) *
+            (2*foldHalfWeight (Q := Q) D (Sum.inr (a,b))) *
+            foldRead (Q := Q) D (Sum.inr (a,b)) (u (foldSample (Q := Q) (Sum.inr (a,b))))) =
+      ∑ a : ↥(Q.filter (fun q => 0<q.2)),
+        (4*(v a.val).re*(u a.val).re+4*(D : Int)*(v a.val).im*(u a.val).im) := by
+    apply Finset.sum_congr rfl
+    intro a ha
     rw [Fin.sum_univ_two]
     simp [foldRead,foldSample,foldHalfWeight,reHom,imHom] <;> ring
+  rw [hreal,hpos,Finset.sum_coe_sort,Finset.sum_coe_sort]
 
 theorem original_gram_eq_folded_columns (D rho J R S : Nat)
     (hD : 0 < D) :
@@ -113,17 +126,26 @@ theorem original_gram_eq_folded_columns (D rho J R S : Nat)
   rw [Matrix.mul_apply]
   simp only [Matrix.mul_diagonal,Matrix.transpose_apply,rawFoldEvaluation]
   rw [Fintype.sum_prod_type]
-  simp_rw [fold_sum_entry]
   unfold originalFoldedRectangularGram originalFoldedGramEntry
-  exact Fin.sum_univ_eq_sum_range
-    (fun j => (∑ q ∈ (ellipsePairs D rho).filter (fun a => a.2=0),
-      2*(integerDerivativeRow D (i.val/S) (i.val%S) j q).1*
-        (integerDerivativeRow D (l.val/S) (l.val%S) j q).1) +
-      (∑ q ∈ (ellipsePairs D rho).filter (fun a => 0<a.2),
-        4*(integerDerivativeRow D (i.val/S) (i.val%S) j q).1*
-          (integerDerivativeRow D (l.val/S) (l.val%S) j q).1+
-        4*(D : Int)*(integerDerivativeRow D (i.val/S) (i.val%S) j q).2*
-          (integerDerivativeRow D (l.val/S) (l.val%S) j q).2)) J
+  let v (j : Fin J) (q : Int × Int) :=
+    rectangularCanonicalJet D R S i q j.val
+  let u (j : Fin J) (q : Int × Int) :=
+    rectangularCanonicalJet D R S l q j.val
+  change (∑ j : Fin J, ∑ c : FoldPoint (ellipsePairs D rho),
+      foldRead D c (v j (foldSample c)) *
+        (2*foldHalfWeight D c) * foldRead D c (u j (foldSample c))) = _
+  calc
+    _ = ∑ j : Fin J,
+        ((∑ q ∈ (ellipsePairs D rho).filter (fun a => a.2=0),
+          2*(v j q).re*(u j q).re) +
+        (∑ q ∈ (ellipsePairs D rho).filter (fun a => 0<a.2),
+          (4*(v j q).re*(u j q).re+4*(D : Int)*(v j q).im*(u j q).im))) := by
+      apply Finset.sum_congr rfl
+      intro j hj
+      exact fold_sum_entry (ellipsePairs D rho) D (v j) (u j)
+    _ = _ := by
+      dsimp [v,u,rectangularCanonicalJet,pairZsqrtdEquiv]
+      rw [Fin.sum_univ_eq_sum_range]
 
 theorem folded_row_action (Q : Finset (Int × Int)) (D J R S : Nat)
     (U : Matrix (Fin (R*S)) (Fin (R*S)) Int)
@@ -134,6 +156,7 @@ theorem folded_row_action (Q : Finset (Int × Int)) (D J R S : Nat)
   simp only [Matrix.mul_apply,rawFoldEvaluation,zsqrtdJetTransform]
   rw [map_sum]
   simp_rw [map_zsmul,zsmul_eq_mul]
+  simp
 
 /-- Every retained ACTUAL column pays its joint exponent. No global
 quotient is chosen until after folding the old source. -/
@@ -250,8 +273,7 @@ theorem odd_folded_joint_dvd
       Function.Injective f →
       I ≤ ∑ i : Fin (R*S), fiveWeight p (f i).1.val) :
     (p : Int)^(2*((∑ i : Fin (R*S),
-      rectangularBasisExponent R S p i+
-      horizontalBasisExponent R S p i)+I)) ∣
+      (rectangularBasisExponent R S p i+horizontalBasisExponent R S p i))+I)) ∣
       (integerRectangularTraceGram (ellipsePairs D rho) D J R S).det := by
   let Q := ellipsePairs D rho
   let U := combinedBasisMatrix R S p
@@ -294,27 +316,27 @@ theorem injection_threshold_bound {κ : Type*} [Fintype κ] [DecidableEq κ]
     (n : Nat) (w : κ → Nat) (lambda : Nat)
     (f : Fin n → κ) (hf : Function.Injective f) :
     n*lambda ≤ (∑ i : Fin n, w (f i)) +
-      (∑ c : κ, lambda-w c) := by
+      (∑ c : κ, (lambda-w c)) := by
   classical
-  have hd : (∑ i : Fin n, lambda-w (f i)) ≤
-      ∑ c : κ, lambda-w c := by
+  have hd : (∑ i : Fin n, (lambda-w (f i))) ≤
+      ∑ c : κ, (lambda-w c) := by
     calc
-      _ = ∑ c ∈ Finset.univ.image f, lambda-w c := by
+      _ = ∑ c ∈ Finset.univ.image f, (lambda-w c) := by
         rw [Finset.sum_image hf.injOn]
       _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg
         (Finset.subset_univ _) (fun _ _ _ => Nat.zero_le _)
   calc
     n*lambda = ∑ _i : Fin n, lambda := by simp
-    _ ≤ ∑ i : Fin n, w (f i)+(lambda-w (f i)) :=
+    _ ≤ ∑ i : Fin n, (w (f i)+(lambda-w (f i))) :=
       Finset.sum_le_sum (fun i _ => by omega)
     _ = (∑ i : Fin n, w (f i)) +
-        (∑ i : Fin n, lambda-w (f i)) := Finset.sum_add_distrib
+        (∑ i : Fin n, (lambda-w (f i))) := Finset.sum_add_distrib
     _ ≤ _ := Nat.add_le_add_left hd _
 
 theorem injection_threshold_floor {κ : Type*} [Fintype κ] [DecidableEq κ]
     (n : Nat) (w : κ → Nat) (lambda : Nat)
     (f : Fin n → κ) (hf : Function.Injective f) :
-    n*lambda-(∑ c : κ, lambda-w c) ≤ ∑ i : Fin n, w (f i) := by
+    n*lambda-(∑ c : κ, (lambda-w c)) ≤ ∑ i : Fin n, w (f i) := by
   have h := injection_threshold_bound n w lambda f hf
   omega
 
