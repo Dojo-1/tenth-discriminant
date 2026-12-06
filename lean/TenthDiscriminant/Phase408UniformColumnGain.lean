@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 def reciprocalLayers (p : Nat) : Real :=
-  ∑ e ∈ Finset.Ico 2 7, 1/(p : Real)^e
+  ∑ e ∈ Finset.Ico 2 7, (1/(p : Real)^e)
 
 def normalizedColumnFloor (p : Nat) : Real :=
   reciprocalLayers p/52-1/200000000
@@ -268,15 +268,15 @@ private theorem selected_prime_bounds (p : Nat) (hp : p ∈ selectedPrimes) :
 
 theorem finite_column_scalar :
     (1386/100000 : Real) ≤
-      ∑ p ∈ selectedPrimes, normalizedColumnFloor p*Real.log (p : Real) := by
-  have h : (∑ p ∈ selectedPrimes, normalizedColumnFloor p*primeLogFloor p) ≤
-      ∑ p ∈ selectedPrimes, normalizedColumnFloor p*Real.log (p : Real) := by
+      ∑ p ∈ selectedPrimes, (normalizedColumnFloor p*Real.log (p : Real)) := by
+  have h : (∑ p ∈ selectedPrimes, (normalizedColumnFloor p*primeLogFloor p)) ≤
+      ∑ p ∈ selectedPrimes, (normalizedColumnFloor p*Real.log (p : Real)) := by
     apply Finset.sum_le_sum
     intro p hp
     exact mul_le_mul_of_nonneg_left (selected_prime_bounds p hp).2
       (selected_prime_bounds p hp).1
   have hs : (1386/100000 : Real) ≤
-      ∑ p ∈ selectedPrimes, normalizedColumnFloor p*primeLogFloor p := by
+      ∑ p ∈ selectedPrimes, (normalizedColumnFloor p*primeLogFloor p) := by
     norm_num [selectedPrimes,selectedOddSet,oddHorizontalPrimes,
       normalizedColumnFloor,reciprocalLayers,finiteLayers,primeLogFloor]
   exact hs.trans h
@@ -298,12 +298,12 @@ theorem normalized_extraMass_lower (D : Nat) (hD : (256 : Nat)^4 ≤ D) :
   have hnot : 2 ∉ selectedOddSet := by decide
   have hb := mul_le_mul_of_nonneg_right (uniform_column_floor D 2 hD (by decide))
     (Real.log_nonneg (by norm_num : (1 : Real) ≤ 2))
-  have ho : (∑ p ∈ selectedOddSet, normalizedColumnFloor p*Real.log (p : Real)) ≤
+  have ho : (∑ p ∈ selectedOddSet, (normalizedColumnFloor p*Real.log (p : Real))) ≤
       ∑ p ∈ oddPrimesBelow R,
-        ((2*extraOddCost R S C p : Nat)/comparisonScale R S)*Real.log (p : Real) := by
+        (((2*extraOddCost R S C p : Nat)/comparisonScale R S)*Real.log (p : Real)) := by
     calc
       _ ≤ ∑ p ∈ selectedOddSet,
-          ((2*extraOddCost R S C p : Nat)/comparisonScale R S)*Real.log (p : Real) := by
+          (((2*extraOddCost R S C p : Nat)/comparisonScale R S)*Real.log (p : Real)) := by
         apply Finset.sum_le_sum
         intro p hp
         have hprime := (selectedOddSet_props p hp).1
@@ -323,7 +323,7 @@ theorem normalized_extraMass_lower (D : Nat) (hD : (256 : Nat)^4 ≤ D) :
   have he : extraMass R S C / comparisonScale R S =
       ((2*selectionCost (R*S) C 2 : Nat)/comparisonScale R S)*Real.log 2 +
       ∑ p ∈ oddPrimesBelow R,
-        ((2*extraOddCost R S C p : Nat)/comparisonScale R S)*Real.log (p : Real) := by
+        (((2*extraOddCost R S C p : Nat)/comparisonScale R S)*Real.log (p : Real)) := by
     unfold extraMass
     rw [add_div,Finset.sum_div]
     congr 1

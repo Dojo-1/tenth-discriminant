@@ -16,12 +16,12 @@ noncomputable section
 range containing every block with positive deficit. -/
 theorem layer_deficit_twice (J P q : Nat) (hP : 0 < P)
     (hq : q*P ≤ J) :
-    2*(∑ j ∈ Finset.range J, q-j/P) = P*q*(q+1) := by
+    2*(∑ j ∈ Finset.range J, (q-j/P)) = P*q*(q+1) := by
   classical
   have hsub : Finset.range (q*P) ⊆ Finset.range J :=
     Finset.range_mono hq
-  have hsum : (∑ j ∈ Finset.range (q*P), q-j/P) =
-      ∑ j ∈ Finset.range J, q-j/P := by
+  have hsum : (∑ j ∈ Finset.range (q*P), (q-j/P)) =
+      ∑ j ∈ Finset.range J, (q-j/P) := by
     apply Finset.sum_subset hsub
     intro j hj hjnot
     have hge : q*P ≤ j := by simpa only [Finset.mem_range,not_lt] using hjnot
@@ -33,7 +33,7 @@ theorem layer_deficit_twice (J P q : Nat) (hP : 0 < P)
     have hj' := Finset.mem_range.mp hj
     apply Nat.div_le_of_le_mul
     simpa only [Nat.mul_comm] using hj'.le
-  have he : (∑ j ∈ Finset.range (q*P), q-j/P) =
+  have he : (∑ j ∈ Finset.range (q*P), (q-j/P)) =
       q*P*q-floorSum (q*P) P := by
     rw [Finset.sum_tsub_distrib _ hpoint]
     simp [floorSum,Nat.mul_comm,Nat.mul_left_comm,Nat.mul_assoc]
@@ -59,7 +59,7 @@ theorem layer_floorSum_le_selection {κ : Type*} [Fintype κ] [DecidableEq κ]
     (hcap : n ≤ Fintype.card κ * J)
     (f : Fin n → Fin J × κ) (hf : Function.Injective f) :
     floorSum n (Fintype.card κ*P) ≤
-      ∑ i : Fin n, (f i).1.val/P := by
+      ∑ i : Fin n, ((f i).1.val/P) := by
   classical
   let C := Fintype.card κ
   let B := C*P
@@ -76,11 +76,12 @@ theorem layer_floorSum_le_selection {κ : Type*} [Fintype κ] [DecidableEq κ]
     exact Nat.le_of_mul_le_mul_left hh hC
   have hdual := injection_threshold_bound n
     (fun c : Fin J × κ => c.1.val/P) q f hf
-  have hsum : (∑ c : Fin J × κ, q-c.1.val/P) =
-      C*(∑ j ∈ Finset.range J, q-j/P) := by
+  have hsum : (∑ c : Fin J × κ, (q-c.1.val/P)) =
+      C*(∑ j ∈ Finset.range J, (q-j/P)) := by
     rw [Fintype.sum_prod_type]
     simp only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,← Finset.mul_sum]
-    rw [Fin.sum_univ_eq_sum_range]
+    exact congrArg (fun z : Nat => C*z)
+      (Fin.sum_univ_eq_sum_range (fun j : Nat => q-j/P) J)
   rw [hsum] at hdual
   have hdef := layer_deficit_twice J P q hP hqp
   have hdefC := congrArg (fun x : Nat => C*x) hdef

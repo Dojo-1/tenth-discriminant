@@ -38,12 +38,12 @@ def extraOddCost (R S C p : Nat) : Nat :=
 def extraMass (R S C : Nat) : Real :=
   (2*selectionCost (R*S) C 2 : Nat)*Real.log 2 +
     ∑ p ∈ oddPrimesBelow R,
-      (2*extraOddCost R S C p : Nat)*Real.log (p : Real)
+      ((2*extraOddCost R S C p : Nat)*Real.log (p : Real))
 
 def replacedPrimeFactor (R S C : Nat) : Nat :=
   2^(jointBinaryGramExponent R S+2*selectionCost (R*S) C 2) *
     ∏ p ∈ oddPrimesBelow R,
-      p^(2*(extendedOddValuationWeight R S p+extraOddCost R S C p))
+      (p^(2*(extendedOddValuationWeight R S p+extraOddCost R S C p)))
 
 /-- The extra contribution is attached only at the selected odd
 primes, after the exact same-source joint divisors are proved. -/
@@ -99,7 +99,7 @@ theorem log_replacedPrimeFactor (R S C : Nat) :
     intro p hp
     exact_mod_cast (Finset.mem_filter.mp hp).2.1.pos
   have hprod : (∏ p ∈ oddPrimesBelow R,
-      (p : Real)^(2*(extendedOddValuationWeight R S p+extraOddCost R S C p))) ≠ 0 :=
+      ((p : Real)^(2*(extendedOddValuationWeight R S p+extraOddCost R S C p)))) ≠ 0 :=
     (Finset.prod_pos (fun p hp => pow_pos (hpos p hp) _)).ne'
   rw [Real.log_mul (pow_ne_zero _ (by norm_num : (2 : Real) ≠ 0)) hprod,
     Real.log_pow,Real.log_prod]
