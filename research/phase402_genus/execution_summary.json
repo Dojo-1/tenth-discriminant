@@ -1,0 +1,39 @@
+{
+  "status": "M: bounded exact rational controls, classical identities external; no integrated Lean build",
+  "fields": 216,
+  "coefficient_checks": 11520,
+  "evaluations": 648,
+  "improved": 647,
+  "joint_extra": 198,
+  "positive_before": 0,
+  "positive_after": 0,
+  "new_positive": 0,
+  "genus_sizes": {
+    "2": 150,
+    "4": 63,
+    "8": 3
+  },
+  "abstract_cone_controls": 256,
+  "best": {
+    "D": -759,
+    "s": "1/2",
+    "base": -57.48247113045284,
+    "single": -54.80400314387126,
+    "joint": -54.632579929750435
+  },
+  "numeric": {
+    "precision": 50,
+    "dirichlet_interval_checks": 384,
+    "interval_overlap_checks": 192,
+    "global_bound_checks": 36,
+    "largest_interval_width": 0.04044666790944,
+    "min_actual_minus_certified": 0.9400054027506655,
+    "interval_proof": false
+  },
+  "source_git_blob_sha": {
+    "genus_cone_py": "0a58015ce8c4a5df85d607c83572ca2626a18442",
+    "interval_control_py": "a985c6c0366cce8d16d48d270936aa97c3e48b8a"
+  },
+  "independent_review": false,
+  "main_changed": false
+}
