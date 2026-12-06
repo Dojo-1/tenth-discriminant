@@ -409,3 +409,6 @@ import TenthDiscriminant.Phase394OriginalColumnBridge
 
 -- Phase406: conditional joint-column binary and coprime replacement bridge
 import TenthDiscriminant.Phase406JointColumnReplacement
+
+-- Phase407: integral coefficient-filtration source return
+import TenthDiscriminant.Phase407IntegralCoefficientFiltration
