@@ -66,9 +66,10 @@ theorem zsqrtdJetGram_eq_weightedGram {n : Nat}
   intro j hj
   apply Finset.sum_congr rfl
   intro a ha
-  rw [hcol i a j ha hj, hcol l a j ha hj, Fin.sum_univ_two]
-  simp [zsqrtdTrace, jetChannel, traceWeight, zsmul_eq_mul,
-    show 2*w j = w j+w j by omega, pow_add] <;> ring
+  rw [hcol i a j ha hj, hcol l a j ha hj, Fin.sum_univ_two,
+    show 2*w j = w j+w j by omega, pow_add]
+  generalize p^w j = k
+  simp [zsqrtdTrace, jetChannel, traceWeight, zsmul_eq_mul] <;> ring
 
 /-- Actual Phase228 source return, conditional on the extra normalized
 column witnesses and a valid injection-weight bound. The proven row
