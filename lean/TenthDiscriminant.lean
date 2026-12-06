@@ -406,3 +406,6 @@ import TenthDiscriminant.E41UniversalKernelTransition
 
 -- Phase404: repaired and independently checked-head Phase394 imports
 import TenthDiscriminant.Phase394OriginalColumnBridge
+
+-- Phase406: conditional joint-column binary and coprime replacement bridge
+import TenthDiscriminant.Phase406JointColumnReplacement
