@@ -425,3 +425,5 @@ import TenthDiscriminant.Phase408RowLower256
 import TenthDiscriminant.Phase408JointSelectionLog
 
 import TenthDiscriminant.Phase408UniformColumnGain
+
+import TenthDiscriminant.Phase408Field256Candidate

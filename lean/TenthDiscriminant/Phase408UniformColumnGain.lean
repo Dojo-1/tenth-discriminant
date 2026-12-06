@@ -251,7 +251,7 @@ private theorem selected_prime_bounds (p : Nat) (hp : p ∈ selectedPrimes) :
   rcases hp with h|h|h|h|h|h|h|h|h|h|h|h|h <;> subst p
   all_goals constructor
   all_goals first
-    | norm_num [normalizedColumnFloor,reciprocalLayers,finiteLayers]
+    | (norm_num [normalizedColumnFloor,reciprocalLayers,finiteLayers] <;> done)
     | simpa [primeLogFloor] using log_lower_2
     | simpa [primeLogFloor] using log_lower_3
     | simpa [primeLogFloor] using log_lower_5
@@ -320,11 +320,21 @@ theorem normalized_extraMass_lower (D : Nat) (hD : (256 : Nat)^4 ≤ D) :
   have hsum := finite_column_scalar
   unfold selectedPrimes at hsum
   rw [Finset.sum_insert hnot] at hsum
-  unfold extraMass
-  rw [add_div,Finset.sum_div]
-  simp_rw [mul_div_assoc,mul_comm (Real.log _)] at *
+  have he : extraMass R S C / comparisonScale R S =
+      ((2*selectionCost (R*S) C 2 : Nat)/comparisonScale R S)*Real.log 2 +
+      ∑ p ∈ oddPrimesBelow R,
+        ((2*extraOddCost R S C p : Nat)/comparisonScale R S)*Real.log (p : Real) := by
+    unfold extraMass
+    rw [add_div,Finset.sum_div]
+    congr 1
+    · ring
+    · apply Finset.sum_congr rfl
+      intro p hp
+      ring
+  change (1386/100000 : Real) ≤ extraMass R S C / comparisonScale R S
+  rw [he]
   dsimp [R,S,C] at *
-  nlinarith only [hb,ho,hsum]
+  linarith only [hb,ho,hsum]
 
 end
 end TenthDiscriminant.Phase408
