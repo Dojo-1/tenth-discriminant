@@ -3,7 +3,7 @@ function crossClock413(){
  const check=(v,m)=>{if(!v)throw Error(m)};
  function gcd(a,b){if(a<0n)a=-a;while(b)[a,b]=[b,a%b];return a}
  function Q(a,b=1n){a=BigInt(a);b=BigInt(b);if(b<0n){a=-a;b=-b}let g=gcd(a,b);return[a/g,b/g]}
- const add=(a,b)=>Q(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),sub=(a,b)=>add(a,[-b[0],b[1]]),mul=(a,b)=>Q(a[0]*b[0],a[1]*b[1]),div=(a,b)=>Q(a[0]*b[1],a[1]*b[0]),lt=(a,b)=>a[0]*b[1]<b[0]*a[1],num=a=>Number(a[0])/Number(a[1]),str=a=>a.join("/");
+ const add=(a,b)=>Q(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),sub=(a,b)=>add(a,[-b[0],b[1]]),mul=(a,b)=>Q(a[0]*b[0],a[1]*b[1]),div=(a,b)=>Q(a[0]*b[1],a[1]*b[0]),lt=(a,b)=>a[0]*b[1]<b[0]*a[1],num=a=>Number((a[0]*10n**18n)/a[1])/1e18,str=a=>a.join("/");
  function atanInterval(q,N){let t=Q(0);for(let n=0;n<N;n++)t=add(t,Q(n%2?-1:1,BigInt(2*n+1)*BigInt(q)**BigInt(2*n+1)));let t1=add(t,Q(N%2?-1:1,BigInt(2*N+1)*BigInt(q)**BigInt(2*N+1)));return lt(t,t1)?[t,t1]:[t1,t]}
  let a=atanInterval(5,16),b=atanInterval(239,8),piLo=sub(mul(Q(16),a[0]),mul(Q(4),b[1])),piHi=sub(mul(Q(16),a[1]),mul(Q(4),b[0]));
  check(lt(Q(3),piLo)&&lt(piHi,Q(22,7)),"Machin pi guards");
