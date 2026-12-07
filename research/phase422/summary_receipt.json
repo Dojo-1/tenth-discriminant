@@ -1,0 +1,450 @@
+{
+  "moments": {
+    "limit": 1000,
+    "counts": {
+      "fields": 303,
+      "character_values": 151074,
+      "half_nonzero": 53498,
+      "prefix_pass": 156,
+      "moments_pass": 239,
+      "cumulative_pass": 273,
+      "extra_moments": 83,
+      "extra_cumulative": 34,
+      "unresolved": 30,
+      "moment_queries": 3598,
+      "moment_terms": 803396,
+      "covered_blocks": 2070,
+      "exact_moment_fallbacks": 64,
+      "cumulative_queries": 2541,
+      "cumulative_terms": 602435
+    },
+    "strata": {
+      "500": {
+        "fields": 151,
+        "prefix_pass": 85,
+        "moments_pass": 121,
+        "cumulative_pass": 139,
+        "unresolved": 12
+      },
+      "1000": {
+        "fields": 152,
+        "prefix_pass": 71,
+        "moments_pass": 118,
+        "cumulative_pass": 134,
+        "unresolved": 18
+      }
+    },
+    "unresolved_or_failed_discriminants": [
+      67,
+      148,
+      163,
+      232,
+      235,
+      267,
+      312,
+      372,
+      403,
+      408,
+      427,
+      499,
+      520,
+      532,
+      555,
+      568,
+      627,
+      643,
+      683,
+      708,
+      723,
+      760,
+      772,
+      795,
+      823,
+      856,
+      883,
+      907,
+      947,
+      955
+    ],
+    "examples": {
+      "moments_not_prefix": {
+        "d": 19,
+        "tail_exponent": 7
+      },
+      "cumulative_not_moments": {
+        "d": 43,
+        "tail_exponent": 15,
+        "first_nonpositive_moment": 3,
+        "moment_sign": -1
+      }
+    }
+  },
+  "resolvent1000": {
+    "limit": 1000,
+    "counts": {
+      "fields": 303,
+      "resolvent_pass": 280,
+      "unresolved": 23,
+      "abel_positive": 303,
+      "abel_negative": 0,
+      "abel_unresolved": 0,
+      "abel_periods": 303,
+      "certificate_and_abel_positive": 280,
+      "nodes": 8160,
+      "endpoint_queries": 4546,
+      "endpoint_terms": 1031637,
+      "leaves": 4197,
+      "max_depth": 10
+    },
+    "strata": {
+      "500": {
+        "fields": 151,
+        "resolvent_pass": 143,
+        "abel_positive": 151
+      },
+      "1000": {
+        "fields": 152,
+        "resolvent_pass": 137,
+        "abel_positive": 152
+      }
+    },
+    "unresolved_or_failed_discriminants": [
+      163,
+      232,
+      267,
+      372,
+      403,
+      408,
+      427,
+      499,
+      520,
+      532,
+      568,
+      643,
+      683,
+      708,
+      723,
+      760,
+      772,
+      795,
+      856,
+      883,
+      907,
+      947,
+      955
+    ]
+  },
+  "resolvent2000": {
+    "limit": 2000,
+    "counts": {
+      "fields": 609,
+      "resolvent_pass": 547,
+      "unresolved": 62,
+      "abel_positive": 609,
+      "abel_negative": 0,
+      "abel_unresolved": 0,
+      "abel_periods": 609,
+      "certificate_and_abel_positive": 547,
+      "nodes": 29193,
+      "endpoint_queries": 15541,
+      "endpoint_terms": 7720445,
+      "leaves": 14808,
+      "max_depth": 13
+    },
+    "strata": {
+      "500": {
+        "fields": 151,
+        "resolvent_pass": 143,
+        "abel_positive": 151
+      },
+      "1000": {
+        "fields": 152,
+        "resolvent_pass": 137,
+        "abel_positive": 152
+      },
+      "1500": {
+        "fields": 152,
+        "resolvent_pass": 134,
+        "abel_positive": 152
+      },
+      "2000": {
+        "fields": 154,
+        "resolvent_pass": 133,
+        "abel_positive": 154
+      }
+    },
+    "unresolved_or_failed_discriminants": [
+      163,
+      232,
+      267,
+      372,
+      403,
+      408,
+      427,
+      499,
+      520,
+      532,
+      568,
+      643,
+      683,
+      708,
+      723,
+      760,
+      772,
+      795,
+      856,
+      883,
+      907,
+      947,
+      955,
+      1012,
+      1027,
+      1048,
+      1059,
+      1087,
+      1192,
+      1227,
+      1243,
+      1268,
+      1320,
+      1347,
+      1380,
+      1387,
+      1411,
+      1423,
+      1428,
+      1432,
+      1435,
+      1507,
+      1523,
+      1527,
+      1540,
+      1555,
+      1563,
+      1588,
+      1659,
+      1672,
+      1688,
+      1752,
+      1780,
+      1787,
+      1807,
+      1848,
+      1864,
+      1867,
+      1892,
+      1983,
+      1992,
+      1995
+    ],
+    "negative_resolvent_D_minus_163": {
+      "d": 163,
+      "kind": "negative_endpoint",
+      "j": 0,
+      "k": 1,
+      "left_interval": [
+        9999999999999960,
+        10000000000000041
+      ],
+      "right_interval": [
+        -253661820199154,
+        -253661820199073
+      ],
+      "abel_interval": [
+        0.065877417029866,
+        0.2746187013652312
+      ]
+    }
+  },
+  "uniform_initial": {
+    "limit": 2000,
+    "counts": {
+      "fields": 609,
+      "raw_pass": 608,
+      "abel_pass": 609,
+      "union_pass": 609,
+      "unresolved": 0,
+      "raw_only": 0,
+      "abel_only": 1,
+      "raw_nodes": 45081,
+      "endpoints": 23479,
+      "raw_leaves": 22837,
+      "raw_depth": 12,
+      "raw_margin": 247376301256,
+      "abel_nodes": 1089,
+      "abel_leaves": 849,
+      "abel_depth": 7,
+      "abel_margin": 2802981862807
+    },
+    "strata": {
+      "500": {
+        "fields": 151,
+        "raw_pass": 151,
+        "abel_pass": 151,
+        "union_pass": 151
+      },
+      "1000": {
+        "fields": 152,
+        "raw_pass": 152,
+        "abel_pass": 152,
+        "union_pass": 152
+      },
+      "1500": {
+        "fields": 152,
+        "raw_pass": 151,
+        "abel_pass": 152,
+        "union_pass": 152
+      },
+      "2000": {
+        "fields": 154,
+        "raw_pass": 154,
+        "abel_pass": 154,
+        "union_pass": 154
+      }
+    },
+    "unresolved_or_failed_discriminants": [
+      1411
+    ],
+    "raw_failure": {
+      "d": 1411,
+      "raw_pass": false,
+      "abel_pass": true,
+      "failures": {
+        "raw": {
+          "j": 16384,
+          "b": 32768,
+          "lower_scaled": -59656024307529
+        }
+      }
+    }
+  },
+  "uniform_corrected": {
+    "limit": 2000,
+    "counts": {
+      "fields": 609,
+      "raw_pass": 609,
+      "abel_pass": 609,
+      "union_pass": 609,
+      "unresolved": 0,
+      "raw_only": 0,
+      "abel_only": 0,
+      "raw_nodes": 48163,
+      "endpoints": 24995,
+      "raw_leaves": 24386,
+      "raw_depth": 14,
+      "raw_margin": 90942414634,
+      "abel_nodes": 1089,
+      "abel_leaves": 849,
+      "abel_depth": 7,
+      "abel_margin": 2802981862807
+    },
+    "strata": {
+      "500": {
+        "fields": 151,
+        "raw_pass": 151,
+        "abel_pass": 151,
+        "union_pass": 151
+      },
+      "1000": {
+        "fields": 152,
+        "raw_pass": 152,
+        "abel_pass": 152,
+        "union_pass": 152
+      },
+      "1500": {
+        "fields": 152,
+        "raw_pass": 152,
+        "abel_pass": 152,
+        "union_pass": 152
+      },
+      "2000": {
+        "fields": 154,
+        "raw_pass": 154,
+        "abel_pass": 154,
+        "union_pass": 154
+      }
+    },
+    "unresolved_or_failed_discriminants": [],
+    "examples": {
+      "19": {
+        "raw_pass": true,
+        "abel_pass": true,
+        "raw_nodes": 11,
+        "abel_nodes": 1,
+        "raw_margin": 0.0855975741921606,
+        "abel_margin": 0.6046681153223094,
+        "raw_depth": 3,
+        "abel_depth": 0
+      },
+      "43": {
+        "raw_pass": true,
+        "abel_pass": true,
+        "raw_nodes": 37,
+        "abel_nodes": 1,
+        "raw_margin": 0.0416952334441569,
+        "abel_margin": 0.1892981266572736,
+        "raw_depth": 5,
+        "abel_depth": 0
+      },
+      "67": {
+        "raw_pass": true,
+        "abel_pass": true,
+        "raw_nodes": 67,
+        "abel_nodes": 3,
+        "raw_margin": 0.0006132736404284,
+        "abel_margin": 0.1654979709345005,
+        "raw_depth": 6,
+        "abel_depth": 1
+      },
+      "163": {
+        "raw_pass": true,
+        "abel_pass": true,
+        "raw_nodes": 509,
+        "abel_nodes": 15,
+        "raw_margin": 5.31786383997e-05,
+        "abel_margin": 0.0134163824630898,
+        "raw_depth": 10,
+        "abel_depth": 4
+      },
+      "232": {
+        "raw_pass": true,
+        "abel_pass": true,
+        "raw_nodes": 97,
+        "abel_nodes": 7,
+        "raw_margin": 0.0018399792825481,
+        "abel_margin": 0.1032075480964999,
+        "raw_depth": 7,
+        "abel_depth": 3
+      }
+    }
+  },
+  "hostile": {
+    "period_length": 64,
+    "mean_numerator": 56,
+    "abel_interval_scaled": [
+      -4651518191129031,
+      -926189265609927
+    ],
+    "scale": 10000000000000000,
+    "periods": 2,
+    "raw_pass": false,
+    "grouped_pass": false,
+    "nodes": {
+      "raw_nodes": 15,
+      "endpoints": 16,
+      "abel_nodes": 15
+    },
+    "failure": {
+      "raw": {
+        "j": 16384,
+        "b": 32768,
+        "lower_scaled": -3751777989178232
+      },
+      "abel": {
+        "j": 16384,
+        "b": 32768,
+        "lower_scaled": -7484700529345323
+      }
+    }
+  }
+}
