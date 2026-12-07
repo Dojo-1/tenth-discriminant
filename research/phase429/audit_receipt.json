@@ -1,0 +1,7 @@
+{
+  "method": "Direct common-denominator integer cross-multiplication, separately coded from reduced-rational guard",
+  "firstChecks": 36,
+  "gridChecks": 636,
+  "exactMargins": 63,
+  "allPass": true
+}

@@ -1,0 +1,13 @@
+# Phase 429 — compensated near-one zero forcing
+
+Parent Phase428 32e1d1dda1db83573db2d4c70a30bf05d71deb74. Phase428 boundary-prefix and zero-forcing receipts recovered from the live branch, not rerun. Frozen previous formal determinant head 7b5cb9132a915b32b21e0b34525b1fd103685b52; no new CI, no public-main write or changes under lean/. The analytic research does not import the universal Liouville positivity hypothesis.
+
+See THEOREM.md for the two-sided principal-ray Poisson compensation and the exact sufficient guard. In contrast with the Phase428 finite Liouville mechanism, it needs no upper discriminant ceiling; it applies to h<=H<=Hmax in the stated unbounded discriminant domains. The result forces a hypothetical small-class-number field to have a real zero near one, not a zero-exclusion result. The previous Phase412 asymptotic constant 6/pi remains credited; no novelty claim.
+
+Executed exact BigInt guards under PROTOCOL.md: 12 (c,Hmax) pairs, three matched sufficient inequalities, k=4..32. The compensated debt is strictly smaller than the dropped-complement debt in all 316 comparable parameter cells. At c=2,Hmax=100,d>=2^32 the compensated margin is +0.010152993632119573, finite sixteen-ray margin -0.031105639110305897, dropped-complement all-ray margin -0.0005701012352477908. The earlier finite-ray theorem at its own larger proximity constant is not refuted. First positive dyadic floor for c=2,Hmax=1: 2^28 finite rays, 2^26 uncompensated all rays, 2^20 compensated. No claim of optimal floor; first means first on the preregistered dyadic grid. All exact margins, first crossings, and previous failed guards are retained in guard_receipt.json. Separate direct common-denominator integer implementation checks all 36 first-crossing results, 636 grid entries (including rejected guards), and 63 exact recorded margins; all pass. This audit is algorithmically separate, not independent human authorship.
+
+Reproduce from repository root:
+    node research/phase429/poisson_guards.mjs
+    node research/phase429/audit_guards.mjs
+
+The function bodies were executed directly in JS code mode, then exported with Node invocation wrappers, not separately run in Node. Exact receipt values are strings; decimal margins are illustrative conversions. Classical Epstein/Poisson, actual-field and gamma/zeta identifications remain external to Lean. No fresh formal build, independent mathematical review, actual zero isolation, classification, or determinant contraction. Further target: source-locked zero-exclusion bridge (not merely forcing) or independently formalize the compensated scalar guard and the underlying actual-field identity.
