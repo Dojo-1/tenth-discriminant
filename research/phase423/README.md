@@ -1,0 +1,32 @@
+# Phase 423: centered periodic primitives and compressed Fourier-tail certificates
+
+Parent b62579209de31ccb42fcccb2e9ebd5268fa6d77f. Live exact formal head 7b5cb9132a915b32b21e0b34525b1fd103685b52 remains unchanged; run 47762480184 completed successfully. No new CI, no public-main write, no new Lean proof. Independent review #50 remains outstanding. This sidecar advances the complementary real-sign line, not the determinant threshold.
+
+## Paper-level derivation
+
+For D=-d negative fundamental, chi=chi_D primitive odd quadratic, A(t)=sum_{1<=n<=t}chi(n), mu=mean(A) over a period, P0=A-mu. Define P_(j+1) as the primitive of P_j with zero period mean. Every P_j is periodic; reflection about d/2 gives P_j(d-t)=(-1)^j P_j(t) (a.e. for P0). Odd-index primitives therefore vanish at integer multiples of d. For N=md, B_N(s)=sum_{n=1}^{N-1} A(n) integral_n^{n+1} t^(-s-1)dt, real s>0, Abel summation and three integrations by parts give
+
+L(s)/s = B_N(s)+mu*N^(-s)/s -(s+1)*P2(0)*N^(-s-2)+E3,
+|E3| <= (s+1)*(s+2)*||P3||_infinity*N^(-s-3).
+
+The uncentered F2=int_0^t P1 satisfies F2=P2-P2(0); the intermediate second-order remainder is (s+1)*(s+2)*int_N^infinity F2(t)t^(-s-3)dt. Thus a lower bound on F2 yields a lower remainder bound (s+1)*inf(F2)*N^(-s-2). In the algorithm use min of the previous and new upper error debts; no weakening of the earlier lower certificate. The finite interval part is exactly the same directed Abel weight bound as Phase422.
+
+With convention exp(-2*pi*i*k*t/d) for Fourier coefficients, the primitive odd quadratic Gauss sum is i*sqrt(d) in the positive-exponent convention. For nonzero k, P0_hat(k)=-sqrt(d)*chi(k)/(2*pi*k), and P_j_hat(k)=P0_hat(k)*(d/(2*pi*i*k))^j. The Fourier series is absolutely convergent for j>=1. Therefore ||P1||<=d^(3/2)/12, ||P3||<=d^(7/2)/720 (zeta(2), zeta(4)); P2(0)=d^(5/2)*L(3,chi)/(4*pi^3)>0 by the absolutely convergent Euler product. References: NIST DLMF 27.10.9-12 (primitive Gauss sums), https://dlmf.nist.gov/27.10 ; quadratic Gauss sum signed evaluation, https://www2.math.uu.se/~ast10761/analtalt08/www_notes.pdf , Theorem 5.13. Classical facts are external, not new Lean theorems. For N=md, s in [1/2,1], |E3| <= (s+1)*(s+2)*m^(-s-3)*d^(1/2-s)/720 <= 1/(120*m^(7/2)). This is a uniform remainder bound, NOT uniform sign exclusion: B_N(s)+mu*N^(-s)/s and the negative boundary term remain. For d>4 the classical class-number identity gives mu=h(D); its positivity alone does not control B_N(s). The Phase422 hostile noncharacter remains a useful counterworld to any proof using oddness and mu>0 alone.
+
+## Exact finite instrument
+
+Use integer polynomial coefficients on each unit interval: b_n=d*A(n)-sum A, U=d*P1, V=2d*F2, with increments U'=U+b, V'=V+2U+b. w=sum(3V+3U+b), mean(F2)=w/(6d^2). P3 on interval n has scaled cubic numerator Z+(3dV-w)t+3dU*t^2+db*t^3 (denominator 6d^2). Bernstein coefficients enclose the entire interval, not just integer endpoints. Check reflection parity and closure for U,V,Z exactly; check conductor Fourier bounds at integer endpoints, positive P2(0), and independent Kronecker implementations. The exact local and spectral certificates use no class-group oracle. For the compressed Fourier arm compute L(3) from the first eight chi values plus absolute tail <=1/128. Use rational pi bounds, integer sqrt brackets and outward rounding. This arm needs A, mu and eight coefficients, not construction of P1,P2,P3; full finite A over one period remains necessary. The local polynomials are an audit instrument for the spectral arm, not an input. Compare first/third Fourier and exact local third at the same N=d, grid and caps. Record raw nodes and endpoint term counts; no equal-cost wall-clock claim.
+
+## Executed finite results [M]
+
+See PREREGISTRATION.md, SPECTRAL_PROTOCOL.md and summary_receipt.json. Full exact local sweep d<=5000: 1522 fields, 3813507 unit intervals, independent Kronecker agreement, all P1/P3 Fourier endpoint controls and primitive closure/reflection checks pass. Separate direct Abel interval at 7/8 strictly positive for every field. One period: 1520/1522 first, 1522 second and third; D=-1411 and -2787 fail the first sufficient bound, not the actual L-function. Two periods all pass for all three bounds. d<=2000 subset reproduces Phase422 two-period first node count 1089. Phase422 synthetic odd length-64 sequence, negative direct interval [-0.4651518191129031,-0.0926189265609927], rejected by all local arms. F2 Bernstein upper bound was zero (and hence F2<=0) for all 1522 actual fields; no global sign theorem is claimed. This is a new bounded pattern, not an assumption of the certificate.
+
+Matched spectral sweep through 5000 at N=d: first Fourier 1520/1522, third Fourier 1522/1522, local third 1522/1522. Nodes 3228/2956/2954; endpoint queries 3911/3761/3760; finite terms 10045875/9649023/9647613. Third Fourier matches local third node count in 1521 fields. All 1522 exact boundary coefficients lie within eight-coefficient Fourier enclosures. Subdivision counts include failed covers; finite terms do not include primitive setup, character generation, or audit costs. The spectral method does not execute higher primitive construction as part of the certificate but the test still does it for validation. No new speed benchmark, no general zero-free region. Conditional on the classical character and functional-equation identifications, all tested fields have L(s)>0 on [1/2,1] and by functional symmetry on (0,1). The finite domain excludes d=3,4, which are separate trivial paired-character controls.
+
+Reproduce from repository root:
+
+    python research/phase423/primitive_tail.py 2000
+    python research/phase423/primitive_tail.py 5000
+    python research/phase423/spectral_tail.py 5000
+
+The Phase422 dependencies moment_sign.py and uniform_abel.py were verified by Git blob hash against the live parent, resolvent_sign.py also checked before commit. Smoke run <=100. The complete receipts were executed locally; the committed compact summary excludes timing and detailed successful examples; full JSON remains available in the local reproduction package. No fresh formal build, no independent human review. Next mathematical target is a quantitative lower bound on the signed finite term, relative to the explicit boundary debt. The tail has now been separated from that harder sign problem; its uniform boundedness cannot be promoted into a theorem about the sign of the whole function.

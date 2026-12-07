@@ -1,0 +1,284 @@
+{
+  "local2000": {
+    "limit": 2000,
+    "scale": 10000000000000000,
+    "counts": {
+      "fields": 609,
+      "character_values": 611085,
+      "primitive_intervals": 611085,
+      "F2_nonpositive_bernstein": 609,
+      "direct_positive": 609,
+      "direct_unresolved": 0
+    },
+    "by_periods": {
+      "1": {
+        "fields": 609,
+        "second_root_gain": 609,
+        "third_root_gain": 609,
+        "second_only": 1,
+        "third_only": 0,
+        "second_fewer_nodes": 19,
+        "third_fewer_nodes": 8,
+        "first_pass": 608,
+        "second_pass": 609,
+        "third_pass": 609,
+        "endpoint_queries": 1480,
+        "finite_terms": 1535442,
+        "first_nodes": 1085,
+        "first_leaves": 839,
+        "first_depth": 6,
+        "first_margin": 4262867594325,
+        "second_nodes": 1071,
+        "second_leaves": 840,
+        "second_depth": 7,
+        "second_margin": 15255086736177,
+        "third_nodes": 1051,
+        "third_leaves": 830,
+        "third_depth": 7,
+        "third_margin": 2513783381250
+      },
+      "2": {
+        "fields": 609,
+        "second_root_gain": 609,
+        "third_root_gain": 609,
+        "second_only": 0,
+        "third_only": 0,
+        "second_fewer_nodes": 12,
+        "third_fewer_nodes": 2,
+        "first_pass": 609,
+        "second_pass": 609,
+        "third_pass": 609,
+        "endpoint_queries": 1458,
+        "finite_terms": 3019814,
+        "first_nodes": 1089,
+        "first_leaves": 849,
+        "first_depth": 7,
+        "first_margin": 2802981862807,
+        "second_nodes": 1057,
+        "second_leaves": 833,
+        "second_depth": 7,
+        "second_margin": 6585703203303,
+        "third_nodes": 1053,
+        "third_leaves": 831,
+        "third_depth": 7,
+        "third_margin": 5145715280643
+      }
+    },
+    "max_fourier_bound_ratio_squared": {
+      "d": 1483,
+      "ratio": "1865203344/3261545587"
+    },
+    "failures": [
+      {
+        "d": 1411,
+        "periods": 1,
+        "passed": {
+          "first": false,
+          "second": true,
+          "third": true
+        },
+        "fail": {
+          "first": {
+            "j": 16384,
+            "b": 32768,
+            "lower_scaled": -51061907869003
+          }
+        }
+      }
+    ],
+    "hostile": {
+      "direct_interval_scaled": [
+        -4651518191129031,
+        -926189265609927
+      ],
+      "passed": [
+        false,
+        false,
+        false
+      ]
+    },
+    "shared_power_table_new_endpoints": 32
+  },
+  "local5000": {
+    "limit": 5000,
+    "scale": 10000000000000000,
+    "counts": {
+      "fields": 1522,
+      "character_values": 3813507,
+      "primitive_intervals": 3813507,
+      "F2_nonpositive_bernstein": 1522,
+      "direct_positive": 1522,
+      "direct_unresolved": 0
+    },
+    "by_periods": {
+      "1": {
+        "fields": 1522,
+        "second_root_gain": 1522,
+        "third_root_gain": 1522,
+        "second_only": 2,
+        "third_only": 0,
+        "second_fewer_nodes": 51,
+        "third_fewer_nodes": 18,
+        "first_pass": 1520,
+        "second_pass": 1522,
+        "third_pass": 1522,
+        "endpoint_queries": 3859,
+        "finite_terms": 9899497,
+        "first_nodes": 3060,
+        "first_leaves": 2275,
+        "first_depth": 7,
+        "first_margin": 3918474176447,
+        "second_nodes": 2998,
+        "second_leaves": 2260,
+        "second_depth": 7,
+        "second_margin": 744407692544,
+        "third_nodes": 2954,
+        "third_leaves": 2238,
+        "third_depth": 7,
+        "third_margin": 2513783381250
+      },
+      "2": {
+        "fields": 1522,
+        "second_root_gain": 1522,
+        "third_root_gain": 1522,
+        "second_only": 0,
+        "third_only": 0,
+        "second_fewer_nodes": 35,
+        "third_fewer_nodes": 6,
+        "first_pass": 1522,
+        "second_pass": 1522,
+        "third_pass": 1522,
+        "endpoint_queries": 3807,
+        "finite_terms": 19537907,
+        "first_nodes": 3048,
+        "first_leaves": 2285,
+        "first_depth": 8,
+        "first_margin": 1119657398131,
+        "second_nodes": 2962,
+        "second_leaves": 2242,
+        "second_depth": 7,
+        "second_margin": 4303109653157,
+        "third_nodes": 2950,
+        "third_leaves": 2236,
+        "third_depth": 7,
+        "third_margin": 2114798262213
+      }
+    },
+    "max_fourier_bound_ratio_squared": {
+      "d": 3667,
+      "ratio": "28442147904/49309741963"
+    },
+    "failures": [
+      {
+        "d": 1411,
+        "periods": 1,
+        "passed": {
+          "first": false,
+          "second": true,
+          "third": true
+        },
+        "fail": {
+          "first": {
+            "j": 16384,
+            "b": 32768,
+            "lower_scaled": -51061907869003
+          }
+        }
+      },
+      {
+        "d": 2787,
+        "periods": 1,
+        "passed": {
+          "first": false,
+          "second": true,
+          "third": true
+        },
+        "fail": {
+          "first": {
+            "j": 16384,
+            "b": 32768,
+            "lower_scaled": -62459849963776
+          }
+        }
+      }
+    ],
+    "hostile": {
+      "direct_interval_scaled": [
+        -4651518191129031,
+        -926189265609927
+      ],
+      "passed": [
+        false,
+        false,
+        false
+      ]
+    },
+    "shared_power_table_new_endpoints": 33
+  },
+  "spectral5000": {
+    "limit": 5000,
+    "scale": 10000000000000000,
+    "K": 8,
+    "counts": {
+      "fields": 1522,
+      "coefficient_checks": 1522,
+      "first_bound_checks": 1522,
+      "character_values": 3813507,
+      "spectral_new_fields": 2,
+      "spectral_fewer_nodes": 98,
+      "spectral_root_debt_gain": 1522,
+      "spectral_exact_node_match": 1521,
+      "spectral_root_better_than_exact": 0
+    },
+    "arms": {
+      "fourier_first": {
+        "passed": 1520,
+        "nodes": 3228,
+        "leaves": 2359,
+        "endpoint_queries": 3911,
+        "finite_terms": 10045875,
+        "max_depth": 9
+      },
+      "fourier_third": {
+        "passed": 1522,
+        "nodes": 2956,
+        "leaves": 2239,
+        "endpoint_queries": 3761,
+        "finite_terms": 9649023,
+        "max_depth": 7
+      },
+      "local_third": {
+        "passed": 1522,
+        "nodes": 2954,
+        "leaves": 2238,
+        "endpoint_queries": 3760,
+        "finite_terms": 9647613,
+        "max_depth": 7
+      }
+    },
+    "failures": [
+      {
+        "d": 1411,
+        "arm": "fourier_first",
+        "fail": {
+          "first": {
+            "j": 16384,
+            "b": 32768,
+            "lower_scaled": -271023040760257
+          }
+        }
+      },
+      {
+        "d": 2787,
+        "arm": "fourier_first",
+        "fail": {
+          "first": {
+            "j": 16384,
+            "b": 32768,
+            "lower_scaled": -295788651502772
+          }
+        }
+      }
+    ]
+  }
+}
