@@ -213,7 +213,7 @@ function quotientAnalytic418(){
  function mass(labels,d){let out=0n;for(let x of labels){let n=BigInt(rep(d,x).n);check(L%n===0n,"common weight denominator");out+=L/n}return out}
  const decimal=x=>Number(x)/Number(L);
  const counts={fields:0,setupProducts:0,subgroupClosureProducts:0,subgroupClosureChecks:0,tests:0,cosets:0,projectorVarianceChecks:0,nonzeroComplement:0,genusChecks:0,oracleLabels:0,capacityChecks:0,directProducts:0,quotientProducts:0};
- let optimizedChecks=0,optimizedProducts=0,minGap=null,analyticBest=null;
+ let optimizedChecks=0,optimizedProducts=0,minGap=null,analyticBest=null,positiveCases=[];
  let analyticCounts=NORM_CAPS.map(N=>({N,envelopes:0,validChecks:0,strictGain:0,rawGain:0,positive:0,full64Dominates:0,fieldsWithGain:0}));
  function analyticBound(G,labels,key,d,H,mom){
   let ell=G.sigs.map(()=>-BigInt(Math.floor(H/G.g))*G.nullCost);
@@ -278,7 +278,7 @@ function quotientAnalytic418(){
     C.full64Dominates++;C.envelopes++;
     if(qb>db)C.rawGain++;
     if(qenv>denv){C.strictGain++;gainField=true;let v={N:z.N,d,H,h,g,work:Q.work,direct:Number(denv)/Number(analytic.P),quotient:Number(qenv)/Number(analytic.P),gain:String(qenv-denv),gainDecimal:Number(qenv-denv)/Number(analytic.P)};if(!analyticBest||BigInt(v.gain)>BigInt(analyticBest.gain))analyticBest=v}
-    if(qenv>0n)C.positive++;
+    if(qenv>0n){C.positive++;positiveCases.push({N:z.N,d,H,h,g,validHypothesis:h<=H,direct:Number(denv)/Number(analytic.P),quotient:Number(qenv)/Number(analytic.P),full:Number(fenv)/Number(analytic.P),global:[Number(global[0])/Number(analytic.P),Number(global[1])/Number(analytic.P)],newPositive:denv<=0n,capacity:qCap});}
     if(h<=H){
      check(qenv<=global[0]&&denv<=global[0]&&fenv<=global[0],"independent actual-field interval");
      C.validChecks++;let gap=global[0]-qenv;if(minGap===null||gap<minGap)minGap=gap;
@@ -299,6 +299,6 @@ function quotientAnalytic418(){
    if(qCap>dCap&&examples.length<8)examples.push({N:z.N,...e});
   }
  }
- return{scope:"actual subgroup orbit completion; matched local product counts after shared setup, exact rational occupation mass and conditional class bound; full reduced forms only for validation; no new analytic zero exclusion or Lean proof",LIMIT,PRIMES,CAP,STEPS,NORM_CAPS,counts,strata,examples,products,optimizedChecks,optimizedProducts,analyticCounts,analyticBest,minActualIntervalGap:Number(minGap)/Number(analytic.P)};
+ return{scope:"actual subgroup orbit completion; matched local product counts after shared setup, exact rational occupation mass and conditional class bound; full reduced forms only for validation; no new analytic zero exclusion or Lean proof",LIMIT,PRIMES,CAP,STEPS,NORM_CAPS,counts,strata,examples,products,optimizedChecks,optimizedProducts,analyticCounts,analyticBest,positiveCases,minActualIntervalGap:Number(minGap)/Number(analytic.P)};
 }
 console.log(JSON.stringify(quotientAnalytic418(),null,2));

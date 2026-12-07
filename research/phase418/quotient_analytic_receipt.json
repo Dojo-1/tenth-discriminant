@@ -321,5 +321,75 @@
     "gain": "365490927881014",
     "gainDecimal": 3.65490927881014
   },
+  "positiveCases": [
+    {
+      "N": 8,
+      "d": 3235,
+      "H": 2,
+      "h": 6,
+      "g": 2,
+      "validHypothesis": false,
+      "direct": 0.27519191825029,
+      "quotient": 0.27519191825029,
+      "full": 0.66265668997381,
+      "global": [
+        -1.95275111404002,
+        -1.91183181443378
+      ],
+      "newPositive": false,
+      "capacity": 2
+    },
+    {
+      "N": 16,
+      "d": 3235,
+      "H": 2,
+      "h": 6,
+      "g": 2,
+      "validHypothesis": false,
+      "direct": 0.27519191825029,
+      "quotient": 0.27519191825029,
+      "full": 0.66265668997381,
+      "global": [
+        -1.95275111404002,
+        -1.91183181443378
+      ],
+      "newPositive": false,
+      "capacity": 2
+    },
+    {
+      "N": 8,
+      "d": 3763,
+      "H": 2,
+      "h": 6,
+      "g": 2,
+      "validHypothesis": false,
+      "direct": 0.18510476050925,
+      "quotient": 0.18510476050925,
+      "full": 0.50866510222281,
+      "global": [
+        -1.89792923887444,
+        -1.85873913810737
+      ],
+      "newPositive": false,
+      "capacity": 2
+    },
+    {
+      "N": 16,
+      "d": 3763,
+      "H": 2,
+      "h": 6,
+      "g": 2,
+      "validHypothesis": false,
+      "direct": 0.18510476050925,
+      "quotient": 0.18510476050925,
+      "full": 0.50866510222281,
+      "global": [
+        -1.89792923887444,
+        -1.85873913810737
+      ],
+      "newPositive": false,
+      "capacity": 2
+    }
+  ],
   "minActualIntervalGap": 0.36831744205712
 }
