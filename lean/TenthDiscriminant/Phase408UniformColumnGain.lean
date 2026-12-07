@@ -59,10 +59,15 @@ theorem normalized_selection_cost (R S C p : Nat)
   have hcard : (Finset.Ico 2 7).card = 5 := by decide
   rw [Finset.sum_sub_distrib,← Finset.mul_sum,Finset.sum_const,hcard] at h
   simp only [nsmul_eq_mul] at h
-  unfold reciprocalLayers selectionCost
-  push_cast
-  simp only [Finset.mul_sum,Finset.sum_div]
-  convert h using 1 <;> ring
+  have hr : (2*selectionCost (R*S) C p : Nat)/comparisonScale R S =
+      ∑ e ∈ Finset.Ico 2 7,
+        ((2*floorSum (R*S) (C*p^e) : Nat)/comparisonScale R S) := by
+    unfold selectionCost
+    push_cast
+    rw [Finset.mul_sum,Finset.sum_div]
+  rw [hr]
+  unfold reciprocalLayers
+  simpa only [Nat.cast_ofNat, div_eq_mul_inv, one_mul] using h
 
 /-- All dimensional hypotheses are from the same new radius. -/
 theorem radius256_capacity (D : Nat) (hD : (256 : Nat)^4 ≤ D) :
@@ -266,6 +271,47 @@ private theorem selected_prime_bounds (p : Nat) (hp : p ∈ selectedPrimes) :
     | simpa [primeLogFloor] using log_lower_37
     | simpa [primeLogFloor] using log_lower_41
 
+/-- Small rational certificates isolate the expensive denominator arithmetic
+at each prime before the final aggregate. -/
+private def primeMassNumerator (p : Nat) : Nat :=
+  match p with
+  | 2 => 645659
+  | 3 => 350669
+  | 5 => 154703
+  | 7 => 89092
+  | 11 => 41919
+  | 13 => 31617
+  | 17 => 20029
+  | 19 => 16555
+  | 23 => 11915
+  | 29 => 7973
+  | 31 => 7099
+  | 37 => 5211
+  | 41 => 4352
+  | _ => 0
+
+private def primeMassFloor (p : Nat) : Real :=
+  (primeMassNumerator p : Real)/100000000
+
+-- Kernel-computable finite natural sum, separated from real normalization.
+private theorem primeMassNumerator_sum :
+    (∑ p ∈ selectedPrimes, primeMassNumerator p) = 1386793 := by decide
+
+private theorem finite_mass_floor :
+    (1386/100000 : Real) ≤ ∑ p ∈ selectedPrimes, primeMassFloor p := by
+  calc
+    _ ≤ (1386793 : Real)/100000000 := by norm_num
+    _ = _ := by
+      simp only [primeMassFloor, ← Finset.sum_div, ← Nat.cast_sum,
+        primeMassNumerator_sum, Nat.cast_ofNat]
+
+private theorem primeMassFloor_le (p : Nat) (hp : p ∈ selectedPrimes) :
+    primeMassFloor p ≤ normalizedColumnFloor p*primeLogFloor p := by
+  simp [selectedPrimes,selectedOddSet,oddHorizontalPrimes] at hp
+  rcases hp with h|h|h|h|h|h|h|h|h|h|h|h|h <;> subst p
+  all_goals norm_num [primeMassFloor,primeMassNumerator,normalizedColumnFloor,reciprocalLayers,
+    finiteLayers,primeLogFloor]
+
 theorem finite_column_scalar :
     (1386/100000 : Real) ≤
       ∑ p ∈ selectedPrimes, (normalizedColumnFloor p*Real.log (p : Real)) := by
@@ -275,11 +321,11 @@ theorem finite_column_scalar :
     intro p hp
     exact mul_le_mul_of_nonneg_left (selected_prime_bounds p hp).2
       (selected_prime_bounds p hp).1
-  have hs : (1386/100000 : Real) ≤
+  have hs := finite_mass_floor
+  have hm : (∑ p ∈ selectedPrimes, primeMassFloor p) ≤
       ∑ p ∈ selectedPrimes, (normalizedColumnFloor p*primeLogFloor p) := by
-    norm_num [selectedPrimes,selectedOddSet,oddHorizontalPrimes,
-      normalizedColumnFloor,reciprocalLayers,finiteLayers,primeLogFloor]
-  exact hs.trans h
+    exact Finset.sum_le_sum (fun p hp => primeMassFloor_le p hp)
+  exact hs.trans (hm.trans h)
 
 theorem normalized_extraMass_lower (D : Nat) (hD : (256 : Nat)^4 ≤ D) :
     (1386/100000 : Real) ≤

@@ -1,0 +1,301 @@
+{
+  "scope": "bounded exact local ideal-product reduction, square generators in principal genus, relative order and Lagrange divisibility; full reduced-form enumeration only for validation; not Lean proof or new h=1 endpoint",
+  "LIMIT": 5000,
+  "PRIMES": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    13,
+    17,
+    19
+  ],
+  "CAP": 64,
+  "STEPS": 16,
+  "counts": {
+    "fields": 1522,
+    "noNontrivialGenerators": 64,
+    "generatorProducts": 5243,
+    "relativeProducts": 35237,
+    "individualProducts": 34807,
+    "bfsProducts": 35011,
+    "exactRelativeOrders": 1520,
+    "closedExtensions": 1513,
+    "overCap": 7,
+    "unclosed": 987,
+    "relativeBeatsIndividual": 527,
+    "individualBeatsRelative": 3,
+    "relativeBeatsBfs": 299,
+    "bfsBeatsRelative": 158,
+    "relativeBeatsBoth": 193,
+    "combinedBeatsBoth": 204,
+    "relativeExact": 1360,
+    "individualExact": 835,
+    "bfsExact": 1114,
+    "combinedExact": 1423,
+    "divisibilityChecks": 6088,
+    "boundChecks": 6088,
+    "independentPrincipalChecks": 23109,
+    "independentPrincipalHits": 682
+  },
+  "bands": {
+    "5..1000": {
+      "fields": 303,
+      "relativeGain": 15,
+      "combinedGain": 15
+    },
+    "1001..2500": {
+      "fields": 458,
+      "relativeGain": 62,
+      "combinedGain": 63
+    },
+    "2501..5000": {
+      "fields": 761,
+      "relativeGain": 116,
+      "combinedGain": 126
+    }
+  },
+  "exclusions": {
+    "1": {
+      "individual": 1515,
+      "bfs": 1515,
+      "relative": 1515,
+      "combined": 1515,
+      "relativeOnly": 0
+    },
+    "2": {
+      "individual": 1495,
+      "bfs": 1495,
+      "relative": 1495,
+      "combined": 1495,
+      "relativeOnly": 0
+    },
+    "5": {
+      "individual": 1388,
+      "bfs": 1399,
+      "relative": 1399,
+      "combined": 1399,
+      "relativeOnly": 0
+    },
+    "10": {
+      "individual": 1013,
+      "bfs": 1101,
+      "relative": 1108,
+      "combined": 1108,
+      "relativeOnly": 4
+    },
+    "20": {
+      "individual": 345,
+      "bfs": 557,
+      "relative": 498,
+      "combined": 592,
+      "relativeOnly": 28
+    },
+    "50": {
+      "individual": 19,
+      "bfs": 53,
+      "relative": 52,
+      "combined": 81,
+      "relativeOnly": 18
+    },
+    "100": {
+      "individual": 0,
+      "bfs": 0,
+      "relative": 0,
+      "combined": 0,
+      "relativeOnly": 0
+    }
+  },
+  "best": {
+    "d": 3527,
+    "g": 1,
+    "h": 65,
+    "gain": 33,
+    "relative": 65,
+    "individual": 9,
+    "bfs": 32,
+    "combined": 65,
+    "budget": 55,
+    "individualWork": 55,
+    "bfsWork": 55,
+    "relations": [
+      {
+        "p": 2,
+        "base": 1,
+        "relativeOrder": 13,
+        "index": 13,
+        "relation": "1,1,882"
+      },
+      {
+        "p": 3,
+        "base": 13,
+        "relativeOrder": 5,
+        "index": 65,
+        "relation": "16,11,57"
+      },
+      {
+        "p": 7,
+        "base": 13,
+        "relativeOrder": 5,
+        "index": 65,
+        "relation": "16,11,57"
+      },
+      {
+        "p": 11,
+        "base": 13,
+        "relativeOrder": 5,
+        "index": 65,
+        "relation": "21,-1,42"
+      },
+      {
+        "p": 13,
+        "base": 13,
+        "relativeOrder": 5,
+        "index": 65,
+        "relation": "21,1,42"
+      },
+      {
+        "p": 17,
+        "base": 13,
+        "relativeOrder": 5,
+        "index": 65,
+        "relation": "2,1,441"
+      },
+      {
+        "p": 19,
+        "base": 13,
+        "relativeOrder": 5,
+        "index": 65,
+        "relation": "31,-21,32"
+      }
+    ]
+  },
+  "examples": [
+    {
+      "d": 263,
+      "g": 1,
+      "h": 13,
+      "gain": 1,
+      "relative": 13,
+      "individual": 6,
+      "bfs": 12,
+      "combined": 13,
+      "budget": 25,
+      "individualWork": 25,
+      "bfsWork": 25,
+      "relations": [
+        {
+          "p": 2,
+          "base": 1,
+          "relativeOrder": 13,
+          "index": 13,
+          "relation": "1,1,66"
+        }
+      ]
+    },
+    {
+      "d": 296,
+      "g": 2,
+      "h": 10,
+      "gain": 2,
+      "relative": 10,
+      "individual": 8,
+      "bfs": 8,
+      "combined": 10,
+      "budget": 9,
+      "individualWork": 9,
+      "bfsWork": 9,
+      "relations": [
+        {
+          "p": 3,
+          "base": 1,
+          "relativeOrder": 5,
+          "index": 5,
+          "relation": "1,0,74"
+        }
+      ]
+    },
+    {
+      "d": 503,
+      "g": 1,
+      "h": 21,
+      "gain": 9,
+      "relative": 21,
+      "individual": 7,
+      "bfs": 12,
+      "combined": 21,
+      "budget": 30,
+      "individualWork": 30,
+      "bfsWork": 30,
+      "relations": [
+        {
+          "p": 2,
+          "base": 1,
+          "relativeOrder": 7,
+          "index": 7,
+          "relation": "1,1,126"
+        },
+        {
+          "p": 3,
+          "base": 7,
+          "relativeOrder": 3,
+          "index": 21,
+          "relation": "2,1,63"
+        }
+      ]
+    },
+    {
+      "d": 559,
+      "g": 2,
+      "h": 16,
+      "gain": 4,
+      "relative": 16,
+      "individual": 12,
+      "bfs": 12,
+      "combined": 16,
+      "budget": 15,
+      "individualWork": 15,
+      "bfsWork": 15,
+      "relations": [
+        {
+          "p": 2,
+          "base": 1,
+          "relativeOrder": 8,
+          "index": 8,
+          "relation": "1,1,140"
+        }
+      ]
+    },
+    {
+      "d": 584,
+      "g": 2,
+      "h": 16,
+      "gain": 2,
+      "relative": 16,
+      "individual": 8,
+      "bfs": 14,
+      "combined": 16,
+      "budget": 13,
+      "individualWork": 13,
+      "bfsWork": 13,
+      "relations": [
+        {
+          "p": 3,
+          "base": 1,
+          "relativeOrder": 4,
+          "index": 4,
+          "relation": "1,0,146"
+        },
+        {
+          "p": 5,
+          "base": 4,
+          "relativeOrder": 2,
+          "index": 8,
+          "relation": "9,8,18"
+        }
+      ]
+    }
+  ],
+  "products": 110298
+}

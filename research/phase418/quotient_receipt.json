@@ -1,0 +1,278 @@
+{
+  "scope": "actual subgroup orbit completion; matched local product counts after shared setup, exact rational occupation mass and conditional class bound; full reduced forms only for validation; no new analytic zero exclusion or Lean proof",
+  "LIMIT": 5000,
+  "PRIMES": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    13,
+    17,
+    19
+  ],
+  "CAP": 16,
+  "STEPS": 8,
+  "NORM_CAPS": [
+    8,
+    16,
+    32
+  ],
+  "counts": {
+    "fields": 1522,
+    "setupProducts": 32820,
+    "subgroupClosureProducts": 48970,
+    "subgroupClosureChecks": 48970,
+    "tests": 4566,
+    "cosets": 35503,
+    "projectorVarianceChecks": 35503,
+    "nonzeroComplement": 9866,
+    "genusChecks": 81050,
+    "oracleLabels": 227073,
+    "capacityChecks": 13698,
+    "directProducts": 29923,
+    "quotientProducts": 29923
+  },
+  "strata": [
+    {
+      "N": 8,
+      "fields": 1522,
+      "arithmeticGain": 19,
+      "relativeGain": 117,
+      "directWins": 0,
+      "quotientWins": 4,
+      "massGainOverDirect": 401,
+      "extraClassesOverDirect": 401,
+      "baseExact": 1137,
+      "directExact": 1148,
+      "quotientExact": 1149,
+      "nontrivialSubgroups": 1076,
+      "best": {
+        "d": 4511,
+        "h": 84,
+        "g": 2,
+        "B": 6,
+        "base": 24,
+        "direct": 60,
+        "quotient": 72,
+        "work": 40,
+        "directWork": 40,
+        "classes": [
+          22,
+          44,
+          54
+        ],
+        "massGain": 0.4902777777777778
+      }
+    },
+    {
+      "N": 16,
+      "fields": 1522,
+      "arithmeticGain": 14,
+      "relativeGain": 291,
+      "directWins": 0,
+      "quotientWins": 7,
+      "massGainOverDirect": 405,
+      "extraClassesOverDirect": 405,
+      "baseExact": 1193,
+      "directExact": 1200,
+      "quotientExact": 1205,
+      "nontrivialSubgroups": 1076,
+      "best": {
+        "d": 4511,
+        "h": 84,
+        "g": 2,
+        "B": 6,
+        "base": 48,
+        "direct": 60,
+        "quotient": 84,
+        "work": 60,
+        "directWork": 60,
+        "classes": [
+          40,
+          58,
+          78
+        ],
+        "massGain": 0.7570502645502646
+      }
+    },
+    {
+      "N": 32,
+      "fields": 1522,
+      "arithmeticGain": 4,
+      "relativeGain": 392,
+      "directWins": 0,
+      "quotientWins": 0,
+      "massGainOverDirect": 73,
+      "extraClassesOverDirect": 73,
+      "baseExact": 1475,
+      "directExact": 1479,
+      "quotientExact": 1479,
+      "nontrivialSubgroups": 1076,
+      "best": {
+        "d": 7,
+        "h": 1,
+        "g": 1,
+        "B": 1,
+        "base": 1,
+        "direct": 1,
+        "quotient": 1,
+        "work": 0,
+        "directWork": 0,
+        "classes": [
+          1,
+          1,
+          1
+        ],
+        "massGain": 0
+      }
+    }
+  ],
+  "examples": [
+    {
+      "N": 8,
+      "d": 3215,
+      "h": 50,
+      "g": 2,
+      "B": 5,
+      "base": 20,
+      "direct": 40,
+      "quotient": 50,
+      "work": 28,
+      "directWork": 28,
+      "classes": [
+        16,
+        32,
+        40
+      ],
+      "massGain": 0.45185185185185184
+    },
+    {
+      "N": 16,
+      "d": 3639,
+      "h": 60,
+      "g": 2,
+      "B": 5,
+      "base": 40,
+      "direct": 50,
+      "quotient": 60,
+      "work": 44,
+      "directWork": 44,
+      "classes": [
+        30,
+        46,
+        60
+      ],
+      "massGain": 0.5816849816849817
+    },
+    {
+      "N": 16,
+      "d": 3943,
+      "h": 27,
+      "g": 1,
+      "B": 3,
+      "base": 15,
+      "direct": 24,
+      "quotient": 27,
+      "work": 16,
+      "directWork": 16,
+      "classes": [
+        13,
+        23,
+        27
+      ],
+      "massGain": 0.1514726507713885
+    },
+    {
+      "N": 8,
+      "d": 4463,
+      "h": 55,
+      "g": 1,
+      "B": 5,
+      "base": 20,
+      "direct": 30,
+      "quotient": 35,
+      "work": 24,
+      "directWork": 24,
+      "classes": [
+        17,
+        29,
+        35
+      ],
+      "massGain": 0.4467754467754468
+    },
+    {
+      "N": 16,
+      "d": 4463,
+      "h": 55,
+      "g": 1,
+      "B": 5,
+      "base": 30,
+      "direct": 40,
+      "quotient": 45,
+      "work": 32,
+      "directWork": 32,
+      "classes": [
+        27,
+        40,
+        45
+      ],
+      "massGain": 0.2233877233877234
+    },
+    {
+      "N": 8,
+      "d": 4511,
+      "h": 84,
+      "g": 2,
+      "B": 6,
+      "base": 24,
+      "direct": 60,
+      "quotient": 72,
+      "work": 40,
+      "directWork": 40,
+      "classes": [
+        22,
+        44,
+        54
+      ],
+      "massGain": 0.4902777777777778
+    },
+    {
+      "N": 16,
+      "d": 4511,
+      "h": 84,
+      "g": 2,
+      "B": 6,
+      "base": 48,
+      "direct": 60,
+      "quotient": 84,
+      "work": 60,
+      "directWork": 60,
+      "classes": [
+        40,
+        58,
+        78
+      ],
+      "massGain": 0.7570502645502646
+    },
+    {
+      "N": 8,
+      "d": 4751,
+      "h": 91,
+      "g": 1,
+      "B": 7,
+      "base": 28,
+      "direct": 56,
+      "quotient": 63,
+      "work": 48,
+      "directWork": 48,
+      "classes": [
+        23,
+        51,
+        63
+      ],
+      "massGain": 0.9623737373737374
+    }
+  ],
+  "products": 141636
+}
