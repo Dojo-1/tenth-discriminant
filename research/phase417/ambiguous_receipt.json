@@ -1,0 +1,110 @@
+{
+  "limit": 20000,
+  "norm_limit": 64,
+  "counts": {
+    "fields": 6077,
+    "forms": 264454,
+    "fixed": 17688,
+    "occupancy_gain": 42,
+    "parity_gain": 391,
+    "total_gain": 433,
+    "exact_old": 4894,
+    "exact_final": 5186
+  },
+  "best": {
+    "d": 18939,
+    "h": 40,
+    "g": 4,
+    "old": 36,
+    "occupancy": 40,
+    "final": 40,
+    "fixed": {
+      "0": 2,
+      "5": 2
+    },
+    "nonfixed": {
+      "0": 6,
+      "3": 8,
+      "5": 8,
+      "6": 8
+    },
+    "parity": 0
+  },
+  "examples": [
+    {
+      "d": 239,
+      "h": 15,
+      "g": 1,
+      "old": 14,
+      "occupancy": 14,
+      "final": 15,
+      "fixed": {
+        "0": 1
+      },
+      "nonfixed": {
+        "0": 12
+      },
+      "parity": 1
+    },
+    {
+      "d": 311,
+      "h": 19,
+      "g": 1,
+      "old": 18,
+      "occupancy": 18,
+      "final": 19,
+      "fixed": {
+        "0": 1
+      },
+      "nonfixed": {
+        "0": 16
+      },
+      "parity": 1
+    },
+    {
+      "d": 479,
+      "h": 25,
+      "g": 1,
+      "old": 24,
+      "occupancy": 24,
+      "final": 25,
+      "fixed": {
+        "0": 1
+      },
+      "nonfixed": {
+        "0": 22
+      },
+      "parity": 1
+    },
+    {
+      "d": 607,
+      "h": 13,
+      "g": 1,
+      "old": 12,
+      "occupancy": 12,
+      "final": 13,
+      "fixed": {
+        "0": 1
+      },
+      "nonfixed": {
+        "0": 10
+      },
+      "parity": 1
+    },
+    {
+      "d": 647,
+      "h": 23,
+      "g": 1,
+      "old": 22,
+      "occupancy": 22,
+      "final": 23,
+      "fixed": {
+        "0": 1
+      },
+      "nonfixed": {
+        "0": 20
+      },
+      "parity": 1
+    }
+  ]
+}

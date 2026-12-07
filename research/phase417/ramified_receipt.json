@@ -1,0 +1,59 @@
+{
+  "limit": 20000,
+  "analytic_limit": 1000,
+  "counts": {
+    "fields": 6077,
+    "canonical_fixed_rays": 17688,
+    "beyond_norm_cap": 746,
+    "proxy_gain_fields": 526,
+    "analytic_fields": 303,
+    "parity_only_gains": 788,
+    "ray_only_gains": 0,
+    "joint_over_parity": 0,
+    "joint_over_ray": 788,
+    "envelopes": 1694,
+    "strict_envelope_gains": 788,
+    "positive": 0,
+    "valid_envelopes": 1693,
+    "valid_positive": 0,
+    "old_contradictions": 901,
+    "new_contradictions": 3
+  },
+  "examples": [
+    {
+      "d": 7,
+      "H": 2,
+      "h": 1,
+      "old": -23.034040629040124,
+      "new": -10.768796912664563
+    },
+    {
+      "d": 7,
+      "H": 10,
+      "h": 1,
+      "old": -121.15599036004463,
+      "new": -108.89074664366906
+    },
+    {
+      "d": 7,
+      "H": 20,
+      "h": 1,
+      "old": -243.80842752380025,
+      "new": -231.5431838074247
+    },
+    {
+      "d": 7,
+      "H": 50,
+      "h": 1,
+      "old": -611.7657390150671,
+      "new": -599.5004952986916
+    },
+    {
+      "d": 7,
+      "H": 100,
+      "h": 1,
+      "old": -1225.0279248338452,
+      "new": -1212.7626811174696
+    }
+  ]
+}

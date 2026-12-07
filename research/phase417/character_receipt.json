@@ -1,0 +1,139 @@
+{
+  "limit": 20000,
+  "full_limit": 1000,
+  "counts": {
+    "fields": 6077,
+    "local_blocks": 13829,
+    "witnesses": 13829,
+    "proper_divisor_checks": 41543,
+    "full_character_values": 151377,
+    "sampled_values": 69288,
+    "multiplications": 30385,
+    "odd_checks": 6077,
+    "period_sum_checks": 303
+  },
+  "examples": [
+    {
+      "d": 20,
+      "blocks": [
+        5,
+        -4
+      ],
+      "witnesses": [
+        [
+          5,
+          17
+        ],
+        [
+          2,
+          11
+        ]
+      ]
+    },
+    {
+      "d": 24,
+      "blocks": [
+        -3,
+        8
+      ],
+      "witnesses": [
+        [
+          3,
+          17
+        ],
+        [
+          2,
+          13
+        ]
+      ]
+    },
+    {
+      "d": 84,
+      "blocks": [
+        -3,
+        -7,
+        -4
+      ],
+      "witnesses": [
+        [
+          3,
+          29
+        ],
+        [
+          7,
+          73
+        ],
+        [
+          2,
+          43
+        ]
+      ]
+    },
+    {
+      "d": 120,
+      "blocks": [
+        -3,
+        5,
+        8
+      ],
+      "witnesses": [
+        [
+          3,
+          41
+        ],
+        [
+          5,
+          97
+        ],
+        [
+          2,
+          61
+        ]
+      ]
+    },
+    {
+      "d": 195,
+      "blocks": [
+        -3,
+        5,
+        13
+      ],
+      "witnesses": [
+        [
+          3,
+          131
+        ],
+        [
+          5,
+          157
+        ],
+        [
+          13,
+          106
+        ]
+      ]
+    },
+    {
+      "d": 935,
+      "blocks": [
+        5,
+        -11,
+        17
+      ],
+      "witnesses": [
+        [
+          5,
+          562
+        ],
+        [
+          11,
+          596
+        ],
+        [
+          17,
+          496
+        ]
+      ]
+    }
+  ]
+}
