@@ -1,0 +1,45 @@
+# Phase 427: residue moment cone, oscillation, and uniform multiplicative arc
+
+Paper-level deductions with external classical Fourier and zeta theorems; no RH proof, no novelty or independent review claim. Parent 7f05c256549ded65135c036a78c5242a6bd3b711. Formal determinant head unchanged.
+
+## 1. Moment cone
+
+Use Phase426 notation, a=5/2, M(z)=C(z) zeta(6-2z)/zeta(3-z), C(z)=pi/(2 Gamma(1+z) sin(pi*z/2)), A=C(a)/(2 zeta(1/2))>0. For a simple critical-line zero rho=1/2+i*gamma, write R_gamma=C(a-i*gamma) zeta(1+2i*gamma)/zeta'(rho), and r_gamma=R_gamma/A. The pole of M is R_gamma/(a-i*gamma-z). Thus the sign convention is that the normalized Mellin limit at t=-gamma is r_gamma, not its conjugate.
+
+Assume Delta_lambda(theta)>=0 for 0<theta<delta<=1. Phase426 Landau argument gives RH and simplicity, and H(z)=int_0^delta Delta_lambda(theta) theta^(-z-1)dtheta is holomorphic for Re z<a (in the initial right-half-plane strip and its continuation). For real sigma<a near a, H(sigma)>0. Substitution u=-log(theta) gives the probability measure dnu_sigma=Delta_lambda(exp(-u))*exp(sigma*u)du/H(sigma). Its characteristic function phi_sigma(t)=H(sigma+i*t)/H(sigma) gives the PSD matrix [phi_sigma(t_i-t_j)] for every finite list of real t_i. Entrywise limit as sigma approaches a from the left gives Phi(0)=1, Phi(-gamma)=r_gamma, Phi(gamma)=conj(r_gamma), and zero at all other t. The limiting function is positive definite on the additive group with the discrete topology, not necessarily continuous in the usual topology. No weak convergence of probability measures on the usual real line is asserted.
+
+For distinct positive ordinates in a window of width smaller than the first positive ordinate, all pair differences are nonzero and below the first ordinate in absolute value. The star matrix including 0 and these ordinates has eigenvalues 1 plus/minus sqrt(sum |r|^2), and 1 on the remaining subspace; thus sum |r|^2<=1. For 0,gamma,...,m*gamma with no nonzero harmonic k*gamma, 2<=k<=m, among the other zero ordinates, the matrix is Hermitian tridiagonal Toeplitz. A diagonal unitary removes the phase; its eigenvalues are 1+2|r|cos(j*pi/(m+2)), j=1..m+1. Hence |r|<=1/(2 cos(pi/(m+2))).
+
+If all positive zero ordinates are rationally linearly independent (LI, an additional unproved hypothesis), take a finite subset gamma_1,...,gamma_k and grid indices n_i=0,...,m. The frequencies sum n_i*gamma_i are distinct. Their nonzero differences coincide with a positive or negative zero ordinate only when exactly one coordinate differs by +/-1. Thus the moment matrix is I plus the Kronecker sum of weighted path adjacencies, with least eigenvalue 1-2*cos(pi/(m+2))*sum_i|r_i|. Let m and then k increase to obtain 2*sum_{gamma>0}|r_gamma|<=1. Conversely this l1 bound is sufficient for all limiting moment matrices to be PSD, even without LI: each pair contributes the positive-definite function 2|r| delta_0 + r delta_{-gamma}+conj(r) delta_gamma (the quadratic form is bounded below using 2|xy|<=|x|^2+|y|^2 on translation edges). The remaining nonnegative mass at delta_0 is PSD. This is a characterization of the limiting moment condition under LI, NOT a sufficiency theorem for the original kernel's eventual or global positivity. Pointwise asymptotics would need a separate justified Mellin inversion and remainder bound.
+
+## 2. Oscillation constraints from shifted kernels (no eventual positivity assumption)
+
+Let X(theta)=Delta_lambda(theta)/theta^a. Suppose liminf_{theta->0+} X(theta)>-infinity. For any real c smaller than that liminf, Delta_lambda(theta)-c*theta^a is eventually nonnegative. Its truncated Mellin transform differs from H by -c*delta^(a-z)/(a-z), analytic for Re z<a. As in Phase426, the real-axis Landau barrier forces convergence up to a, hence RH. The real-axis transform is O(1/(a-sigma)); positivity bounds its vertical translates by that quantity, forcing simplicity at every nontrivial zero. Similarly, a finite limsup gives the same conclusions by applying the argument to c*theta^a-Delta_lambda(theta), with c larger than that limsup. Thus failure of RH OR failure of simplicity implies liminf X=-infinity and limsup X=+infinity. No assertion that either failure actually occurs.
+
+Under RH and simplicity define the unnormalized Hermitian matrix K on a finite list of DISTINCT real frequencies t_i: diagonal A, off-diagonal R_gamma when t_i-t_j=-gamma, conj(R_gamma) when t_i-t_j=gamma, zero otherwise. For any c below liminf X, the scaled Gram matrices of the nonnegative shifted kernel Delta_lambda-c*theta^a converge to K-cI as sigma approaches a (scale a-sigma, no division by A-c needed). Hence c<=lambda_min(K). Similarly c above limsup X gives cI-K PSD, so c>=lambda_max(K). Take limits; if an extreme is infinite in the relevant direction the inequality is automatic. This yields
+liminf X <= lambda_min(K),  limsup X >= lambda_max(K).
+For finite configurations whose critical-line poles and nonresonances are known, these are unconditional inequalities: if RH or simplicity fails the infinite extremes already imply them. In particular with any known simple critical zero rho, take frequencies {0,gamma}; then
+liminf X <= A-|R_gamma| < A < A+|R_gamma| <= limsup X.
+Using the first simple zero this excludes convergence of X to a constant. Numerical values for the first zero are illustrative approximations, not certified interval bounds. Using the first three positive ordinates in the same window, the star yields A(1 +/- sqrt(sum_{j=1}^3 |r_j|^2)). Classical small zero locations/simplicity can be taken from established verification literature; no fresh rigorous zero isolation done in this round.
+
+## 3. Exact spectral weight and tail target
+
+The gamma recurrence and |Gamma(1/2+it)|^2=pi/cosh(pi*t), with |sin(5*pi/4-i*pi*t/2)|^2=cosh(pi*t)/2, yield
+|C(a-it)|^2=pi/[2*(t^2+1/4)*(t^2+9/4)*(t^2+25/4)].
+Consequently normalized residues have exact magnitude sqrt(pi/2)*|zeta(1+2it)|/(A*|zeta'(rho)|*sqrt(product)). This turns the residue tail into a weighted negative discrete moment question. Conditional on RH, simplicity and J_{-1}(T)=sum_{0<gamma<=T}|zeta'(rho)|^-2=O(T), the classical bounds N(T)=O(T log T) and zeta(1+it)=O(log t) give, by Cauchy-Schwarz on dyadic blocks,
+sum_{gamma>T}|r_gamma|=O(T^-2*(log T)^(3/2)).
+No verified global J_{-1} constant or bound is supplied. Numerical low-zero magnitudes cannot control this tail, and the bound even if assumed does not justify pointwise inversion by itself.
+
+Literature context: Bateman-Chowla cosine functions, Montgomery and Vaughan (2026), https://doi.org/10.1007/s11139-026-01410-9 ; weighted Liouville sums and zero hypotheses, Humphries (2013), https://doi.org/10.1016/j.jnt.2012.08.011 ; standard zeta zero background, https://dlmf.nist.gov/25.10 . These sources contextualize the technique, not establish the specific new kernel sign conjecture.
+
+## 4. Uniform finite angular transport, unconditional
+
+Run uniform_arc.mjs: directed arithmetic encloses Delta_lambda>=-B on [0,1/256], B=10^-8, with N=16384 and scale 10^20. All eight outer shells [2^-k,2^(1-k)] for k=1..8 have lower margin at least L=2965127905614/10^20. The Phase426 elementary large arc [1,pi] bound is 5/216>L. Symmetry and periodicity give the same outer bound away from the boundary arcs and the global floor -B everywhere. See Phase426 README for the directed sine/cosine recurrence proof: base error <=24/P, Euclidean recurrence error <=52*n/P, value rounding allowance N+104, derivative allowance N+52*H, H=1+ceil(log2 N), and tail <=1/N^2. The same instrument is used at the inner interval, now with target -B instead of positivity. All visited leaves are rigorous interval enclosures, not sample signs.
+
+For any ternary real completely multiplicative f with f(1)=1, g_f=f*mu^2>=0 and g_f<=tau by the prime-power formula from Phase426. By absolute convergence,
+Delta_f(theta)>=Delta_lambda(theta)-B*sum_{m>=2} g_f(m)/m^3
+>=Delta_lambda(theta)-B*(zeta(3)^2-1)
+>Delta_lambda(theta)-9B/16.
+Thus uniformly for distance(theta,2*pi*Z)>=1/256,
+Delta_f(theta)>=2402627905614/10^20>0.
+No RH, LI, or unproved positivity premise used. Every negative discriminant character belongs to this class. With theta=2*pi*t/d, the critical second primitive satisfies P2(t)<P2(0) on [d/(512*pi),d-d/(512*pi)], conditional only on the classical Fourier/Gauss sum identification. The exact local quadratic formula P2(t)-P2(0)=-mu_D*t^2/2 on [0,1] and reflection fill the remaining strip for d<=1608. For larger d, only t in (1,d/(512*pi)) and its reflection need independent checking. This is about 0.12434% of the period, not a proof of universal maximum or of uniform real-zero exclusion. Given an independently certified mean mu_D, the local-strip test uses only character prefixes up to the strip endpoint: 2(P2(t)-P2(0))=sum_{1<=n<=t}chi(n)(t-n)^2-mu_D*t^2. If mu_D>=floor(d/(512*pi)), then A(t)<=floor(t)<=mu_D there, so concavity closes the strip; this is a sufficient condition, not a general class number estimate. No new determinant bound.
