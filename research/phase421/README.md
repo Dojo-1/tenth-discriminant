@@ -1,0 +1,24 @@
+# Phase421: two-sided completed Epstein rays and exact-head 256^4 receipt
+
+Parent 666e742e0779f7b09459b3e3d74dd1f86beec7a0. Formal proof status P (encoded theorem, exact checked head), independent source-to-field review pending. See REVIEW_256.md. The integrated research branch itself is not a new CI receipt. Public main unchanged, PR #309 remains draft, no new CI or Work mode. Threshold frozen at 256^4.
+
+## Paper-level bridge
+
+For D=-d fundamental, d>4, take the normalized integral quadratic form Q=a u^2+b uv+c v^2 with 4ac-b^2=d. The matrix A=(2/sqrt(d))*[[a,b/2],[b/2,c]] has determinant 1; A^(-1)=J^T A J for the integral unimodular 90-degree rotation J. Poisson summation therefore gives theta(t)=t^(-1)*theta(1/t). With x=2*pi/sqrt(d), Theta=(theta-1)/2, the usual ideal-class/form correspondence (possibly inverse class, equal partial zeta by conjugation) gives Gamma(s)*x^(-s)*zeta_C(s)=integral_1^infinity Theta(t)*(t^(s-1)+t^(-s))dt - 1/(2*s*(1-s)). Derive first for Re(s)>1 by splitting at 1, then continue meromorphically. Both integrals over [1,infinity) are positive for real 0<s<1. The factor 1/2 is for the two units. No new proof of these classical analytic/ideal identities in Lean.
+
+For four distinct primitive directions modulo sign (1,0),(0,1),(1,1),(1,-1), their rational multiples are disjoint. They give ray norms a,c,a+c+b,a+c-b. In a reduced form, |b|<=a<=c and c<=C=floor((d+a^2)/(4a)), so the sorted diagonal pair admits bounds a+C,2a+C. Even without materializing a class, if a<=U from Phase420, take the minimum over 1<=a<=U of the directed four-ray lower bound using norms a,C,a+C,2a+C. Do not assume the computed lower envelope is monotone. Include old one-ray bound by max. For observed classes exact chart gives additional lower contributions. Distinct slots are counted once. Use common nonpositive baseline min(0,min_{a<=floor(sqrt(d/3))}oldL(a)) for unknown classes and all arms, and the same genus moment intervals and class cap e*floor(H/(ge)) for every arm.
+
+Directed quadrature at s=7/8: integer scale P=10^14, right endpoint Riemann sum on [1,16] with step 1/16, cutoff integral norm 128, all omitted terms nonnegative. Fractional powers bracketed by exact integer root tests. Bound exp(-x/16) from below by (1-x_hi/(16*2^20))^(2^20), flooring each fixed-point multiplication. The positive integrand is decreasing, so right sums are lower bounds. Gamma(s)>=1 by Jensen on the exponential density; Gamma(s)<=1/s by log-convexity Gamma(1+s)<=1. For the bracket after subtracting the debt, use x_hi^s multiplier when negative and s*x_lo^s when nonnegative (outward power brackets). Max with the existing directed single-ray bound. These are rational inequalities conditioned on the classical identities, not a new analytic continuation theorem.
+
+## Executed controlled comparison [M]
+
+Pre-registration in PREREGISTRATION.md. All 609 fields 5<=d<=2000, 8383 reduced reference forms, 17762 shared subgroup products, caps 4,8,16,32. Identical Phase420 occupancy and primitive norm bounds; 31851 materialized slot audit checks. 10604 comparable H envelopes, all with actual h<=H and all <= lower endpoint of the independent direct eta/Dirichlet global interval; min gap .11061130917263545. 10604 strict improvements from two-sided one-ray vs old bound. Additional four-ray strict gains 2484/2490/2495/2495 = 9964, local unknown-slot gains 1664/1456/488/0 = 3608 (all unknown slots); exact-chart improvements 2072/2360/2436/2495. Largest four-vs-one envelope gain d=1391,N=4,H=h=44,e=22,g=2: -36.98016915975042 to -36.93411839640622, full-chart full-saturation lower -36.85851186915807. Zero positive envelopes, zero sign exclusion, no uniform class-one improvement. Prior Phase406/411 shared-clock negatives survive on those instruments; new discriminator reopens only the matched two-sided four-ray question. No novelty or wall-time superiority claim. Group products and scalar pair work recorded separately. Bounded actual-field tests, correlated author and verifier. Dependency blobs from phase417: ambiguous_capacity.py 46e0704f5395143813d94daedec38fe0e07aabac; ramified_rays.py 8ee19a58c3fea55ad2666022c4f4b4a686cc1d01; verified local Git hashes.
+
+Independent shell enumeration controls four-ray multiplicity and includes an explicit duplicate-ray hostile test. PrimitiveContent.lean is a separate uncompiled integer-divisibility draft; no new compiled proof or ideal-norm formal bridge claimed. No changes to the verified Lean root or determinant threshold.
+
+Reproduce from repository root:
+
+    python research/phase421/multiray.py 2000
+    python research/phase421/ray_shell_controls.py
+
+Next: independent review of 256^4, formalize the lattice/ideal-content bridge and the two-sided directed Mellin lemma; test wider actual-field regimes and genuinely new sign discriminators rather than contracting a bound on the basis of empirical gains.

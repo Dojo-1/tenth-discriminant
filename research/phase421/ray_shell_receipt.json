@@ -1,0 +1,22 @@
+{
+  "limit": 2000,
+  "norm_cutoff": 128,
+  "counts": {
+    "fields": 609,
+    "forms": 8383,
+    "shell_checks": 1073024,
+    "four_ray_occurrences": 68497,
+    "actual_occurrences": 108952
+  },
+  "duplicate_ray_negative_control": {
+    "d": 7,
+    "form": [
+      1,
+      1,
+      2
+    ],
+    "n": 1,
+    "actual": 1,
+    "duplicated": 2
+  }
+}
