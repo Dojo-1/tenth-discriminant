@@ -1,0 +1,2 @@
+# Complementary extremum falsification
+Test whether P2(d/2) is a global minimum, using exact integer polynomial extrema on every unit interval for all negative fundamental discriminants 5<=d<=50000. The conjecture is false upon one exact negative difference. Retain the first witness with its integer coefficients and a rational interior/endpoint evaluation; report finite scope only. The higher even primitive half-period extremum follows analytically by shifting the first-harmonic dominance proof, independently of this test. No new CI, no public main writes.
