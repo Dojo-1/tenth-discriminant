@@ -1,0 +1,93 @@
+{
+  "scope": "Exact observed-seed coset partitions; equal shared setup; local group product counts, not equal runtime/bit cost; no novel algebra claim",
+  "limit": 20000,
+  "caps": [
+    4,
+    8,
+    16,
+    32
+  ],
+  "counts": {
+    "fields": 6077,
+    "setup_products": 418260
+  },
+  "by_cap": {
+    "4": {
+      "tests": 6077,
+      "saturation_products": 76440,
+      "power_products": 41752,
+      "direct_products": 4042,
+      "hybrid_products": 45006,
+      "static_products": 4042,
+      "static_direct": 6077,
+      "exact_partition_checks": 12154,
+      "hybrid_better_direct": 0,
+      "direct_better_hybrid": 3832,
+      "direct_better_saturation": 3807,
+      "saturation_better_direct": 0,
+      "power_equal_bound": 6067,
+      "power_equal_bound_better_direct": 0
+    },
+    "8": {
+      "tests": 6077,
+      "saturation_products": 109915,
+      "power_products": 110552,
+      "direct_products": 16636,
+      "hybrid_products": 124402,
+      "static_products": 16526,
+      "static_direct": 6070,
+      "exact_partition_checks": 12154,
+      "hybrid_better_direct": 10,
+      "direct_better_hybrid": 4613,
+      "direct_better_saturation": 4502,
+      "saturation_better_direct": 8,
+      "power_equal_bound": 6053,
+      "power_equal_bound_better_direct": 10
+    },
+    "16": {
+      "tests": 6077,
+      "saturation_products": 125973,
+      "power_products": 217128,
+      "direct_products": 40582,
+      "hybrid_products": 250070,
+      "static_products": 39051,
+      "static_direct": 6052,
+      "exact_partition_checks": 12154,
+      "hybrid_better_direct": 13,
+      "direct_better_hybrid": 4871,
+      "direct_better_saturation": 4554,
+      "saturation_better_direct": 29,
+      "power_equal_bound": 6054,
+      "power_equal_bound_better_direct": 15
+    },
+    "32": {
+      "tests": 6077,
+      "saturation_products": 132619,
+      "power_products": 441706,
+      "direct_products": 93652,
+      "hybrid_products": 516916,
+      "static_products": 83166,
+      "static_direct": 5976,
+      "exact_partition_checks": 12154,
+      "hybrid_better_direct": 18,
+      "direct_better_hybrid": 4966,
+      "direct_better_saturation": 3768,
+      "saturation_better_direct": 137,
+      "power_equal_bound": 6065,
+      "power_equal_bound_better_direct": 23
+    }
+  },
+  "best_hybrid_example": {
+    "d": 13919,
+    "N": 32,
+    "g": 2,
+    "e": 3,
+    "seeds": 82,
+    "class_bound": 150,
+    "saturation": 94,
+    "direct": 808,
+    "hybrid": 190,
+    "saving": 618
+  },
+  "elapsed_seconds": 12.896
+}

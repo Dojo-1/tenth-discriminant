@@ -1,0 +1,146 @@
+{
+  "scope": "Exact cyclic subgroup power fingerprints, actual quadratic fields; optimized classical coset saturation baseline; same subgroup and seeds; local products, not matched wall time or bit costs; full form oracle validation only",
+  "limit": 20000,
+  "caps": [
+    4,
+    8,
+    16,
+    32
+  ],
+  "order_cap": 64,
+  "primes": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    13,
+    17,
+    19
+  ],
+  "synthetic_cyclic_controls": 280,
+  "noncyclic_false_merge_control": true,
+  "counts": {
+    "fields": 6077,
+    "forms": 264454,
+    "setup_products": 418260,
+    "nontrivial_subgroups": 5817,
+    "max_order": 64,
+    "reference_label_checks": 2061176
+  },
+  "by_cap": {
+    "4": {
+      "tests": 6077,
+      "seed_count": 109852,
+      "cosets": 12222,
+      "fingerprints": 12184,
+      "missed_cosets": 38,
+      "saturation_products": 76440,
+      "fingerprint_products": 41752,
+      "strict_gain_over_seed": 183,
+      "exact_match": 6067,
+      "same_bound_fewer_products": 2948,
+      "same_bound_more_products": 399,
+      "weaker_bound": 10,
+      "exact_h": 5690,
+      "coset_exact_h": 5699
+    },
+    "8": {
+      "tests": 6077,
+      "seed_count": 124969,
+      "cosets": 16833,
+      "fingerprints": 16723,
+      "missed_cosets": 110,
+      "saturation_products": 109915,
+      "fingerprint_products": 110552,
+      "strict_gain_over_seed": 201,
+      "exact_match": 6053,
+      "same_bound_fewer_products": 1904,
+      "same_bound_more_products": 2257,
+      "weaker_bound": 24,
+      "exact_h": 5762,
+      "coset_exact_h": 5783
+    },
+    "16": {
+      "tests": 6077,
+      "seed_count": 148507,
+      "cosets": 21533,
+      "fingerprints": 21341,
+      "missed_cosets": 192,
+      "saturation_products": 125973,
+      "fingerprint_products": 217128,
+      "strict_gain_over_seed": 195,
+      "exact_match": 6054,
+      "same_bound_fewer_products": 471,
+      "same_bound_more_products": 4234,
+      "weaker_bound": 23,
+      "exact_h": 5814,
+      "coset_exact_h": 5836
+    },
+    "32": {
+      "tests": 6077,
+      "seed_count": 196709,
+      "cosets": 28011,
+      "fingerprints": 27728,
+      "missed_cosets": 283,
+      "saturation_products": 132619,
+      "fingerprint_products": 441706,
+      "strict_gain_over_seed": 152,
+      "exact_match": 6065,
+      "same_bound_fewer_products": 23,
+      "same_bound_more_products": 4937,
+      "weaker_bound": 12,
+      "exact_h": 5885,
+      "coset_exact_h": 5897
+    }
+  },
+  "best_equal_bound_saving": {
+    "d": 15791,
+    "N": 4,
+    "g": 1,
+    "e": 39,
+    "seeds": 43,
+    "base": 78,
+    "coset_bound": 195,
+    "fingerprint_bound": 195,
+    "cosets": 5,
+    "fingerprints": 5,
+    "saturation_products": 152,
+    "fingerprint_products": 32,
+    "missed_cosets": 0
+  },
+  "first_collision": {
+    "d": 2379,
+    "N": 4,
+    "g": 4,
+    "e": 2,
+    "seeds": 3,
+    "base": 16,
+    "coset_bound": 16,
+    "fingerprint_bound": 16,
+    "cosets": 2,
+    "fingerprints": 1,
+    "saturation_products": 1,
+    "fingerprint_products": 1,
+    "missed_cosets": 1,
+    "x": [
+      3,
+      3,
+      199
+    ],
+    "y": [
+      1,
+      1,
+      595
+    ],
+    "fingerprint": [
+      0,
+      [
+        1,
+        1,
+        595
+      ]
+    ]
+  },
+  "elapsed_seconds": 10.814
+}
