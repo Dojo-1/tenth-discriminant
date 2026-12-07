@@ -1,0 +1,20 @@
+{
+  "N": 2670180,
+  "method": "Mobius square-divisor convolution; exact independent moment formula; direct eighth roots",
+  "prefix_checks": 2670180,
+  "checkpoint_matches": 12,
+  "boundary_coefficient_and_power_checks": 9,
+  "max_prefix_after_1": 0,
+  "min_prefix": -1803,
+  "first_minimum_at": 2110931,
+  "first_7_8_crossing": 321,
+  "direct_320_scaled": [
+    "76159499844315",
+    "76159499844664"
+  ],
+  "direct_321_scaled": [
+    "-231920597340879",
+    "-231920597340530"
+  ],
+  "scale": "1000000000000000000"
+}
