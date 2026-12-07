@@ -1,0 +1,154 @@
+{
+  "scope": "Exploratory finite floating-point coordinate search; not certified global optimization",
+  "N": 16384,
+  "seed": 934781,
+  "startsPerAngle": 12,
+  "maxSweeps": 12,
+  "allNegativeStarts": 216,
+  "best": [
+    {
+      "theta": 0.002,
+      "min": 4.1330815595384844e-8,
+      "normalized": 0.02066541468579974,
+      "positivePrimes": [],
+      "allNegativeStarts": 12,
+      "tail": 3.725290298461914e-9
+    },
+    {
+      "theta": 0.004,
+      "min": 2.3014847013957312e-7,
+      "normalized": 0.02876859712563039,
+      "positivePrimes": [],
+      "allNegativeStarts": 12,
+      "tail": 3.725290298461914e-9
+    },
+    {
+      "theta": 0.008,
+      "min": 0.000001313112219837441,
+      "normalized": 0.04103497572270232,
+      "positivePrimes": [],
+      "allNegativeStarts": 12,
+      "tail": 3.725290298461914e-9
+    },
+    {
+      "theta": 0.012,
+      "min": 0.000003639768791687591,
+      "normalized": 0.05055295096145893,
+      "positivePrimes": [],
+      "allNegativeStarts": 12,
+      "tail": 3.725290298461914e-9
+    },
+    {
+      "theta": 0.016,
+      "min": 0.0000074151560832838465,
+      "normalized": 0.057932142775819616,
+      "positivePrimes": [],
+      "allNegativeStarts": 12,
+      "tail": 3.725290298461914e-9
+    },
+    {
+      "theta": 0.025,
+      "min": 0.00002260522489726769,
+      "normalized": 0.07234048732648707,
+      "positivePrimes": [],
+      "allNegativeStarts": 12,
+      "tail": 3.725290298461914e-9
+    },
+    {
+      "theta": 0.04,
+      "min": 0.0000735744662136532,
+      "normalized": 0.09198034615915446,
+      "positivePrimes": [],
+      "allNegativeStarts": 12,
+      "tail": 3.725290298461914e-9
+    },
+    {
+      "theta": 0.06,
+      "min": 0.00020134103094038001,
+      "normalized": 0.11188969117979661,
+      "positivePrimes": [],
+      "allNegativeStarts": 12,
+      "tail": 3.725290298461914e-9
+    },
+    {
+      "theta": 0.08,
+      "min": 0.0004114202181196007,
+      "normalized": 0.1286374101467162,
+      "positivePrimes": [],
+      "allNegativeStarts": 12,
+      "tail": 3.725290298461914e-9
+    },
+    {
+      "theta": 0.1,
+      "min": 0.0007285323955273931,
+      "normalized": 0.14582796190653452,
+      "positivePrimes": [],
+      "allNegativeStarts": 12,
+      "tail": 3.725290298461914e-9
+    },
+    {
+      "theta": 0.15,
+      "min": 0.001995450769015459,
+      "normalized": 0.17770635129977386,
+      "positivePrimes": [],
+      "allNegativeStarts": 12,
+      "tail": 3.725290298461914e-9
+    },
+    {
+      "theta": 0.2,
+      "min": 0.004056834579881961,
+      "normalized": 0.20351922251842056,
+      "positivePrimes": [],
+      "allNegativeStarts": 12,
+      "tail": 3.725290298461914e-9
+    },
+    {
+      "theta": 0.3,
+      "min": 0.011229500905499632,
+      "normalized": 0.2514245003506342,
+      "positivePrimes": [],
+      "allNegativeStarts": 12,
+      "tail": 3.725290298461914e-9
+    },
+    {
+      "theta": 0.4,
+      "min": 0.023370120558484597,
+      "normalized": 0.2960528861908743,
+      "positivePrimes": [],
+      "allNegativeStarts": 12,
+      "tail": 3.725290298461914e-9
+    },
+    {
+      "theta": 0.5,
+      "min": 0.04006831458914263,
+      "normalized": 0.327308880236986,
+      "positivePrimes": [],
+      "allNegativeStarts": 12,
+      "tail": 3.725290298461914e-9
+    },
+    {
+      "theta": 0.6,
+      "min": 0.0643519941516401,
+      "normalized": 0.3684322600647103,
+      "positivePrimes": [],
+      "allNegativeStarts": 12,
+      "tail": 3.725290298461914e-9
+    },
+    {
+      "theta": 0.8,
+      "min": 0.12991419684236802,
+      "normalized": 0.4283451063580388,
+      "positivePrimes": [],
+      "allNegativeStarts": 12,
+      "tail": 3.725290298461914e-9
+    },
+    {
+      "theta": 1,
+      "min": 0.23092381190808406,
+      "normalized": 0.5023384168680333,
+      "positivePrimes": [],
+      "allNegativeStarts": 12,
+      "tail": 3.725290298461914e-9
+    }
+  ]
+}

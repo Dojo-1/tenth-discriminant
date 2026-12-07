@@ -1,0 +1,187 @@
+{
+  "maxK": 8,
+  "coarseK": 6,
+  "scale": "100000000000000000000",
+  "Nmax": 16384,
+  "lambdaDivisorChecks": 16384,
+  "signed": [
+    {
+      "shell": 1,
+      "N": 128,
+      "mode": "signed",
+      "nodes": 5,
+      "leaves": 3,
+      "maxDepth": 3,
+      "uniqueMidpoints": 5,
+      "minMarginScaled": "2265710266636406770",
+      "unresolved": [],
+      "pass": true
+    },
+    {
+      "shell": 2,
+      "N": 256,
+      "mode": "signed",
+      "nodes": 5,
+      "leaves": 3,
+      "maxDepth": 4,
+      "uniqueMidpoints": 5,
+      "minMarginScaled": "157283630235395039",
+      "unresolved": [],
+      "pass": true
+    },
+    {
+      "shell": 3,
+      "N": 512,
+      "mode": "signed",
+      "nodes": 9,
+      "leaves": 5,
+      "maxDepth": 6,
+      "uniqueMidpoints": 9,
+      "minMarginScaled": "93416721629039780",
+      "unresolved": [],
+      "pass": true
+    },
+    {
+      "shell": 4,
+      "N": 1024,
+      "mode": "signed",
+      "nodes": 9,
+      "leaves": 5,
+      "maxDepth": 7,
+      "uniqueMidpoints": 9,
+      "minMarginScaled": "4160184856267936",
+      "unresolved": [],
+      "pass": true
+    },
+    {
+      "shell": 5,
+      "N": 2048,
+      "mode": "signed",
+      "nodes": 11,
+      "leaves": 6,
+      "maxDepth": 8,
+      "uniqueMidpoints": 11,
+      "minMarginScaled": "1606267454672449",
+      "unresolved": [],
+      "pass": true
+    },
+    {
+      "shell": 6,
+      "N": 4096,
+      "mode": "signed",
+      "nodes": 13,
+      "leaves": 7,
+      "maxDepth": 9,
+      "uniqueMidpoints": 13,
+      "minMarginScaled": "66039537241106",
+      "unresolved": [],
+      "pass": true
+    },
+    {
+      "shell": 7,
+      "N": 8192,
+      "mode": "signed",
+      "nodes": 19,
+      "leaves": 10,
+      "maxDepth": 11,
+      "uniqueMidpoints": 19,
+      "minMarginScaled": "44590925119649",
+      "unresolved": [],
+      "pass": true
+    },
+    {
+      "shell": 8,
+      "N": 16384,
+      "mode": "signed",
+      "nodes": 21,
+      "leaves": 11,
+      "maxDepth": 12,
+      "uniqueMidpoints": 21,
+      "minMarginScaled": "2965127905614",
+      "unresolved": [],
+      "pass": true
+    }
+  ],
+  "coarse": [
+    {
+      "shell": 1,
+      "N": 128,
+      "mode": "coarse",
+      "nodes": 13,
+      "leaves": 7,
+      "maxDepth": 5,
+      "uniqueMidpoints": 8,
+      "minMarginScaled": "6465536488871370",
+      "unresolved": [],
+      "pass": true
+    },
+    {
+      "shell": 2,
+      "N": 256,
+      "mode": "coarse",
+      "nodes": 33,
+      "leaves": 17,
+      "maxDepth": 7,
+      "uniqueMidpoints": 28,
+      "minMarginScaled": "144113320523891206",
+      "unresolved": [],
+      "pass": true
+    },
+    {
+      "shell": 3,
+      "N": 512,
+      "mode": "coarse",
+      "nodes": 61,
+      "leaves": 31,
+      "maxDepth": 9,
+      "uniqueMidpoints": 52,
+      "minMarginScaled": "5223686223843581",
+      "unresolved": [],
+      "pass": true
+    },
+    {
+      "shell": 4,
+      "N": 1024,
+      "mode": "coarse",
+      "nodes": 111,
+      "leaves": 56,
+      "maxDepth": 11,
+      "uniqueMidpoints": 102,
+      "minMarginScaled": "179962022326972",
+      "unresolved": [],
+      "pass": true
+    },
+    {
+      "shell": 5,
+      "N": 2048,
+      "mode": "coarse",
+      "nodes": 183,
+      "leaves": 92,
+      "maxDepth": 13,
+      "uniqueMidpoints": 172,
+      "minMarginScaled": "2752479023232",
+      "unresolved": [],
+      "pass": true
+    },
+    {
+      "shell": 6,
+      "N": 4096,
+      "mode": "coarse",
+      "nodes": 293,
+      "leaves": 147,
+      "maxDepth": 14,
+      "uniqueMidpoints": 280,
+      "minMarginScaled": "3917342382686",
+      "unresolved": [],
+      "pass": true
+    }
+  ],
+  "hostile": {
+    "theta": "1/16",
+    "N": 4096,
+    "upperScaled": "-443988506393595375"
+  },
+  "universalLargeArcGap": "5/216",
+  "allSignedPass": true,
+  "allCoarsePass": true
+}
