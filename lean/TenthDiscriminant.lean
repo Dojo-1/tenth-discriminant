@@ -332,6 +332,7 @@ import TenthDiscriminant.Phase356Radius302
 import TenthDiscriminant.Phase361StrongerRadius301
 import TenthDiscriminant.Phase362ThinUpper301
 import TenthDiscriminant.Phase364Field301Candidate
+import TenthDiscriminant.Phase393Field288Candidate
 import TenthDiscriminant.Phase353DirectCellAreaCount
 import TenthDiscriminant.Phase354OriginalGram14
 import TenthDiscriminant.Phase357Dimensions302
