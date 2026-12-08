@@ -28,22 +28,22 @@ The hard part is not producing a smaller numerical cutoff. It is proving that th
 
 > A beautiful argument about the wrong determinant is not an argument about this determinant.
 
-**The active evidence boundary — 1 December 2026, Phase392:** Public main retains the Lean-encoded **322⁴ determinant-route field theorem** ([#126](https://github.com/Dojo-1/tenth-discriminant/pull/126)); **302⁴** is integrated in research ([#268](https://github.com/Dojo-1/tenth-discriminant/pull/268)); the **301⁴ actual-field declaration** in draft [#275](https://github.com/Dojo-1/tenth-discriminant/pull/275) passed full-root, source and permitted-axiom audit on the tested synthetic merge ([run 44719166666](https://github.com/Dojo-1/tenth-discriminant/actions/runs/44719166666)), which has identical files to the recorded head. The **300⁴ target** is a new paper-level conditional scalar collision using an extra same-Gram column-filtration budget; it is not a Lean-checked field theorem. No independent review or new classification is claimed. [Phase392 evidence and derivation](research/ROUND_20261201_PHASE392_HOUSEKEEPING_AND_COLUMN_FILTRATION.md); [independent review #50](https://github.com/Dojo-1/tenth-discriminant/issues/50) remains open.
+**The active evidence boundary — 8 December 2026:** Public `main` now consolidates 45 exact-head Lean-verified PRs up through the **256⁴ determinant-route field theorem** ([PR #309](https://github.com/Dojo-1/tenth-discriminant/pull/309), head `7b5cb913`, [run 47762480184](https://github.com/Dojo-1/tenth-discriminant/actions/runs/47762480184)), alongside verified sibling modules `E30AdicPersistence` ([#231](https://github.com/Dojo-1/tenth-discriminant/pull/231)) and `E42AllOriginalMaximalMinors` ([#242](https://github.com/Dojo-1/tenth-discriminant/pull/242)) awaiting the post-merge combined `main` CI receipt. Checked predecessors `301⁴` ([#275](https://github.com/Dojo-1/tenth-discriminant/pull/275)), `302⁴` ([#268](https://github.com/Dojo-1/tenth-discriminant/pull/268)), `307⁴` ([#232](https://github.com/Dojo-1/tenth-discriminant/pull/232)), and `322⁴` ([#126](https://github.com/Dojo-1/tenth-discriminant/pull/126)) remain preserved in git history. Uncompiled `[skip ci]` drafts [#303](https://github.com/Dojo-1/tenth-discriminant/pull/303) (`Phase390` audit harness) and [#304](https://github.com/Dojo-1/tenth-discriminant/pull/304) (`288⁴` candidate) stay open and unmerged. No independent human referee review or new nine-field classification is claimed; see the [consolidation dossier](research/ROUND_20261208_MAIN_CONSOLIDATION_HOUSEKEEPING.md) and open [independent review #50](https://github.com/Dojo-1/tenth-discriminant/issues/50).
 
 The [full prior technical README](docs/README_MAIN_SNAPSHOT_2026-11-18.md) is archived without rewriting its historical mathematical claims.
 
 ## 01 / The public theorem
 
-The merged [Phase200 PR #126](https://github.com/Dojo-1/tenth-discriminant/pull/126) includes a theorem about the **actual absolute field discriminant**, not an auxiliary Gram determinant. Under its Lean-encoded definitions and standard axioms:
+The consolidated [Phase407–419 PR #309](https://github.com/Dojo-1/tenth-discriminant/pull/309) includes a theorem about the **actual absolute field discriminant**, not an auxiliary Gram determinant. Under its Lean-encoded definitions and standard axioms:
 
 ```math
-|\mathrm{disc}(K)| < 322^4
-  = 10{,}750{,}371{,}856
+|\mathrm{disc}(K)| < 256^4
+  = 4{,}294{,}967{,}296
 ```
 
 for every **totally complex degree-two number field** $K$ of **class number one**.
 
-The theorem is exposed in [ActualField322.lean](lean/TenthDiscriminant/ActualField322.lean). The merged PR reports all **21 associated exact-head checks passed**, including the whole-root Lean library build, source correspondence, permitted-axiom audit and negative controls.
+The theorem is exposed as `Threshold256.totallyComplex_degree_two_classNumber_one_discriminant_bound_256` in [Phase408Field256Candidate.lean](lean/TenthDiscriminant/Phase408Field256Candidate.lean). On `#309`'s exact head `7b5cb913`, all **30 associated checks passed** ([Lean run 47762480184](https://github.com/Dojo-1/tenth-discriminant/actions/runs/47762480184)), covering 7,154 build targets, source correspondence, the 9,916-declaration transitive permitted-axiom audit (`[propext, Classical.choice, Quot.sound]`), and negative controls. Earlier checked public and research endpoints (`322⁴` in [ActualField322.lean](lean/TenthDiscriminant/ActualField322.lean), `307⁴` [#232](https://github.com/Dojo-1/tenth-discriminant/pull/232), `302⁴` [#268](https://github.com/Dojo-1/tenth-discriminant/pull/268), and `301⁴` [#275](https://github.com/Dojo-1/tenth-discriminant/pull/275)) remain intact.
 
 **This is a kernel-checked encoded theorem**, not an independently peer-reviewed proof of every intended correspondence between original mathematical sources and formal definitions. [Independent semantic reconstruction #50](https://github.com/Dojo-1/tenth-discriminant/issues/50) remains open. No new nine-field classification, priority claim, or best-in-class numerical bound is asserted.
 
@@ -88,9 +88,11 @@ flowchart LR
 
 The field discriminant and $\Delta_Q$ are different integers. The theorem works only because the **field-return step** transports the resulting contradiction to the right field object.
 
-### The collision in the checked 322⁴ route
+### The collisions in the checked 256⁴ and historical 322⁴ routes
 
-For the original source and its encoded dimension/radius guards, the two normalized logarithmic estimates are
+In the consolidated **256⁴ route** ([Phase408Field256Candidate.lean](lean/TenthDiscriminant/Phase408Field256Candidate.lean)), keeping $R=\lfloor D/4\rfloor$ and $S=J=\lfloor R/25\rfloor$ while narrowing the original thin ellipse radius to $\rho_{256}(D)=\lceil \frac{81}{200} D^{3/4}\rceil$ keeps $|Q| \leq \frac{519}{1000}D$ and pairs the rederived same-Gram analytic upper with folded binary plus 12-odd-prime joint column selection ($\geq \frac{1386}{100000}$), leaving a certified positive rational gap at $D \geq 256^4$.
+
+In the historical **322⁴ route** ([ActualField322.lean](lean/TenthDiscriminant/ActualField322.lean)), for the original source and its encoded dimension/radius guards, the two normalized logarithmic estimates are
 
 ```math
 \frac{999997}{1000000}\log D
@@ -99,7 +101,7 @@ For the original source and its encoded dimension/radius guards, the two normali
 \ \leq\ \frac45\log D-\frac{1853}{2000}.
 ```
 
-At $D\geq322^4$, the certified rational-log floor makes these inequalities incompatible. The explicit conservative positive margin is **2853 / 500000000**.
+At $D\geq322^4$, the certified rational-log floor makes these inequalities incompatible, with conservative positive margin **2853 / 500000000**.
 
 The [independent-source reconstruction](research/bridges/INDEPENDENT_RECONSTRUCTION_AND_MINORS_20261104.md) specifies the jets, lattice, analytic estimates, arithmetic divisors and field return in more detail. That reconstruction was performed with AI assistance; it is **not** a human-referee report.
 
@@ -125,14 +127,12 @@ The artwork above depicts a **schematic** integer lattice and ellipse. It does n
 
 | Line of inquiry | State | What does **not** follow |
 | :-- | :-- | :-- |
-| **Phase200 · 322⁴** | **Merged, Lean-checked on its reviewed head** · [PR #126](https://github.com/Dojo-1/tenth-discriminant/pull/126) | Independent human semantic sign-off |
-| **Phase360 · 302⁴** | Research-merged, unified root/source audit · [#268](https://github.com/Dojo-1/tenth-discriminant/pull/268) | Public main promotion |
-| **Phase364 · 301⁴** | Draft actual-field declaration; tested synthetic merge passed full-root audit · [#275](https://github.com/Dojo-1/tenth-discriminant/pull/275) | Independent source-to-field review |
-| **Phase392 · 300⁴** | Paper-level same-Gram column bound and conditional scalar collision · [derivation](research/ROUND_20261201_PHASE392_HOUSEKEEPING_AND_COLUMN_FILTRATION.md) | Lean formalization and re-established 300-domain analytic and field transport |
-| **Phase267 · 321⁴** | Lean-checked research declaration, consolidated away from main; superseded [PR #157](https://github.com/Dojo-1/tenth-discriminant/pull/157) is closed **without merge** | A new mainline field bound or independently validated proof |
-| **Phase346–349 · 307⁴** | Source-preserving actual-field theorem **candidate** · [draft PR #223](https://github.com/Dojo-1/tenth-discriminant/pull/223) | A checked published theorem at 307⁴ |
-| **Euclid252** | **Merged** source-ellipse count and positive-Gram geometry · [PR #226](https://github.com/Dojo-1/tenth-discriminant/pull/226) | An actual-field 252⁴ inequality |
-| **Moving-frame jets** | **Merged** source-locking identity · [PR #227](https://github.com/Dojo-1/tenth-discriminant/pull/227) | New inert-prime divisibility, unchanged field bound |
+| **Phase407–419 · 256⁴** | **Merged, Lean-checked on `#309` head** · [PR #309](https://github.com/Dojo-1/tenth-discriminant/pull/309), [run 47762480184](https://github.com/Dojo-1/tenth-discriminant/actions/runs/47762480184) | Independent human semantic sign-off ([#50](https://github.com/Dojo-1/tenth-discriminant/issues/50)) |
+| **Predecessor endpoints · 301⁴ / 302⁴ / 307⁴ / 322⁴** | **Merged & verified predecessors** · [#275](https://github.com/Dojo-1/tenth-discriminant/pull/275), [#268](https://github.com/Dojo-1/tenth-discriminant/pull/268), [#232](https://github.com/Dojo-1/tenth-discriminant/pull/232), [#126](https://github.com/Dojo-1/tenth-discriminant/pull/126) | External peer review or new classification |
+| **E24–E42 / Phase365–389 / Phase394** | **Merged verified ancestry & sibling modules** · [consolidation ledger](research/ROUND_20261208_MAIN_CONSOLIDATION_HOUSEKEEPING.md) | Unconditional analytic zero-free region or full Smith production gap |
+| **Phase393 · 288⁴** | **Open uncompiled `[skip ci]` draft** · [PR #304](https://github.com/Dojo-1/tenth-discriminant/pull/304) | Any checked Lean theorem at 288⁴ |
+| **Phase390 · Maximal-order audit** | **Open uncompiled `[skip ci]` draft** · [PR #303](https://github.com/Dojo-1/tenth-discriminant/pull/303) | Re-run receipt on repaired axiom harness |
+| **Euclid252 & Moving-frame jets** | **Merged** source-ellipse count and moving-frame identities · [PR #226](https://github.com/Dojo-1/tenth-discriminant/pull/226), [PR #227](https://github.com/Dojo-1/tenth-discriminant/pull/227) | An actual-field 252⁴ inequality |
 | **Cross-method comparison** | Source alignment and finite negative controls · [Issue #51](https://github.com/Dojo-1/tenth-discriminant/issues/51) | Transferring another team's selected complex minor into our entire real trace Gram |
 
 The failure modes matter as much as successful bounds. A **selected nonzero minor modulo a prime** need not make the corresponding **real trace Gram** invertible modulo that prime: see the exact finite [Phase201 counterexample](research/bridges/INDEPENDENT_RECONSTRUCTION_AND_MINORS_20261104.md). It is a counterexample to an *unlicensed inference*, not to the Phase200 theorem or another investigator's independently formulated argument.
