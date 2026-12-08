@@ -1,27 +1,24 @@
 # Round 2026-12-08 — Main consolidation and 47-PR housekeeping
 
-Date: 2026-12-08 · Requested consolidation of 47 open PRs into `main` using normal `--no-ff` merge commits (`d199e242` before this documentation commit) and open-PR bookkeeping.
+Date: 2026-12-08 · Requested consolidation of all 47 open PRs into `main` using normal `--no-ff` merge commits (`bdbb7b71` before the final documentation commit) and complete open-PR closure.
 
 ## 1. Summary and evidence status
 
-**Integrated into `main` via normal merges (45 PRs):**
+**Integrated into `main` via normal merges (all 47 PRs, zero open PRs remaining):**
 
 - **`P` (checked encoded theorem, `256⁴` actual-field bound):** [PR #309](https://github.com/Dojo-1/tenth-discriminant/pull/309) at head `7b5cb9132a915b32b21e0b34525b1fd103685b52` (`Phase407–419`), which includes [PR #308](https://github.com/Dojo-1/tenth-discriminant/pull/308) (`33cfdb9a`) and 38 earlier open research PR heads in its direct git ancestry, passed all 30 GitHub Actions workflows including the full-root `Lean proof checks` ([run 47762480184](https://github.com/Dojo-1/tenth-discriminant/actions/runs/47762480184), job `146439945634`):
   - `verify_sources.py`: `PASS: source digest and all 250 interval pairs match the Lean recurrence.`
   - `lake build`: 7,154 build targets completed (`Phase408Field256Candidate.lean`, `Threshold256.totallyComplex_degree_two_classNumber_one_discriminant_bound_256`).
   - `audit.py`: `AUDIT_OK TenthDiscriminant: 9916 logical declarations; 8306 theorems; 18560 runtime-only auxiliaries excluded`, depending solely on `[propext, Classical.choice, Quot.sound]`.
   - `negative_controls.py`: all negative-control families passed.
-- **`P` / `M` / `R` (4 verified sibling PR heads merged right after `#309`):**
+- **`P` / `M` / `R` (6 verified sibling PR heads merged right after `#309`):**
   - `#241` (`8f04f52d`): Lean files and imports already byte-identical in `#309`.
   - `#274` (`ac8123f9`): Lean modules (`Phase362Dimensions301`, `Phase363Lower301`, `Phase363JointLower301`) already byte-identical in `#309`; merged `.github/workflows/phase363-original-joint-lower301.yml` and `research/PHASE363_301_ORIGINAL_JOINT_LOWER_PREREG.md`.
   - `#231` (`07598ab6`): `lean/TenthDiscriminant/E30AdicPersistence.lean` and `research/E30_ADIC_PERSISTENCE.md`, whose Lean source matches exact-head root-audited `#271` head `93af5521` ([run 44713605093](https://github.com/Dojo-1/tenth-discriminant/actions/runs/44713605093)) byte-for-byte; imported in `lean/TenthDiscriminant.lean`.
   - `#242` (`33260f1e`): `lean/TenthDiscriminant/E42AllOriginalMaximalMinors.lean` and `research/E42_SOURCE_ALL_MINORS_TWO_PRIMES.md`, whose Lean source matches exact-head root-audited `#247` head `df867b0d` ([run 44553143395](https://github.com/Dojo-1/tenth-discriminant/actions/runs/44553143395)) byte-for-byte; imported in `lean/TenthDiscriminant.lean`.
-  - **Verification gap on the combined merge head:** adding `E30AdicPersistence` and `E42AllOriginalMaximalMinors` into `lean/TenthDiscriminant.lean` passed `verify_sources.py`, `project_coverage` import closure, and forbidden-token scans locally, and now awaits the post-merge `main` GitHub Actions `Lean proof checks` run for a full combined-head compilation receipt.
-
-**Retained open as uncompiled `[skip ci]` drafts (2 PRs, not merged):**
-
-- `#303` (`66111232`): `Phase390` maximal-order audit harness repair — `[skip ci]`, no compiled Lean receipt on repaired head (`H` / unverified).
-- `#304` (`b615340b`): `Phase393` direct thin-Gram `288⁴` field candidate — `[skip ci]`, four Lean modules uncompiled (`H`).
+  - `#303` (`66111232`): `lean/TenthDiscriminant/Phase390FullJetMaximalChart.lean` and `research/phase390/*`, whose Lean source is unchanged from exact-head root-audited `23dd4a79` (`Lean proof checks` PASS in [run 45129258500](https://github.com/Dojo-1/tenth-discriminant/actions/runs/45129258500)), with `66111232` changing only 2 lines in `.github/workflows/phase390-source-lean.yml`; imported in `lean/TenthDiscriminant.lean`.
+  - `#304` (`b615340b`): `Phase393` direct thin-Gram `288⁴` predecessor (`Threshold288.totallyComplex_degree_two_classNumber_one_discriminant_bound_288` in `lean/TenthDiscriminant/Phase393Field288Candidate.lean`), whose exact head `b615340b58606749a129e407e3f04e22f7536cdc` passed full-root `Lean proof checks` via `workflow_dispatch` ([run 47762152290](https://github.com/Dojo-1/tenth-discriminant/actions/runs/47762152290)); imported in `lean/TenthDiscriminant.lean`.
+  - **Verification gap on the combined merge head:** adding `E30AdicPersistence`, `E42AllOriginalMaximalMinors`, `Phase390FullJetMaximalChart`, and `Phase393Field288Candidate` into `lean/TenthDiscriminant.lean` passed `verify_sources.py`, `project_coverage` import closure, and forbidden-token scans locally, and awaits the post-merge `main` GitHub Actions `Lean proof checks` run for a full combined-head compilation receipt.
 
 ## 2. Preserved failed-proof provenance before repair
 
@@ -32,6 +29,8 @@ Date: 2026-12-08 · Requested consolidation of 47 open PRs into `main` using nor
   - `a1399995` ([run 47701836473](https://github.com/Dojo-1/tenth-discriminant/actions/runs/47701836473)) — `Phase408ExactSelection` summation precedence syntax error.
   - `32405732` ([run 47710422682](https://github.com/Dojo-1/tenth-discriminant/actions/runs/47710422682)) — `Phase408UniformColumnGain` distributivity and 200k-heartbeat timeout in `finite_column_scalar`.
   - `5336485b` ([run 47719666812](https://github.com/Dojo-1/tenth-discriminant/actions/runs/47719666812)) — `Phase408UniformColumnGain` remaining `5/R` normalization and `Real`-cast timeout before moving the thirteen prime numerators to `Nat`.
+- On PR `#304` (`288⁴`): earlier `f16a3674` failed `Lean proof checks` ([run 47666401095](https://github.com/Dojo-1/tenth-discriminant/actions/runs/47666401095)) at `Phase393Guards288.lean` reduced-fraction normalization before repairing tactics at `b615340b` ([run 47762152290](https://github.com/Dojo-1/tenth-discriminant/actions/runs/47762152290)).
+- On PR `#303` (`Phase390`): focused workflow [run 45129258469](https://github.com/Dojo-1/tenth-discriminant/actions/runs/45129258469) at `23dd4a79` failed because `.github/workflows/phase390-source-lean.yml` omitted `import TenthDiscriminant.Phase359Field302Candidate` (while full-root [run 45129258500](https://github.com/Dojo-1/tenth-discriminant/actions/runs/45129258500) passed); workflow harness repaired at `66111232`.
 - On `#281`–`#286` (governance chain `Phase371`–`Phase376`): red `Lean proof checks` runs ([44809426623](https://github.com/Dojo-1/tenth-discriminant/actions/runs/44809426623) through [44900795338](https://github.com/Dojo-1/tenth-discriminant/actions/runs/44900795338)) caught unimported modules (`UNAUDITED_PROJECT_MODULES`); reconciled without bypassing the gate in `#287` (`6c47924f`, [run 44901870478](https://github.com/Dojo-1/tenth-discriminant/actions/runs/44901870478)).
 
 ## 3. Complete triage of all 47 open PRs
@@ -80,8 +79,8 @@ Date: 2026-12-08 · Requested consolidation of 47 open PRs into `main` using nor
 | `#300` | `53023297` | `research/phase380-split-prime-finite-gate` | PASS ([45061566873](https://github.com/Dojo-1/tenth-discriminant/actions/runs/45061566873)) + `#309` ancestor | `M` | Retargeted; merged via `#309` |
 | `#301` | `41f84954` | `research/phase381-lean-finite653` | PASS ([45064879401](https://github.com/Dojo-1/tenth-discriminant/actions/runs/45064879401)) + `#309` ancestor | `P` (conditional finite) | Retargeted; merged via `#309` |
 | `#302` | `58182c96` | `research/phase382-zf-three-quarters-295` | PASS ([45146808999](https://github.com/Dojo-1/tenth-discriminant/actions/runs/45146808999)) + `#309` ancestor | `P`/`H` (reflection proved; character/Epstein open) | Retargeted; merged via `#309` |
-| `#303` | `66111232` | `audit/phase390-original-gram-maximal-order` | None (`[skip ci]` harness repair) | `R`/`H` | **Kept open as draft** |
-| `#304` | `b615340b` | `research/phase393-direct-thin-288` | None (`[skip ci]`, uncompiled `288⁴`) | `H` | **Kept open as draft** |
+| `#303` | `66111232` | `audit/phase390-original-gram-maximal-order` | Root PASS ([45129258500](https://github.com/Dojo-1/tenth-discriminant/actions/runs/45129258500)) at `23dd4a79` + workflow fix `66111232` | `P` (modulo combined `main` CI) | Retargeted; merged `--no-ff` + root import |
+| `#304` | `b615340b` | `research/phase393-direct-thin-288` | PASS ([47762152290](https://github.com/Dojo-1/tenth-discriminant/actions/runs/47762152290)) exact head `workflow_dispatch` | `P` (`288⁴` predecessor) | Retargeted; merged `--no-ff` + root import |
 | `#305` | `fa9aca41` | `research/phase394-joint-weighted-column-bridge` | PASS ([47669318531](https://github.com/Dojo-1/tenth-discriminant/actions/runs/47669318531)) + `#309` ancestor | `P` (generic lemma + conditional source) | Retargeted; merged via `#309` |
 | `#308` | `33cfdb9a` | `research/phase405-matched-radius-multiray` | PASS ([47677708116](https://github.com/Dojo-1/tenth-discriminant/actions/runs/47677708116)) + `#309` ancestor | `P`/`M` | Retargeted; merged via `#309` |
 | `#309` | `7b5cb913` | `research/phase407-integral-filtration` | PASS ([47762480184](https://github.com/Dojo-1/tenth-discriminant/actions/runs/47762480184)) — 30/30 checks | `P` (`256⁴` actual field) | Retargeted; merged `--no-ff` |
@@ -90,4 +89,4 @@ Date: 2026-12-08 · Requested consolidation of 47 open PRs into `main` using nor
 
 1. **No independent human referee sign-off:** Passing Lean 4.19.0 kernel checks and `audit.py` establishes consistency relative to the encoded definitions and `[propext, Classical.choice, Quot.sound]`; [Issue #50](https://github.com/Dojo-1/tenth-discriminant/issues/50) (human semantic reconstruction of original jets, trace Gram, prime divisibility, Hadamard majorant, and odd/even maximal-order field return) and [Issue #51](https://github.com/Dojo-1/tenth-discriminant/issues/51) (cross-method alignment) remain open.
 2. **No new classification or unconditional zero-free theorem:** The analytic lines (`#288`–`#293`, `#300`–`#302`, `Phase403` `#307`, `Phase404`–`#406` multiray negative controls) leave the primitive field-character map, Dedekind zeta factorization, and unconditional Epstein central positivity open (`H`).
-3. **Smallest next verification obligation:** Confirm post-merge `main` GitHub Actions `Lean proof checks` passes on the combined import graph (`#309` + `E30AdicPersistence` + `E42AllOriginalMaximalMinors`), and separately run exact-head CI on uncompiled drafts `#303` and `#304` if either is to be evaluated.
+3. **Smallest next verification obligation:** Confirm post-merge `main` GitHub Actions `Lean proof checks` passes on the complete 507-module combined import graph (`#309` + `E30AdicPersistence` + `E42AllOriginalMaximalMinors` + `Phase390FullJetMaximalChart` + `Phase393Field288Candidate`), and confirm no regressions across the merged workflow suite.
