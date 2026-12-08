@@ -386,6 +386,7 @@ import TenthDiscriminant.E27ArithmeticNaturality
 import TenthDiscriminant.E28ConductorResidue
 import TenthDiscriminant.E29LocalUnitAndKernel
 import TenthDiscriminant.E30FiniteKernelTransition
+import TenthDiscriminant.E30AdicPersistence
 import TenthDiscriminant.E31ConductorGramNegative
 import TenthDiscriminant.E32RegimeNilpotentSplit
 import TenthDiscriminant.E33ConductorCRTExactness
