@@ -1,0 +1,78 @@
+{
+  "status": "M: bounded locally executed controls; no new Lean theorem",
+  "source_parent": "58182c96d1ab842fe1d8b7c29d1ee4cb676a64dd",
+  "python": "3.13.5",
+  "seed": 395,
+  "central": {
+    "lower_decimal": 0.0016423679392633562,
+    "lower_exact": "62638959678226301128556371373808368984508028760689212881169703124338845740719547384989519/38139419420426259880848303434778620480257214894929264272122946144334065032055719864224608000"
+  },
+  "sieve": {
+    "upper": 10750371855,
+    "crt_modulus": 892371480,
+    "crt_residues": 142560,
+    "reverse_crt_matches": true,
+    "counts": {
+      "23": 1717429,
+      "29": 829089,
+      "31": 401173,
+      "37": 195269,
+      "41": 95237,
+      "43": 46513,
+      "47": 22527,
+      "53": 10809,
+      "59": 5138,
+      "61": 2469,
+      "67": 1199,
+      "71": 589,
+      "73": 284,
+      "79": 133,
+      "83": 74,
+      "89": 29,
+      "97": 16,
+      "101": 9,
+      "103": 6,
+      "107": 2,
+      "109": 0
+    },
+    "small": [
+      3,
+      4,
+      7,
+      8,
+      11,
+      19,
+      43,
+      67,
+      163
+    ]
+  },
+  "coefficient_checks": 1152,
+  "norm_shell_roundtrips": 1280,
+  "dimensions": [
+    4,
+    8,
+    16
+  ],
+  "metric_transports": 36,
+  "field_sections": 168,
+  "temporal_squares": 27,
+  "triple_loops": 12,
+  "analytic": {
+    "precision": 45,
+    "known_fields": 9,
+    "nonprincipal_d23_abs_discrepancy": "2.506490697",
+    "interval_proof": false
+  },
+  "synthetic_quantum": {
+    "schmidt_det": "12/25",
+    "transition_probability": "16/25",
+    "uncoupled": "0"
+  },
+  "independent_review": false,
+  "full_lean_build": false,
+  "source_hashes": {
+    "hnmfa_audit_py": "941cdb63ff3cee0fb68cdad7ad5a52f15cbeb627",
+    "analytic_control_py": "6b08bb1315a03721e4f41f4a7420869a83eea103"
+  }
+}

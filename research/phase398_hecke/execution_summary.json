@@ -1,0 +1,132 @@
+{
+  "parent": "dfb5aae8bb6d36e60fb675cd398197a1553abc2e",
+  "scope": "bounded exact tests, no Lean build or independent human review",
+  "environment": {
+    "python": "3.13.5",
+    "node": "22.16.0"
+  },
+  "local_tested_git_blobs": {
+    "hecke_weave_py": "d8b5b7af14430cb668ed9bdf4c8fd139d7d1b1cd",
+    "source_replay_py": "80545745410eb58df61c8124851af3b804d7b131"
+  },
+  "counts": {
+    "conductors": 23,
+    "forms": 1419,
+    "parent_extension": 3498,
+    "fiber_sizes": 1152,
+    "descend_return": 3498,
+    "commuting_ascents": 3426
+  },
+  "joint": {
+    "f105": {
+      "dimension": 288,
+      "fibers": [
+        4,
+        4,
+        6
+      ],
+      "sector_dimensions": {
+        "3": 9,
+        "5": 9,
+        "7": 15,
+        "old": 3,
+        "3,5": 27,
+        "3,7": 45,
+        "5,7": 45,
+        "3,5,7": 135
+      },
+      "norm47_sector_energies": {
+        "3": "1/24",
+        "5": "1/24",
+        "7": "1/12",
+        "old": "1/24",
+        "3,5": "5/24",
+        "3,7": "1/3",
+        "5,7": "1/3",
+        "3,5,7": "11/12"
+      },
+      "total_energy": 2
+    },
+    "f210": {
+      "dimension": 288,
+      "fibers": [
+        1,
+        4,
+        4,
+        6
+      ]
+    },
+    "f12": {
+      "dimension": 24,
+      "fibers": [
+        2,
+        4
+      ],
+      "base": 2
+    }
+  },
+  "euler": {
+    "N": 96,
+    "local_coefficients": 70701,
+    "coprime_norms": 1256,
+    "class_vector_checks": 2208,
+    "positive_factor_checks": 24,
+    "bad_norm": {
+      "f": 3,
+      "n": 9,
+      "root": [
+        1,
+        0,
+        0
+      ],
+      "restricted": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "cognifold": {
+    "p": 3,
+    "horizontal": [
+      0,
+      0,
+      0
+    ],
+    "raw_return": [
+      8,
+      -4,
+      -4
+    ],
+    "normalized": [
+      2,
+      -1,
+      -1
+    ],
+    "sup_norm_before": "1",
+    "sup_norm_after": "4/3"
+  },
+  "source_replay": {
+    "checks": {
+      "life_neighbor_images": 13726,
+      "life": 714,
+      "engine": 45,
+      "volcano_points": 723,
+      "volcano": 15
+    },
+    "source_sha256": {
+      "Hecke Dust · D = −31 with cognifold and cosmos and alife(1).html": "1a677d132a974fddc8ccb3b31844301d6ac631a6e994a0ad743de0e98ec175ad",
+      "Hecke Dust · D = −31 with cognifold and cosmos(1).html": "f6177e939bc90ef8d61e298a382a6bba83661d39b0fcf285dd47ac242b65fe02",
+      "Hecke Dust · D = −31 with cognifold(1).html": "88d3258f04e845d01ba93a0db8511de728c1fc8366d8d66154d7cc7e5d57cec2",
+      "Hecke Dust · D = −31(1).html": "c74988389e082cfaf70b321a1147db8f3b76e715dc4e30475c400400db56d047",
+      "L37_CognifoldOperator(1).lean": "7791a3ddbf1b5048fcb79e09fa9ec6309ae6f624ae3e97ab97b88d2f5f8e564c"
+    }
+  },
+  "audit_manifest": {
+    "errors": 0,
+    "warnings": 2,
+    "scope": "absence of independent witnesses"
+  },
+  "lean_build": false,
+  "main_changed": false
+}

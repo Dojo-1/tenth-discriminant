@@ -29,13 +29,11 @@ import TenthDiscriminant.JetCountGram
 import TenthDiscriminant.Interpolation
 import TenthDiscriminant.LatticeEllipse
 import TenthDiscriminant.EllipseCellArea
-import TenthDiscriminant.EuclidCellBridge
-import TenthDiscriminant.Euclid252Count
-import TenthDiscriminant.E15EuclidUpper
 import TenthDiscriminant.IntegerTraceGram
+import TenthDiscriminant.Phase366ObservationClockPSD
+import TenthDiscriminant.Phase367OriginalEvaluationFactor
 import TenthDiscriminant.JetPrecisionBridge
 import TenthDiscriminant.ObservationConjugation
-import TenthDiscriminant.E14MovingFrameJet
 import TenthDiscriminant.BinaryNullPolynomial
 import TenthDiscriminant.BinaryNullOrdinaryJets
 import TenthDiscriminant.BinaryNullMixedJets
@@ -237,3 +235,195 @@ import TenthDiscriminant.Phase272JetDescent
 import TenthDiscriminant.Phase273TubularJet
 import TenthDiscriminant.Phase275TwoSidedTube
 import TenthDiscriminant.Phase276BreathingValuation
+
+import TenthDiscriminant.Phase304SourceJet
+import TenthDiscriminant.Phase307SmithDepth
+import TenthDiscriminant.Phase309PicardGramBoundary
+import TenthDiscriminant.Phase310SplitTrace
+import TenthDiscriminant.Phase312FermatDefect
+import TenthDiscriminant.Phase313WildRay
+import TenthDiscriminant.Phase313Conductor2
+import TenthDiscriminant.Phase314WildSecondJet
+import TenthDiscriminant.Phase315Conductor125
+import TenthDiscriminant.Phase316SmallNorm
+import TenthDiscriminant.Phase317NormFibre
+import TenthDiscriminant.Phase269Finite321Certified
+import TenthDiscriminant.Phase209Scalar321
+import TenthDiscriminant.Phase209Iteration
+import TenthDiscriminant.SourceGeometry321
+import TenthDiscriminant.SourcePositivity321
+import TenthDiscriminant.Phase209ConjugateFold
+import TenthDiscriminant.Phase209DeltaCarrier
+import TenthDiscriminant.Phase209OrbitSum
+import TenthDiscriminant.Phase209WholeGramFold
+import TenthDiscriminant.Phase210FoldedInertFactor
+import TenthDiscriminant.Phase210SharpOrdinaryJet
+import TenthDiscriminant.Phase210ActualNormalizedDepth
+import TenthDiscriminant.Phase210FiniteInertBudget
+import TenthDiscriminant.Phase211Anchor
+import TenthDiscriminant.Phase211RankObstruction
+import TenthDiscriminant.Phase223Support
+import TenthDiscriminant.Phase223Horizontal
+import TenthDiscriminant.Phase225Band
+import TenthDiscriminant.Phase226HorizontalIntegral
+import TenthDiscriminant.Phase227JointJets
+import TenthDiscriminant.Phase228CombinedBasis
+import TenthDiscriminant.Phase259Horizontal321
+import TenthDiscriminant.Phase259HorizontalCertificate321
+import TenthDiscriminant.Phase260EnhancedOriginalGram321
+import TenthDiscriminant.Phase261EnhancedLog321
+import TenthDiscriminant.Phase262HorizontalLogBridge321
+import TenthDiscriminant.Phase263EnhancedLower321
+import TenthDiscriminant.Phase264UpperScalars321
+import TenthDiscriminant.Phase265ThinUpper321
+import TenthDiscriminant.Phase266ScalarOverlap321
+import TenthDiscriminant.Phase267ActualField321
+import TenthDiscriminant.Phase268FiniteInertBudget321
+
+-- Phase350: import every previously unaudited research module into the real project
+-- audit root; this does not relax source checks or permitted-axiom restrictions.
+import TenthDiscriminant.BinaryNullBidirectionalBasisMatrix
+import TenthDiscriminant.BinaryNullBidirectionalRowAction
+import TenthDiscriminant.BinaryNullBidirectionalTraceGram
+import TenthDiscriminant.BinaryNullHorizontalBasisMatrix
+import TenthDiscriminant.BinaryNullHorizontalRowAction
+import TenthDiscriminant.BinaryNullHorizontalTraceGram
+import TenthDiscriminant.Log315Certificate
+import TenthDiscriminant.Lower315
+import TenthDiscriminant.Phase323FinitePrimeCertificate
+import TenthDiscriminant.Phase323OddPrimeProduct
+import TenthDiscriminant.Phase323ScalarGap315
+import TenthDiscriminant.Phase323ThinUpper315
+import TenthDiscriminant.Phase323UpperScalars315
+import TenthDiscriminant.Phase328MovingFrameCovariance
+import TenthDiscriminant.Phase328StabilizedSourceReturn
+import TenthDiscriminant.Phase329IntegralKnotLift
+import TenthDiscriminant.Phase330EquivariantDescentObstruction
+import TenthDiscriminant.Phase331ActualField315
+import TenthDiscriminant.Phase331BinaryNormalizedGain315
+import TenthDiscriminant.Phase331JointBinaryOddLog315
+import TenthDiscriminant.Phase331JointBinaryOddProduct315
+import TenthDiscriminant.Phase331OddMassSplit315
+import TenthDiscriminant.Phase331OddTenNormalizedGain315
+import TenthDiscriminant.Phase331SameGramLower315
+import TenthDiscriminant.Phase331ScalarOverlap315
+import TenthDiscriminant.Phase331TenPrimeFloor315
+import TenthDiscriminant.Phase332ConditionalScalar313
+import TenthDiscriminant.Phase332Log313Certificate
+import TenthDiscriminant.Phase332SourceGeometry313
+import TenthDiscriminant.Phase332SourcePositivity313
+import TenthDiscriminant.Phase332StrongerRadius315
+import TenthDiscriminant.Phase333ClassicalLocalLattice
+import TenthDiscriminant.Phase334ConductorTwo
+import TenthDiscriminant.Phase335JetFiltration
+import TenthDiscriminant.Phase336ScalarRadius313
+import TenthDiscriminant.Phase337Dimensions313
+import TenthDiscriminant.Phase337ThinUpper313
+import TenthDiscriminant.Phase337UpperScalars313
+import TenthDiscriminant.Phase338Field313Candidate
+import TenthDiscriminant.Phase338JointLower313
+import TenthDiscriminant.Phase338Lower313
+import TenthDiscriminant.Phase342Geometry307
+import TenthDiscriminant.Phase343Log307
+import TenthDiscriminant.Phase343Scalar307
+import TenthDiscriminant.Phase355Scalar302
+import TenthDiscriminant.Phase346Radius307
+import TenthDiscriminant.Phase356Radius302
+import TenthDiscriminant.Phase361StrongerRadius301
+import TenthDiscriminant.Phase362ThinUpper301
+import TenthDiscriminant.Phase364Field301Candidate
+import TenthDiscriminant.Phase353DirectCellAreaCount
+import TenthDiscriminant.Phase354OriginalGram14
+import TenthDiscriminant.Phase357Dimensions302
+import TenthDiscriminant.Phase358ThinUpper302
+import TenthDiscriminant.Phase359Field302Candidate
+import TenthDiscriminant.Phase347Dimensions307
+import TenthDiscriminant.Phase347SourcePositivity307
+import TenthDiscriminant.Phase347ThinUpper307
+import TenthDiscriminant.Phase347UpperScalars307
+import TenthDiscriminant.Phase348JointLower307
+import TenthDiscriminant.Phase348Lower307
+import TenthDiscriminant.Phase349Field307Candidate
+import TenthDiscriminant.SourceGeometry315
+import TenthDiscriminant.SourcePositivity315
+
+-- Phase377 audit reconciliation: import every Phase371-376 governance proof
+-- into the SAME project root audited by lean/audit.py and Audit.lean.
+-- This is an audit expansion, not an exception or a claim of independent
+-- evidence. Root CI must still compile, scan axioms, and reject false lemmas.
+import TenthDiscriminant.Phase371CausalReceipt
+import TenthDiscriminant.Phase372ExecutionAttempts
+import TenthDiscriminant.Phase373ClockAuthoritySquare
+import TenthDiscriminant.Phase374ManifestRefinement
+import TenthDiscriminant.Phase375PolicyTransport
+import TenthDiscriminant.Phase376IndependentWitness
+
+-- Phase402 research integration: preserve analytic and E-source imports from Phase401.
+import TenthDiscriminant.EuclidCellBridge
+import TenthDiscriminant.Euclid252Count
+import TenthDiscriminant.E15EuclidUpper
+import TenthDiscriminant.E14MovingFrameJet
+import TenthDiscriminant.Phase385CentralSign
+import TenthDiscriminant.Phase386ComplexDirichlet
+import TenthDiscriminant.Phase387QuadraticReality
+import TenthDiscriminant.Phase388SchwarzReflection
+
+-- Phase402 integration: finite653
+import TenthDiscriminant.Phase381Finite653
+
+-- Phase402 integration: finite199
+import TenthDiscriminant.Phase383TwoOddPrimes
+
+-- Phase402 integration: cubic_translation
+import TenthDiscriminant.OrderIndexTwoTraceBridge
+import TenthDiscriminant.Phase389CubicTranslation
+
+-- Phase402 integration: E39_source_gram
+import TenthDiscriminant.E24ArithmeticFrame
+import TenthDiscriminant.E25NestedArithmeticFrames
+import TenthDiscriminant.E26ArithmeticHolonomy
+import TenthDiscriminant.E27ArithmeticNaturality
+import TenthDiscriminant.E28ConductorResidue
+import TenthDiscriminant.E29LocalUnitAndKernel
+import TenthDiscriminant.E30FiniteKernelTransition
+import TenthDiscriminant.E31ConductorGramNegative
+import TenthDiscriminant.E32RegimeNilpotentSplit
+import TenthDiscriminant.E33ConductorCRTExactness
+import TenthDiscriminant.E34OriginalGramPrimeFactor
+import TenthDiscriminant.E35OriginalJetRowCertificate
+import TenthDiscriminant.E36UnimodularMovingRowFrame
+import TenthDiscriminant.E37SourceCertificateNoFake
+import TenthDiscriminant.E38CoherentKernelThread
+import TenthDiscriminant.E39OriginalTwoPointSeparation
+import TenthDiscriminant.E41ComplexSourceSignObserver
+
+-- Phase402 integration: E40_jet_clocks
+import TenthDiscriminant.E37GeneralIntegralGramCertificate
+import TenthDiscriminant.E40ThreeClockOriginalGram
+
+-- Phase402 integration: E41_conductor_kernel
+import TenthDiscriminant.E41UniversalKernelTransition
+
+-- Phase404: repaired and independently checked-head Phase394 imports
+import TenthDiscriminant.Phase394OriginalColumnBridge
+
+-- Phase406: conditional joint-column binary and coprime replacement bridge
+import TenthDiscriminant.Phase406JointColumnReplacement
+
+-- Phase407: integral coefficient-filtration source return
+import TenthDiscriminant.Phase407IntegralCoefficientFiltration
+
+import TenthDiscriminant.Phase407FoldedColumnTransport
+
+-- Phase408: exact folded selection cost
+import TenthDiscriminant.Phase408ExactSelection
+
+-- Phase408: new radius and uniform lower/upper guards
+import TenthDiscriminant.Phase408DirectUpper256
+import TenthDiscriminant.Phase408RowLower256
+
+import TenthDiscriminant.Phase408JointSelectionLog
+
+import TenthDiscriminant.Phase408UniformColumnGain
+
+import TenthDiscriminant.Phase408Field256Candidate

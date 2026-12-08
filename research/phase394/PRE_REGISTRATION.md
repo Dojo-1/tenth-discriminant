@@ -1,0 +1,11 @@
+# Phase394 preregistration — joint row/column bridge
+
+2026-12-01. Freeze #275 at c86f31b24296d36ad921079690702238daf21530. Orthogonal to #304 (uncompiled 288 endpoint); do not inherit that candidate as a proved premise.
+
+Object: original Phase228 combined row frame, same Q, D, J, R, S, ordinary held-W Z derivatives, integer trace weights 2 and 2D. Generic matrix target: given U E = diag(p^a) F diag(p^w), det U=1, and B diagonal integral, prove p^(2(sum a+I)) divides det(E B E^T) if every injective maximal-column selection has sum w>=I. Zero/repeated minors cannot be counted as independent factors. No primality or positivity needed for the abstract divisibility theorem.
+
+Plan: pinned Mathlib Determinant.Basic det_mul expansion generalized to all maps from row index to column index; repeated columns cancel; retain weighted factors exactly. Conditional source interface leaves all normalized-column quotient witnesses and injective-selection budget explicit; universal Phase392 quotient polynomial proof and production combinatorial specialization remain separate gates. Extend residue depth bound by observing that the divided jet is an integer polynomial in lifted coordinates: at valuation w_j, source precision m-w_j+1 suffices at depth m, not m+1. Compare rather than add overlapping index floors.
+
+Pre-registered bounded controls: seeded small integer matrices including non-square/deficient/repeated columns, signs/zero and composite bases; exact Bareiss determinant oracle vs independent maximal-minor expansion; one original inert p=3, D=7, R=S=10, J=11, Q={(x,1):x=0..4} with both vertical/horizontal row factors and positive derivative-column budget, exact direct expanded ordinary derivatives vs row transformation, exact original and residual determinant factorization. Negative controls: remove the column scale, use non-diagonal metric without adjusting proof, or assume a repeated minor contributes; no sample assumed class-number-one unless proved. Test may be reduced if BigInt cost limits are reached; report exact tested range.
+
+Kill on any mismatch, invalid source label, noninteger division or false valuation. Do not equate paper proof or bounded checks to Lean validation; no new CI dispatch, no public theorem promotion, #50 remains open. Use the existing formal source root and pinned Mathlib; keep branch draft.

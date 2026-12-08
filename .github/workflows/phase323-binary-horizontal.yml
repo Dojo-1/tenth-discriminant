@@ -1,0 +1,79 @@
+name: Phase323 horizontal binary-null basis
+on:
+  push:
+    branches: ['research/phase309-original-source-picard-minors']
+    paths:
+      - lean/TenthDiscriminant/BinaryNullHorizontalBasisMatrix.lean
+      - lean/TenthDiscriminant/BinaryNullBidirectionalBasisMatrix.lean
+      - lean/TenthDiscriminant/BinaryNullHorizontalRowAction.lean
+      - lean/TenthDiscriminant/Phase323FinitePrimeCertificate.lean
+      - lean/TenthDiscriminant/BinaryNullHorizontalTraceGram.lean
+      - lean/TenthDiscriminant/Log315Certificate.lean
+      - lean/TenthDiscriminant/Lower315.lean
+      - lean/TenthDiscriminant/Phase323ScalarGap315.lean
+      - lean/TenthDiscriminant/SourceGeometry315.lean
+      - lean/TenthDiscriminant/SourcePositivity315.lean
+      - lean/TenthDiscriminant/Phase323UpperScalars315.lean
+      - lean/TenthDiscriminant/Phase323ThinUpper315.lean
+      - 'research/phase323/**'
+      - lean/TenthDiscriminant/Phase323OddPrimeProduct.lean
+      - .github/workflows/phase323-binary-horizontal.yml
+  pull_request:
+    paths:
+      - 'lean/TenthDiscriminant/BinaryNullHorizontal*.lean'
+      - lean/TenthDiscriminant/BinaryNullBidirectionalBasisMatrix.lean
+      - lean/TenthDiscriminant/Phase323FinitePrimeCertificate.lean
+      - lean/TenthDiscriminant/Phase323OddPrimeProduct.lean
+      - lean/TenthDiscriminant/Log315Certificate.lean
+      - lean/TenthDiscriminant/Lower315.lean
+      - lean/TenthDiscriminant/Phase323ScalarGap315.lean
+      - lean/TenthDiscriminant/SourceGeometry315.lean
+      - lean/TenthDiscriminant/SourcePositivity315.lean
+      - lean/TenthDiscriminant/Phase323UpperScalars315.lean
+      - lean/TenthDiscriminant/Phase323ThinUpper315.lean
+      - 'research/phase323/**'
+      - .github/workflows/phase323-binary-horizontal.yml
+  workflow_dispatch:
+concurrency:
+  group: phase323-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  horizontal-binary-basis:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            ~/.elan
+            ~/.cache/mathlib
+            lean/.lake/packages
+          key: lean-4.19.0-mathlib-c44e0c8-linux-v1
+      - name: Install pinned elan
+        run: |
+          if [ ! -x "$HOME/.elan/bin/elan" ]; then
+            curl --fail --location --retry 3 https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz -o /tmp/elan.tar.gz
+            mkdir -p /tmp/elan-install
+            tar -xzf /tmp/elan.tar.gz -C /tmp/elan-install
+            /tmp/elan-install/elan-init -y --default-toolchain none
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Independently check 86,400 exact source cases and negative controls
+        working-directory: .
+        run: python3 -m unittest discover -s research/phase323 -p 'test_*.py' -v
+      - name: Build exact Phase323 candidate modules
+        run: |
+          lake update
+          lake exe cache get
+          lean --version
+          set -o pipefail
+          lake build TenthDiscriminant.BinaryNullBidirectionalBasisMatrix TenthDiscriminant.BinaryNullHorizontalBasisMatrix TenthDiscriminant.BinaryNullHorizontalRowAction TenthDiscriminant.Phase323FinitePrimeCertificate TenthDiscriminant.BinaryNullHorizontalTraceGram TenthDiscriminant.Log315Certificate TenthDiscriminant.Lower315 TenthDiscriminant.Phase323OddPrimeProduct TenthDiscriminant.Phase323ScalarGap315 TenthDiscriminant.SourceGeometry315 TenthDiscriminant.SourcePositivity315 TenthDiscriminant.Phase323UpperScalars315 TenthDiscriminant.Phase323ThinUpper315 2>&1 | tee /tmp/phase323-build.log
+          if grep -q 'sorryAx' /tmp/phase323-build.log; then echo 'Unproved sorryAx in Phase323 build'; exit 1; fi

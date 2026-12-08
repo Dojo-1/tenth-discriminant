@@ -1,0 +1,124 @@
+{
+  "parent": "f5de44fb4bcc2abee10381f2bf217eb24bff0138",
+  "source_git_blob_sha": {
+    "genus_capacity.py": "57ce2615dd0af628d4e14b02d299ad9bc91783c5",
+    "genus_certificate.py": "791b0573be0d1984fa99c1808533cbfce18ed88f",
+    "folded_columns.py": "02ff4a0c22abf4ddce669d20a59569d0ddbf6629",
+    "scalar_candidate.py": "1c7c3bc60345fbf8e792f7d7d40dc3a4219589af"
+  },
+  "dependencies": {
+    "phase396_py": "b23abb11fba0b9ec74682eda3f28863445cd9a58",
+    "genus_cone_py": "0a58015ce8c4a5df85d607c83572ca2626a18442"
+  },
+  "packing": {
+    "fields": 6077,
+    "max_d": 20000,
+    "max_norm": 64,
+    "shell_checks": 388928,
+    "order_checks": 50549,
+    "toy_checks": 2310,
+    "genus_capacity_gain": 1792,
+    "adaptive_capacity_gain": 408,
+    "order_gain": 0,
+    "ray_gain": 2068,
+    "best": {
+      "D": -19599,
+      "h": 148,
+      "baseline": 128,
+      "capacity": 148
+    },
+    "exclusions": {
+      "1": [
+        6070,
+        6070,
+        6070
+      ],
+      "2": [
+        6052,
+        6052,
+        6052
+      ],
+      "5": [
+        5951,
+        5954,
+        5957
+      ],
+      "10": [
+        5593,
+        5612,
+        5613
+      ],
+      "20": [
+        4322,
+        4381,
+        4384
+      ],
+      "50": [
+        1706,
+        1776,
+        1781
+      ]
+    },
+    "exclusion_order": "rounded short, genus short, adaptive genus"
+  },
+  "certificate": {
+    "fields": 303,
+    "packing_contradictions": 901,
+    "envelopes": 1454,
+    "valid_h_envelopes": 1450,
+    "spectral_gain": 1027,
+    "joint_over_single": 321,
+    "adaptive_gain": 62,
+    "positive": 0,
+    "numeric_checks": 8,
+    "precision": 40,
+    "min_numeric_gap": 0.48939761874471177
+  },
+  "fold": {
+    "positive_determinants": 3,
+    "normalized_checks": 7720,
+    "gram_entries": 5400,
+    "sharp_checks": 890,
+    "anisotropic_checks": 2136,
+    "sorted_selection_checks": 1628,
+    "exhaustive_selection_checks": 172,
+    "nonzero_I_example": {
+      "D": 7,
+      "p": 3,
+      "rows": 50,
+      "I": 5,
+      "det_digits": 321,
+      "valuation": 130
+    },
+    "production": {
+      "D": 10750371871,
+      "p": 3,
+      "Q": 6538432431,
+      "raw_floor": "531970273119810229251132",
+      "fold_floor": "1063942517682723199501533",
+      "anisotropic_floor": "1063942538904482355158286",
+      "normalized_fold_gain": 0.001505264937346258,
+      "normalized_extra_gain": 6.004894107222388e-11
+    }
+  },
+  "scalar": {
+    "D": 6784652161,
+    "old": "-1127203/625000000",
+    "gain": "91548467453/46500000000000",
+    "conditional_margin": "7684564253/46500000000000",
+    "formal": false
+  },
+  "audit": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "prior_CI": {
+    "phase403": 47665491390,
+    "phase394": 47669318531,
+    "phase393_failure": 47666401095
+  },
+  "phase393_repair": "b615340b58606749a129e407e3f04e22f7536cdc",
+  "independent_review": false,
+  "new_integrated_lean_build": false,
+  "main_changed": false
+}

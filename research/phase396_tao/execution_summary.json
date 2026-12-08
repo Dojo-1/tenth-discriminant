@@ -1,0 +1,94 @@
+{
+  "parent": "a0747dc52c1d620327392c78bbcac2b58260f5bf",
+  "status": "bounded exact controls plus conditional paper derivation, no new Lean theorem",
+  "source_expected_git_blob_sha": {
+    "phase396_py": "b23abb11fba0b9ec74682eda3f28863445cd9a58",
+    "analytic_control_py": "091e0fe93a35270fad1e4c9142061170b3fd9ff1",
+    "finite_control_py": "c40625d36871408dacf9eb57903a95afe99595bd"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "mpmath": "1.3.0"
+  },
+  "central_constant_upper": 2.779565513816022,
+  "seven_constant_upper": 20.870178498678808,
+  "H": [
+    1,
+    2,
+    3,
+    5,
+    10,
+    20,
+    50,
+    100,
+    1000,
+    2000,
+    3000
+  ],
+  "conditional_ceiling_half": [
+    199,
+    613,
+    1291,
+    3595,
+    16740,
+    91078,
+    1050841,
+    7620905,
+    9926420358,
+    97903090180,
+    381300212550
+  ],
+  "conditional_ceiling_seven": [
+    653,
+    2318,
+    5078,
+    14178,
+    60421,
+    270148,
+    2052182,
+    9729275,
+    1816224332,
+    8831348163,
+    22287883701
+  ],
+  "coefficient_checks": 2560,
+  "analytic": {
+    "checks": 22,
+    "local_envelope_checks": 58,
+    "precision": 35,
+    "max_error": "4.8148249e-35",
+    "interval_proof": false
+  },
+  "finite": {
+    "range": 60421,
+    "counts_exact_h": [
+      9,
+      18,
+      16,
+      54,
+      25,
+      51,
+      31,
+      131,
+      34,
+      87
+    ],
+    "maxima_exact_h": [
+      163,
+      427,
+      907,
+      1555,
+      2683,
+      3763,
+      5923,
+      6307,
+      10627,
+      13843
+    ],
+    "all_low_class_crosschecks": 456,
+    "additional_random_fundamental_checks": 156,
+    "seed": 396
+  },
+  "independent_human_review": false,
+  "lean_build": false
+}

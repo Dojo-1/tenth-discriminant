@@ -1,0 +1,130 @@
+{
+  "parent": "af90bd4792705e9af397db464e0ddaf90aff8e90",
+  "source_expected_git_blob_sha": {
+    "spectral_py": "4a7c1a837acf9de58ab620b98f5bc63df166cf6e",
+    "controls_py": "00a349bcd0f937ef928e1222b30a0a71c10e3a41"
+  },
+  "constants": {
+    "A": "41/25",
+    "C": "13/4",
+    "cap": "157/48",
+    "beta_upper": 3.8558065926015432,
+    "zeta_lower": 1.6406768220756316,
+    "stationary_ratio": 2.264808362369338
+  },
+  "H": [
+    1,
+    10,
+    100,
+    1000
+  ],
+  "uniform_ceilings": {
+    "c1": [
+      2980,
+      178234,
+      32547877,
+      5391767773
+    ],
+    "c01": [
+      57638,
+      11609969,
+      1993020206,
+      303531445372
+    ],
+    "c001": [
+      10467737,
+      1803726378,
+      275262464512,
+      38838669710722
+    ],
+    "c0003": [
+      156260868,
+      25104566803,
+      3662969018478,
+      501446366277819
+    ]
+  },
+  "finite": {
+    "range": [
+      200,
+      20000
+    ],
+    "c": "1/10",
+    "fields": 6017,
+    "shell_checks": 283162,
+    "positive_joint_gain": 5839,
+    "strict_gain_over_axis": 2679,
+    "full_oracle_extra": 0,
+    "after_packing_H": [
+      10,
+      20,
+      50,
+      100
+    ],
+    "after_packing": [
+      441,
+      1677,
+      4309,
+      5633
+    ],
+    "additional_sign_exclusions": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "largest_composite_gain": {
+      "d": 19991,
+      "h": 199,
+      "axis": 3.74155956101227,
+      "joint": 4.565236557778799,
+      "extra": 0.8236769967665284
+    }
+  },
+  "signature": {
+    "primes": [
+      2,
+      3,
+      5,
+      7
+    ],
+    "norm_budget": 256,
+    "guard": 262145,
+    "c": "1/10",
+    "tested_H": [
+      100,
+      1000
+    ],
+    "ceilings_tested": 32,
+    "actual_witnesses": 16,
+    "branch_shell_checks": 1232,
+    "all_split": {
+      "primitive_occupations": 341,
+      "H100_unconditional_packing_ceiling": 262144,
+      "H1000_conditional_ceiling": 1822218800
+    },
+    "all_inert_H1000_ceiling": 303531445372
+  },
+  "analytic": {
+    "local_checks": 57,
+    "min_gap": "0.0660895825873955",
+    "precision": 35,
+    "interval_proof": false
+  },
+  "initial_uniform_cap": {
+    "fields": 6017,
+    "shell_checks": 283162,
+    "positive_gain": 5887,
+    "strict_gain": 2955,
+    "full_oracle_extra": 0,
+    "status": "superseded by retaining epsilon dependence in nonprincipal cost"
+  },
+  "audit": {
+    "errors": 0,
+    "warnings": 1,
+    "independent_human_review": false
+  },
+  "lean_build": false,
+  "main_changed": false,
+  "scope": "Exact finite checks and paper-level conditional sign envelope; not an unconditional zero-free theorem."
+}

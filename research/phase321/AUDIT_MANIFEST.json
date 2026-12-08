@@ -1,0 +1,97 @@
+{
+  "phase": "Phase321",
+  "date": "2026-11-14",
+  "repository": "Dojo-1/tenth-discriminant",
+  "branch": "research/phase277-320-unified",
+  "status": "implementation complete; local exact-arithmetic run and 8 adversarial tests passed; exact-head GitHub workflow pending",
+  "preregistration": "research/phase321/PRE_REGISTERED_IDEAL_AWARE_RAY_CLASS_GROUP.md",
+  "modulus": 125,
+  "fields": {
+    "D163": {
+      "class_number": 1,
+      "local_unit_count": 15000,
+      "global_units": 2,
+      "predicted_ray_class_group_order": 7500
+    },
+    "D187": {
+      "class_number": 2,
+      "local_unit_count": 15000,
+      "global_units": 2,
+      "predicted_ray_class_group_order": 15000
+    },
+    "D203": {
+      "class_number": 4,
+      "local_unit_count": 15000,
+      "global_units": 2,
+      "predicted_ray_class_group_order": 30000
+    }
+  },
+  "exact_sequence": "O_D^* -> (O_D/(125))^* -> Cl_(125)(K_D) -> Cl(K_D) -> 1",
+  "planned": {
+    "reduced_form_ideal_representatives": true,
+    "exact_ideal_lattice_multiplication": true,
+    "hermite_normal_form": true,
+    "exact_cocycle_alpha_cd": true,
+    "cocycle_associativity": true,
+    "full_ray_class_group_multiplication": true,
+    "bounded_prime_ideal_catalog_up_to_441": true
+  },
+  "boundaries": {
+    "no_assumed_direct_product_decomposition": true,
+    "no_principal_generator_substitution_for_nonprincipal_ideals": true,
+    "no_global_character_family_claim_until_group_verified": true,
+    "no_uniform_valuation_or_discriminant_cutoff": true,
+    "no_full_character_table_claim": true
+  },
+  "implementation": "research/phase321/ideal_aware_ray_class.py",
+  "tests": "research/phase321/test_ideal_aware_ray_class.py",
+  "workflow": ".github/workflows/phase321-ideal-aware-ray-class.yml",
+  "local_run": {
+    "status": "PASS",
+    "environment": "container Python 3, standard library only",
+    "tests": 8,
+    "tests_passed": 8,
+    "ray_group_orders": {
+      "163": 7500,
+      "187": 15000,
+      "203": 30000
+    },
+    "local_unit_count_mod125": 15000,
+    "signed_local_kernel_order": 7500,
+    "ideal_product_scalings": {
+      "163": 1,
+      "187": 4,
+      "203": 16
+    },
+    "cocycle_associativity_checks": {
+      "163": 1,
+      "187": 8,
+      "203": 64
+    },
+    "full_ray_group_inverse_checks": {
+      "163": 7500,
+      "187": 15000,
+      "203": 30000
+    },
+    "prime_ideal_records": {
+      "163": 118,
+      "187": 128,
+      "203": 125
+    },
+    "nonprincipal_prime_ideal_records": {
+      "163": 0,
+      "187": 50,
+      "203": 70
+    },
+    "split_rational_primes": {
+      "163": 34,
+      "187": 44,
+      "203": 41
+    },
+    "ramified_rational_primes": {
+      "163": 1,
+      "187": 2,
+      "203": 2
+    }
+  }
+}

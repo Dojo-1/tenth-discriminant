@@ -1,0 +1,7 @@
+# Phase 414 — exact finite-sum transport repairs
+
+Failed exact head af20027e1140a4a48b76c664438d021184d431fa, PR #309, run 47696368745/job 146230166412. 27/28 passed; integrated Lean failed; global dependency audit and negative controls skipped.
+
+Fresh build receipt repeats complete Phase407IntegralCoefficientFiltration, Phase408Guards256, Phase408Geometry256, Phase408RowLower256, Phase408DirectUpper256 builds. Both original joint jet divisors and the matched Gram upper print standard axioms [propext, Classical.choice, Quot.sound]. Local folded_point_card and injection_threshold_floor now print only standard axioms, but their containing module failed. Original folded Gram and joint folded divisors still depend on sorryAx after the failed goals; no imported module credit. Downstream Phase408 selection and actual-field return remain unverified.
+
+Three residual errors in Phase407FoldedColumnTransport.lean:97 (simp+ring left True or zero),113 (rewrite did not match subtype sum),148 (rewrite did not match Fin sum). Repair using the definitional target and ring, explicit congrArg2 of the two Finset.sum_coe_sort instances, and an explicitly instantiated Fin.sum_univ_eq_sum_range at the original derivative-row summand. No statement, weights, rows, premises, audit policy or workflows changed. No Work mode or threshold contraction. Source changes are not a compilation receipt; retest existing PR #309. Independent review remains required.

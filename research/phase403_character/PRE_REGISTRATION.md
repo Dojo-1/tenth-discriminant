@@ -1,0 +1,3 @@
+# Phase403 pre-registration
+
+Base 41dc4b70b3e34225bfa2e43a5b4afec5d5371bcf. Scope is a bounded replay and a paper-level bridge. Build the actual negative fundamental discriminant character by prime-discriminant factors and verify it against the existing norm-side character and the guarded finite sieve. Compare genus signatures only on represented integers prime to the discriminant. Keep the Gram on its original integer ordinary-jet lattice and test the local prime gate through its defining polynomial. A genus character is not an extra Gram divisor. Preserve counterexamples, candidate-specific receipts and review #50.
