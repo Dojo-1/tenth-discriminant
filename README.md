@@ -18,6 +18,8 @@
 
 ---
 
+**9 December — directed geometry [A/M]:** [Convergence IV](research/convergence/CHARLIER_METRIC.md) independently evaluates the production Charlier formula, matching the published common radial and Charlier components at five decimals. It preserves all omitted columns, checks the matched rank-window saving, and derives a compressed bound for nonnegative column residuals. The slope is imported and the weighted price/column inventory remains unresolved; no new field bound.
+
 **9 December — production arithmetic [M/A]:** [Convergence III](research/convergence/PRODUCTION_ARITHMETIC.md) reproduces the published 4,998,615 irreducible candidates and 196,563,314 formal composite multisets for D=331, and evaluates a directed finite-jet ghost bonus on the same contract. The weighted composite-price diagnostic does not match the published credits; no combined certificate or new field bound.
 
 **9 December — production convergence [M/A]:** [Convergence II](research/convergence/PRODUCTION_RANK.md) independently reproduces all 26,123,416 rank inequalities of the published 331 high-window certificate, checks a same-source rank transport and proves a partial triangular valuation interface with exact finite controls. The 256^4 theorem is unchanged; the full external determinant certificate is not yet reproduced.
