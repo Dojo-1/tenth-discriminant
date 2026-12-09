@@ -1,6 +1,8 @@
 # Convergence I: matched jet inventories, not another cutoff
 
-**Latest continuation:** [Convergence VIII — ideal-class and real-zero interface](IDEAL_CHARACTER_BRIDGE.md). Exact all-class counts and finite determinant profiles; conditional explicit real-zero gap via imported C1 and classical Hadamard. The uniform profile proof remains an explicit dependency.
+**Latest continuation:** [Convergence IX — uniform prime profile, both discriminant signs](UNIFORM_PROFILE.md). Explicit uniform proof candidate, exact constant ledger, both-sign determinant controls and strengthened real-zero corollaries. No independent review or Lean theorem yet.
+
+**Earlier continuation:** [Convergence VIII — ideal-class and real-zero interface](IDEAL_CHARACTER_BRIDGE.md). Exact all-class counts and finite determinant profiles; conditional explicit real-zero gap via imported C1 and classical Hadamard. The uniform profile proof remains an explicit dependency.
 
 **Earlier continuation:** [Convergence VII — direct prime-norm pricing and seven singleton contracts](PRIME_NORM_BRIDGE.md). All seven finite candidate gaps positive at P=1e6; matched true-class-one negative control and explicit guard failures. Conditional composition with external 331 cutoff, no new independently verified global result.
 
