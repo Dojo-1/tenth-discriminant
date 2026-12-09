@@ -18,6 +18,8 @@
 
 ---
 
+**9 December — production convergence [M/A]:** [Convergence II](research/convergence/PRODUCTION_RANK.md) independently reproduces all 26,123,416 rank inequalities of the published 331 high-window certificate, checks a same-source rank transport and proves a partial triangular valuation interface with exact finite controls. The 256^4 theorem is unchanged; the full external determinant certificate is not yet reproduced.
+
 **9 December — convergence pilot [M]:** [Matched ordinary/Hasse jet and selected-minor controls](research/convergence/README.md) check 1,419 minors on two illustrative inventories, distinguish the inert rank and divisor primes, and expose the binary factorial obstruction. The checked $256^4$ bound is unchanged; external production-certificate reproduction remains open.
 
 ## 00 / The question that remains
