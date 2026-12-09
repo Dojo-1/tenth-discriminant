@@ -1,6 +1,8 @@
 # Convergence I: matched jet inventories, not another cutoff
 
-**Latest continuation:** [Convergence VI — alternative same-minor certificate](SAME_MINOR.md). Independent baseline and column bound, elementary valuation and cap transport, positive directed D=331 margin under specified imported lemmas. No new global cutoff or Lean theorem.
+**Latest continuation:** [Convergence VII — direct prime-norm pricing and seven singleton contracts](PRIME_NORM_BRIDGE.md). All seven finite candidate gaps positive at P=1e6; matched true-class-one negative control and explicit guard failures. Conditional composition with external 331 cutoff, no new independently verified global result.
+
+**Earlier continuation:** [Convergence VI — alternative same-minor certificate](SAME_MINOR.md). Independent baseline and column bound, elementary valuation and cap transport, positive directed D=331 margin under specified imported lemmas. No new global cutoff or Lean theorem.
 
 **Earlier continuation:** [Convergence V — directed composite-price reconciliation](PRICE_RECONCILIATION.md). Composite audit interval reproduced, exact candidate count compressed, remaining split-price discrepancy and conditional scalar gap documented.
 
