@@ -18,6 +18,8 @@
 
 ---
 
+**9 December — directed price reconciliation [M/A]:** [Convergence V](research/convergence/PRICE_RECONCILIATION.md) reproduces the published composite-credit audit interval using directed integer logs, matches the rounded capped slope, and counts all 682,339,694 primitive candidates by Möbius inversion. The full split-loss price still differs; a positive conditional scalar margin is not a new exclusion. No new Lean result.
+
 **9 December — directed geometry [A/M]:** [Convergence IV](research/convergence/CHARLIER_METRIC.md) independently evaluates the production Charlier formula, matching the published common radial and Charlier components at five decimals. It preserves all omitted columns, checks the matched rank-window saving, and derives a compressed bound for nonnegative column residuals. The slope is imported and the weighted price/column inventory remains unresolved; no new field bound.
 
 **9 December — production arithmetic [M/A]:** [Convergence III](research/convergence/PRODUCTION_ARITHMETIC.md) reproduces the published 4,998,615 irreducible candidates and 196,563,314 formal composite multisets for D=331, and evaluates a directed finite-jet ghost bonus on the same contract. The weighted composite-price diagnostic does not match the published credits; no combined certificate or new field bound.
