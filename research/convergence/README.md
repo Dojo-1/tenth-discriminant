@@ -1,6 +1,8 @@
 # Convergence I: matched jet inventories, not another cutoff
 
-**Latest continuation:** [Convergence V — directed composite-price reconciliation](PRICE_RECONCILIATION.md). Composite audit interval reproduced, exact candidate count compressed, remaining split-price discrepancy and conditional scalar gap documented.
+**Latest continuation:** [Convergence VI — alternative same-minor certificate](SAME_MINOR.md). Independent baseline and column bound, elementary valuation and cap transport, positive directed D=331 margin under specified imported lemmas. No new global cutoff or Lean theorem.
+
+**Earlier continuation:** [Convergence V — directed composite-price reconciliation](PRICE_RECONCILIATION.md). Composite audit interval reproduced, exact candidate count compressed, remaining split-price discrepancy and conditional scalar gap documented.
 
 **Earlier continuation:** [Convergence IV — directed Charlier metric and column-residual transport](CHARLIER_METRIC.md). The geometry subsystem now reproduces published component values with directed intervals; the exact arithmetic price and column inventory remain open.
 
