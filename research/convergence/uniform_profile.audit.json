@@ -1,0 +1,75 @@
+{
+  "task_id": "td-convergence-ix-uniform-profile",
+  "claim": {
+    "text": "UP: C_chi(x) >= -(2/K) log x - (log q)/2 - 2 log K - (log q)/(K+1) - 16; direct real-zero corollaries in UNIFORM_PROFILE.md.",
+    "scope": "Primitive nonprincipal real characters, both fundamental discriminant signs, q>=3, integer K>=4, real x>=1.",
+    "status_before": "H",
+    "assumptions": ["Standard quadratic character correspondence, maximal-order splitting law, finite-field Frobenius and multiplicity, absolute quadratic norm, Hadamard; completed L-function identity for analytic corollaries."],
+    "forbidden_promotions": ["Finite tests prove universal UP", "independent human review", "novelty or strongest known gap", "new Lean theorem or original Gram endpoint"]
+  },
+  "specification": {
+    "intended_object": "One nonzero square ordinary-jet determinant per large inert cutoff and the signed prime profile at arbitrary cutoffs.",
+    "invariants": ["Same determinant for primewise row basis and both-embedding upper", "absolute norm in both discriminant signs", "no inert gap assumption", "explicit nonpositive coefficient directions and all ramified primes"],
+    "known_answer_cases": ["Delta=21, R=11 produces negative signed determinant norm", "Hasse order two of Z^2-W is 1, ordinary order two is 2"]
+  },
+  "implementation": {
+    "artifact": "research/convergence/uniform_profile.py and UNIFORM_PROFILE.md",
+    "commit": "1a0de484ddcd9014b16d5c57626d8998baeb9ea4 (script), 28a1c11e88e2eede392520f9e08bc72e6d9e4929 (proof)",
+    "environment": "Python standard library in local container, assertions enabled",
+    "live_entrypoint": "python3 research/convergence/uniform_profile.py",
+    "representation": "Maximal-order integer pairs, exact Bareiss elimination, rational floor identities, fixed-point outward log bounds"
+  },
+  "metric": {
+    "name": "Norm nonvanishing, divisibility, upper inequality, uniform profile and constant slack",
+    "type": "typed_tuple", "units": "Integer norms/exponents and dimensionless normalized log inequalities",
+    "direction": "partial_order", "raw_before_clipping": true, "semantic_invariance_claimed": true,
+    "equivalence_attacks": ["Negative signed norm versus absolute norm", "ordinary versus Hasse derivative counterexample", "split versus inert Frobenius", "literal layer sums versus polynomial formula"]
+  },
+  "tests": {
+    "black_box": ["12 full exact determinants; 640 directed profiles"],
+    "structural": ["4,158 literal floor/layer checks; rational constants and 12,000 prime-bound samples"],
+    "property_based": ["Deterministic rectangular parameter grid and signed fundamental discriminant grid"],
+    "metamorphic": ["Compare both embeddings and signed norm with exact absolute norm; compare direct min row charges with layer sums"],
+    "fuzzing": ["Not applicable: deterministic parameter enumeration used, no randomized fuzzing claim"],
+    "historical": ["Recheck six Convergence VIII imaginary quadratic examples; compare paper 1 intermediate 2/K and 16"]
+  },
+  "controls": {
+    "matched_baselines": ["Literal layer enumeration and same matrix exact Bareiss norm", "elementary theta/Legendre prime bounds", "prior C1 source inequality"],
+    "negative_controls": ["Negative norm in real quadratic determinant", "split Frobenius fails", "unweighted Hasse derivative lacks primary p factor"],
+    "compute_parity": "No speedup comparison; one local timed replay",
+    "parameter_parity": "Same rectangle for local arithmetic and metric; both signs tested",
+    "sampling_parity": "Fixed small finite domains; not a statistical sample",
+    "data_access_parity": "Same exact prime sieve and field parameters for the local finite comparisons"
+  },
+  "preregistration": {
+    "prediction": "Retrospective manifest: pre-test commentary stated reconstruction of every constant and both parities, with failure isolating the obstruction. Not a formal advance registration.",
+    "primary_metric": "Directed inequality validity and explicit paper-level hypothesis matching",
+    "uncertainty_method": "Integer arithmetic and outward atanh enclosures for finite tests; proof obligations for the uniform statement",
+    "kill_condition": "Any wrong sign, determinant nonvanishing or valuation counterexample, or unmatched hypothesis in universal proof retires UP and its analytic corollaries until repaired",
+    "stop_condition": "Stop optimizing gap constants until independent review of UP and Hadamard transport",
+    "promotion_rule": "M only for executed finite observations; universal proof candidate H pending independent mathematical review or formalization"
+  },
+  "evidence": {
+    "primary_sources": ["https://rstation.ai/problems/tenth_discriminant/papers/1 (indexed Appendix C.1, direct page inaccessible)", "https://openmaths.org/courses/NT-DIRL/NT-DIRL-05.html", "UNIFORM_PROFILE.md"],
+    "execution_records": ["script SHA256 7410a588387eb1056f155a38a4dbf7dd25a1631c5a56a64c9f8c7039599378cb; blob 1ac5f7e9793859dd998b16485e811877c9cc7a90; both local runs PASS, 2.22 s / 99980 KiB timed replay"],
+    "independent_witnesses": [{"name": "Mira Cairn paper 1 intermediate bound", "origin": "external published argument, not independent review of this reconstruction", "artifact": "Appendix C.1"}, {"name": "literal floor oracle", "origin": "different computational path, same author; limited algorithmic witness", "artifact": "scalar_controls"}],
+    "claim_to_artifact_map": ["UP -> UNIFORM_PROFILE.md sections 2-4 (proof candidate)", "explicit zero gap -> section 5 (standard analytic dependency)", "finite checks -> uniform_profile.py", "norm sign -> determinant_control"]
+  },
+  "round_trip": {"edges": [
+    {"from":"requirement","to":"formal specification","preserved":["uniform profile and both signs"],"transformed":["C1 to stronger 2/K, 16 target"],"lost":[],"remainder":["review"]},
+    {"from":"specification","to":"representation","preserved":["same square determinant"],"transformed":["signed field to absolute norm"],"lost":[],"remainder":["standard quadratic facts"]},
+    {"from":"representation","to":"implementation","preserved":["ordinary derivatives, maximal order"],"transformed":["symbolic formula to integer pair checks"],"lost":["infinite quantification in tests"],"remainder":["paper proof"]},
+    {"from":"implementation","to":"tests","preserved":["sign, norm, floor directions"],"transformed":["closed sums to literal controls"],"lost":[],"remainder":["finite only"]},
+    {"from":"tests","to":"measurement","preserved":["raw signed norms and inequality slack"],"transformed":["directed log intervals"],"lost":[],"remainder":["finite slack not sharpness"]},
+    {"from":"measurement","to":"interpretation","preserved":["M finite only"],"transformed":["controls support but do not prove"],"lost":[],"remainder":["independent reviewer"]},
+    {"from":"interpretation","to":"requirement","preserved":["analytic objective and provenance"],"transformed":["explicit UP proof candidate"],"lost":[],"remainder":["Hadamard normalization and line-by-line review"]}
+  ]},
+  "result": {
+    "observed": "All finite checks PASS; constant ledger 7453/480<16; paper-level derivation of UP and explicit zero-gap inequalities available",
+    "effect_size": "640 profile checks, minimum observed directed slack >=19.541617324307; not a statistical effect",
+    "uncertainty": "Uniform proof remains H/A; M for finite checks only; direct source page inaccessible but indexed text available; no independent human review",
+    "status_after": "H",
+    "retired_claims": ["None newly retired; previous unexplained C1 dependence is replaced by a reviewable derivation, not a promotion to verified theorem"],
+    "active_remainder": ["Adversarial universal proof review", "small Lean arithmetic interface", "no claim of novelty or independent full programme verification"]
+  }
+}
