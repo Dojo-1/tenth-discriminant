@@ -18,6 +18,8 @@
 
 ---
 
+**9 December — uniform prime-profile reconstruction [H/A, M controls]:** [Convergence IX](research/convergence/UNIFORM_PROFILE.md) derives the uniform 2/K and constant-16 profile for both discriminant signs from elementary prime estimates and the ordinary-jet determinant. The paper-level real-zero corollaries and 12 exact determinants/640 profile controls await independent mathematical review; no new Lean theorem.
+
 **9 December — ideal/character and real-zero bridge [M/A]:** [Convergence VIII](research/convergence/IDEAL_CHARACTER_BRIDGE.md) reconciles all-class norm counts with character coefficients through 20,000 in 15 fields, checks six explicit determinants, and derives an explicit real-zero gap from the imported uniform prime profile (C1) and classical Hadamard identity. Upstream uniform proof and human review remain open; no new Lean theorem.
 
 **9 December — direct prime-norm bridge [M/A]:** [Convergence VII](research/convergence/PRIME_NORM_BRIDGE.md) evaluates all seven singleton candidates above 163 through 331 with P=10^6, giving positive directed gaps under the imported rank/Charlier lemmas and h=1 prime-norm identity. A matched K=5 D=163 control is negative. The published D<=331 global input would connect these arguments to D<=163; no new independently verified global bound or Lean theorem.
