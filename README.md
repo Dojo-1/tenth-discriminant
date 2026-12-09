@@ -18,6 +18,8 @@
 
 ---
 
+**9 December — convergence pilot [M]:** [Matched ordinary/Hasse jet and selected-minor controls](research/convergence/README.md) check 1,419 minors on two illustrative inventories, distinguish the inert rank and divisor primes, and expose the binary factorial obstruction. The checked $256^4$ bound is unchanged; external production-certificate reproduction remains open.
+
 ## 00 / The question that remains
 
 Can arithmetic force an integer determinant to be **larger** than geometry allows?
