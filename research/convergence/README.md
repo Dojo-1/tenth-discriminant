@@ -1,6 +1,8 @@
 # Convergence I: matched jet inventories, not another cutoff
 
-**Latest continuation:** [Convergence III — production factor inventory and finite-jet arithmetic](PRODUCTION_ARITHMETIC.md). Exact published counts match; composite price weights remain unresolved.
+**Latest continuation:** [Convergence IV — directed Charlier metric and column-residual transport](CHARLIER_METRIC.md). The geometry subsystem now reproduces published component values with directed intervals; the exact arithmetic price and column inventory remain open.
+
+**Earlier continuation:** [Convergence III — production factor inventory and finite-jet arithmetic](PRODUCTION_ARITHMETIC.md). Exact published counts match; composite price weights remain unresolved.
 
 **Continuation:** [Convergence II — production rank, source transport and triangular valuation](PRODUCTION_RANK.md). The external 331 rank subsystem has now been independently replayed at its actual production parameters; the full certificate remains open. This page preserves the initial pilot.
 
