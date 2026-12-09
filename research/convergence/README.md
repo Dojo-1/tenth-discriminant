@@ -1,5 +1,8 @@
 # Convergence I: matched jet inventories, not another cutoff
 
+**Continuation:** [Convergence II — production rank, source transport and triangular valuation](PRODUCTION_RANK.md). The external 331 rank subsystem has now been independently replayed at its actual production parameters; the full certificate remains open. This page preserves the initial pilot.
+
+
 Base: 42ad6096f57510669460b1a73ca0d7db1fac1a20. Existing 256^4 theorem unchanged.
 AI-authored research, not independent human review. Relates to #51 and #50.
 
