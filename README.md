@@ -18,6 +18,8 @@
 
 ---
 
+**9 December — direct prime-norm bridge [M/A]:** [Convergence VII](research/convergence/PRIME_NORM_BRIDGE.md) evaluates all seven singleton candidates above 163 through 331 with P=10^6, giving positive directed gaps under the imported rank/Charlier lemmas and h=1 prime-norm identity. A matched K=5 D=163 control is negative. The published D<=331 global input would connect these arguments to D<=163; no new independently verified global bound or Lean theorem.
+
 **9 December — alternative same-minor certificate [M/A]:** [Convergence VI](research/convergence/SAME_MINOR.md) reconstructs the baseline, local split debit and column upper bound on one selected minor, obtaining a directed positive D=331 margin of 0.003881226037 under explicitly imported lemmas. Literature-dependent candidate singleton proof; not a new global cutoff or checked Lean result.
 
 **9 December — directed price reconciliation [M/A]:** [Convergence V](research/convergence/PRICE_RECONCILIATION.md) reproduces the published composite-credit audit interval using directed integer logs, matches the rounded capped slope, and counts all 682,339,694 primitive candidates by Möbius inversion. The full split-loss price still differs; a positive conditional scalar margin is not a new exclusion. No new Lean result.
