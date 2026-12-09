@@ -18,6 +18,8 @@
 
 ---
 
+**9 December — alternative same-minor certificate [M/A]:** [Convergence VI](research/convergence/SAME_MINOR.md) reconstructs the baseline, local split debit and column upper bound on one selected minor, obtaining a directed positive D=331 margin of 0.003881226037 under explicitly imported lemmas. Literature-dependent candidate singleton proof; not a new global cutoff or checked Lean result.
+
 **9 December — directed price reconciliation [M/A]:** [Convergence V](research/convergence/PRICE_RECONCILIATION.md) reproduces the published composite-credit audit interval using directed integer logs, matches the rounded capped slope, and counts all 682,339,694 primitive candidates by Möbius inversion. The full split-loss price still differs; a positive conditional scalar margin is not a new exclusion. No new Lean result.
 
 **9 December — directed geometry [A/M]:** [Convergence IV](research/convergence/CHARLIER_METRIC.md) independently evaluates the production Charlier formula, matching the published common radial and Charlier components at five decimals. It preserves all omitted columns, checks the matched rank-window saving, and derives a compressed bound for nonnegative column residuals. The slope is imported and the weighted price/column inventory remains unresolved; no new field bound.
