@@ -1,6 +1,8 @@
 # Convergence I: matched jet inventories, not another cutoff
 
-**Latest continuation:** [Convergence IX — uniform prime profile, both discriminant signs](UNIFORM_PROFILE.md). Explicit uniform proof candidate, exact constant ledger, both-sign determinant controls and strengthened real-zero corollaries. No independent review or Lean theorem yet.
+**Latest continuation:** [Omni-Virt X–XI — dual-rotation certified search](OMNI_VIRT_SWIRL.md). Exact variable elimination and moving-frame quadratic rank charts, fully matched production arithmetic, replay and adversarial controls; no new theorem promotion.
+
+**Earlier continuation:** [Convergence IX — uniform prime profile, both discriminant signs](UNIFORM_PROFILE.md). Explicit uniform proof candidate, exact constant ledger, both-sign determinant controls and strengthened real-zero corollaries. No independent review or Lean theorem yet.
 
 **Earlier continuation:** [Convergence VIII — ideal-class and real-zero interface](IDEAL_CHARACTER_BRIDGE.md). Exact all-class counts and finite determinant profiles; conditional explicit real-zero gap via imported C1 and classical Hadamard. The uniform profile proof remains an explicit dependency.
 
