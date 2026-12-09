@@ -1,6 +1,8 @@
 # Convergence I: matched jet inventories, not another cutoff
 
-**Latest continuation:** [Convergence IV — directed Charlier metric and column-residual transport](CHARLIER_METRIC.md). The geometry subsystem now reproduces published component values with directed intervals; the exact arithmetic price and column inventory remain open.
+**Latest continuation:** [Convergence V — directed composite-price reconciliation](PRICE_RECONCILIATION.md). Composite audit interval reproduced, exact candidate count compressed, remaining split-price discrepancy and conditional scalar gap documented.
+
+**Earlier continuation:** [Convergence IV — directed Charlier metric and column-residual transport](CHARLIER_METRIC.md). The geometry subsystem now reproduces published component values with directed intervals; the exact arithmetic price and column inventory remain open.
 
 **Earlier continuation:** [Convergence III — production factor inventory and finite-jet arithmetic](PRODUCTION_ARITHMETIC.md). Exact published counts match; composite price weights remain unresolved.
 
