@@ -104,3 +104,39 @@ All executed cleanly on `43a91c29` (`M`, bounded finite witnesses):
 
 1. Obtain an **external human mathematician's** semantic review of Seams 1–5 (especially the ordinary-jet Taylor filtration, canonical folding, and maximal-order field chart correspondence) under open [Issue #50](https://github.com/Dojo-1/tenth-discriminant/issues/50).
 2. Keep the separate analytic zero-free / Epstein / primitive-character modules explicitly marked `H` (not used by `Threshold256`) until a formal Dedekind-zeta / primitive-character construction closes them.
+
+---
+
+## Addendum — Second-Pass Re-Review (2026-12-09, same target `43a91c29`)
+
+The first-pass text above is preserved unchanged; corrections are recorded here instead of silently rewriting it. This second pass is again an **AI** pass, not an independent human referee (`#50` stays open). Target Lean tree unchanged: `main` head `42ad6096` touched only Markdown (`[skip ci]`).
+
+### What was re-checked against source rather than read from the first pass
+
+1. **Every backticked Lean identifier cited above** was searched for a declaration under `lean/TenthDiscriminant/` (scratch checker; 43 project declarations found). The two not declared in the project are expected: `NumberField.discr_eq_discr_of_algEquiv` is Mathlib, and `EvenMaximalOrder` is a module (`import TenthDiscriminant.EvenMaximalOrder`), not a declaration.
+2. **Pins:** `lean/lean-toolchain` is `leanprover/lean4:v4.19.0`; `lean/lakefile.toml` pins Mathlib `rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"`.
+3. **Seam 4, recomputed from the literal hypotheses of `no_scalar_overlap_256`** (lines 104–111 of `Phase408Field256Candidate.lean`), using `log_floor_from_256` ($\log D \ge 22180704/1000000 = 693147/31250$), `log_two_sharp`, $16895455/(625000 D) \le 10^{-5}$, and $R \ge 10^9$: lower $521104829809/31250000000$, upper $20843729/1250000$, gap $11604809/31250000000 > 0$, slope difference $199997/1000000 > 0$. All reproduce exactly.
+4. **Seam 1/2 constants:** `cell_error_le_256` states $(1+t^2)/2 \le \frac{977}{500000}t^3$; `rational_cell_gap_256` states $\frac{51}{100}t^6 < \frac{157}{50}(\frac{201523}{500000}t^3)^2$; `log_radius256_factor` states $\log(405001/1000000) \le -90386/100000$; `radius256_capacity` gives $|Q_D| \le 52S$ and $10^9 \le R$; `Tuned.S D = R D / 25`; `fiveWeight p j = ∑ e ∈ Ico 2 7, j/p^e`; the selected prime set is $\{2\} \cup \{3,5\} \cup \{7,\dots,41\}$ (13 primes); `RadialOperator.determinant_one` goes through `Matrix.det_of_lowerTriangular`.
+5. **Seam 5 statements:** `strict_inertness` gives `(R D : Int) < (D+1)/4` under `D % 4 = 3`; `smallPrime_nonsquare_of_classNumber_one` requires odd $p < (D+1)/4$; `even_classNumber_one_only_one_or_two` concludes `d = 1 ∨ d = 2`.
+6. **CI log of run 48159435135:** no `error:` line outside the temporary negative-control files under `/tmp/`; no `sorry` warning outside `/tmp/` (the two `sorry` warnings are the intended `transitive_incomplete_proof` / `unused_opaque_incomplete` controls).
+
+### Corrections to the first pass
+
+| ID | Severity | Location above | Correction |
+| :--- | :--- | :--- | :--- |
+| `R2-01` | `SLOPPY` | Seam 2, item 3 | The identity $676S(R-9S) - 17R^2 = (S-t)(191S+17t)$ uses **$t = R - 25S$** (as in `TightRadialSaving.lean` lines 39–42), not the $t = D^{1/4}$ introduced in Seam 1. The notation clash makes the stated identity look false; with $t = R - 25S$ it is an exact polynomial identity (re-checked symbolically and on a finite grid). |
+| `R2-02` | `SLOPPY` | Seam 2, item 2 | `count_le_sharp_256` bounds the **padded upper count** `ellipsePaddedUpperCount D (radius256 D) (ellipseVerticalBound …)` by $\frac{519}{1000}D$, not $|Q_D|$ directly; it majorizes $|Q_D|$ and is used only as a row-norm count. The "$\le 4D$" tail is not part of that theorem. |
+| `R2-03` | `NIT` | Finding `F-01` | Quoted docstring wording was imprecise. The actual phrases are: `Phase407FoldedColumnTransport` "Candidate Lean source, not a fresh compilation receipt."; `Phase407IntegralCoefficientFiltration` "Candidate Lean source, exact-head compilation required."; `Phase408ExactSelection` "Research candidate; compilation and independent review remain required."; `Phase408JointSelectionLog` "Research source, compilation pending."; `Phase408Field256Candidate` line 185 "Research-target field statement (uncompiled)". The substance of `F-01` stands. |
+| `R2-04` | `NIT` | Finding `F-03` | The four listed locations are confirmed warnings but are examples, not the full list: the log has 129 project warning lines across 67 files, including `Phase407IntegralCoefficientFiltration.lean:121` and `:262`, `Phase407FoldedColumnTransport.lean:114`, and `Phase394WeightedColumnGram.lean:51`. All are linter/style warnings. |
+
+Two further points are clarifications rather than errors. Seam 3 item 2 gives full fold weights $2;\,4,\,4D$; the source defines `foldHalfWeight` as $1;\,2,\,2D$, and the global factor $2$ is extracted once (`weightedGram_double_metric`). Seam 1 item 2's "$\frac{2R+S}{D}D$" step is vacuous phrasing; the Lean chain (`Phase408Geometry256.lean` lines 70–100) is $4R \le D$ and $25S \le R$, hence $2R+S \le \frac{51}{100}D$, and after scaling by $t^2$: $(2R+S)t^2 \le \frac{51}{100}t^6 < \frac{157}{50}m^2 < \pi m^2 \le |Q_D|\,t^2$ with $m = \frac{201523}{500000}t^3$ (cell-area bound `ellipsePairs_cell_area_bound`), so $2(R-1)+(S-1) < 2R+S < |Q_D|$.
+
+### Revised verdict
+
+- `FATAL`: **0** (unchanged). `GAP` on the `256⁴` determinant route: **0** (unchanged, relative to Lean 4.19.0, Mathlib `c44e0c8`, and the three permitted axioms).
+- `SLOPPY`: **2** new (`R2-01`, `R2-02`), both expository errors in this dossier, not in the Lean development. `NIT`: **3** original plus **2** precision corrections (`R2-03`, `R2-04`).
+- Out of scope: PR [#311](https://github.com/Dojo-1/tenth-discriminant/pull/311), opened 2026-12-09T07:11Z after this target, touches only `README.md`, `RESEARCH_NOW.md`, and 25 files under `research/convergence/` (no `lean/` files). It was not reviewed or merged here.
+
+### Smallest next obligation (unchanged)
+
+Independent human semantic reconstruction under [Issue #50](https://github.com/Dojo-1/tenth-discriminant/issues/50). The cheapest concrete check for that referee is the Seam 2 inequality with $t = R - 25S$ and $0 \le t \le S$, plus the fold-weight bookkeeping in Seam 3 item 2.
