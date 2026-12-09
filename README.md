@@ -18,6 +18,8 @@
 
 ---
 
+**9 December — Omni-Virt X–XI [M/A, S/H architecture]:** [Dual-rotation certified search](research/convergence/OMNI_VIRT_SWIRL.md) compresses 26,123,416 production rank inequalities into 138,482 quadratic charts and 555,625 critical ratio candidates. Exact results match the full exhaustive Python window; 360 moving-frame controls and 360 receipt mutations pass. Search 8.6x faster locally, about 6x including separate replay. External rank theorem unchanged; no new Lean result.
+
 **9 December — uniform prime-profile reconstruction [H/A, M controls]:** [Convergence IX](research/convergence/UNIFORM_PROFILE.md) derives the uniform 2/K and constant-16 profile for both discriminant signs from elementary prime estimates and the ordinary-jet determinant. The paper-level real-zero corollaries and 12 exact determinants/640 profile controls await independent mathematical review; no new Lean theorem.
 
 **9 December — ideal/character and real-zero bridge [M/A]:** [Convergence VIII](research/convergence/IDEAL_CHARACTER_BRIDGE.md) reconciles all-class norm counts with character coefficients through 20,000 in 15 fields, checks six explicit determinants, and derives an explicit real-zero gap from the imported uniform prime profile (C1) and classical Hadamard identity. Upstream uniform proof and human review remain open; no new Lean theorem.
