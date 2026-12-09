@@ -1,6 +1,8 @@
 # Convergence I: matched jet inventories, not another cutoff
 
-**Latest continuation:** [Convergence VII — direct prime-norm pricing and seven singleton contracts](PRIME_NORM_BRIDGE.md). All seven finite candidate gaps positive at P=1e6; matched true-class-one negative control and explicit guard failures. Conditional composition with external 331 cutoff, no new independently verified global result.
+**Latest continuation:** [Convergence VIII — ideal-class and real-zero interface](IDEAL_CHARACTER_BRIDGE.md). Exact all-class counts and finite determinant profiles; conditional explicit real-zero gap via imported C1 and classical Hadamard. The uniform profile proof remains an explicit dependency.
+
+**Earlier continuation:** [Convergence VII — direct prime-norm pricing and seven singleton contracts](PRIME_NORM_BRIDGE.md). All seven finite candidate gaps positive at P=1e6; matched true-class-one negative control and explicit guard failures. Conditional composition with external 331 cutoff, no new independently verified global result.
 
 **Earlier continuation:** [Convergence VI — alternative same-minor certificate](SAME_MINOR.md). Independent baseline and column bound, elementary valuation and cap transport, positive directed D=331 margin under specified imported lemmas. No new global cutoff or Lean theorem.
 
