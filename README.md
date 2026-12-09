@@ -18,6 +18,24 @@
 
 ---
 
+**9 December — uniform prime-profile reconstruction [H/A, M controls]:** [Convergence IX](research/convergence/UNIFORM_PROFILE.md) derives the uniform 2/K and constant-16 profile for both discriminant signs from elementary prime estimates and the ordinary-jet determinant. The paper-level real-zero corollaries and 12 exact determinants/640 profile controls await independent mathematical review; no new Lean theorem.
+
+**9 December — ideal/character and real-zero bridge [M/A]:** [Convergence VIII](research/convergence/IDEAL_CHARACTER_BRIDGE.md) reconciles all-class norm counts with character coefficients through 20,000 in 15 fields, checks six explicit determinants, and derives an explicit real-zero gap from the imported uniform prime profile (C1) and classical Hadamard identity. Upstream uniform proof and human review remain open; no new Lean theorem.
+
+**9 December — direct prime-norm bridge [M/A]:** [Convergence VII](research/convergence/PRIME_NORM_BRIDGE.md) evaluates all seven singleton candidates above 163 through 331 with P=10^6, giving positive directed gaps under the imported rank/Charlier lemmas and h=1 prime-norm identity. A matched K=5 D=163 control is negative. The published D<=331 global input would connect these arguments to D<=163; no new independently verified global bound or Lean theorem.
+
+**9 December — alternative same-minor certificate [M/A]:** [Convergence VI](research/convergence/SAME_MINOR.md) reconstructs the baseline, local split debit and column upper bound on one selected minor, obtaining a directed positive D=331 margin of 0.003881226037 under explicitly imported lemmas. Literature-dependent candidate singleton proof; not a new global cutoff or checked Lean result.
+
+**9 December — directed price reconciliation [M/A]:** [Convergence V](research/convergence/PRICE_RECONCILIATION.md) reproduces the published composite-credit audit interval using directed integer logs, matches the rounded capped slope, and counts all 682,339,694 primitive candidates by Möbius inversion. The full split-loss price still differs; a positive conditional scalar margin is not a new exclusion. No new Lean result.
+
+**9 December — directed geometry [A/M]:** [Convergence IV](research/convergence/CHARLIER_METRIC.md) independently evaluates the production Charlier formula, matching the published common radial and Charlier components at five decimals. It preserves all omitted columns, checks the matched rank-window saving, and derives a compressed bound for nonnegative column residuals. The slope is imported and the weighted price/column inventory remains unresolved; no new field bound.
+
+**9 December — production arithmetic [M/A]:** [Convergence III](research/convergence/PRODUCTION_ARITHMETIC.md) reproduces the published 4,998,615 irreducible candidates and 196,563,314 formal composite multisets for D=331, and evaluates a directed finite-jet ghost bonus on the same contract. The weighted composite-price diagnostic does not match the published credits; no combined certificate or new field bound.
+
+**9 December — production convergence [M/A]:** [Convergence II](research/convergence/PRODUCTION_RANK.md) independently reproduces all 26,123,416 rank inequalities of the published 331 high-window certificate, checks a same-source rank transport and proves a partial triangular valuation interface with exact finite controls. The 256^4 theorem is unchanged; the full external determinant certificate is not yet reproduced.
+
+**9 December — convergence pilot [M]:** [Matched ordinary/Hasse jet and selected-minor controls](research/convergence/README.md) check 1,419 minors on two illustrative inventories, distinguish the inert rank and divisor primes, and expose the binary factorial obstruction. The checked $256^4$ bound is unchanged; external production-certificate reproduction remains open.
+
 ## 00 / The question that remains
 
 Can arithmetic force an integer determinant to be **larger** than geometry allows?
