@@ -119,8 +119,7 @@ class I:
     def __init__(self,l,h):self.lo=l;self.hi=h;assert l<=h
     @staticmethod
     def make(x):return x if isinstance(x,I) else I(D(x),D(x))
-    def __add__(a,b):
-        b=I.make(b);return I(DN.add(a.lo,b.lo),UP.add(a.hi,b.hi))
+    def __add__(a,b):b=I.make(b);return I(DN.add(a.lo,b.lo),UP.add(a.hi,b.hi))
     __radd__=__add__
     def __neg__(a):return I(a.hi.copy_negate(),a.lo.copy_negate())
     def __sub__(a,b):return a+-I.make(b)
