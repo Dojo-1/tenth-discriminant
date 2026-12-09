@@ -237,5 +237,4 @@ def main():
         print('t',t,'K',r.witness,'u',r.u.show(15),'gap',r.optimum.show(),'calls',r.sign_calls,r.value_calls)
     print('PASS: entire continuous-u and unbounded integer-K objective, conditional on UP and Hadamard; no actual zero search')
 
-
 if __name__=='__main__':main()
