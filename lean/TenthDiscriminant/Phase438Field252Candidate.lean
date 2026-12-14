@@ -162,9 +162,8 @@ theorem ten_coeff_le_source (R S p : Nat) (hR : 0 < R) (hS : 0 < S)
   have hm := floorMass_lower (p*p) S (Nat.mul_pos hp hp)
   have hweak : S*S ≤ 2*(p*p)*F+2*(p*p)*S := by
     apply hm.trans
-    dsimp [F]
-    gcongr
-    exact Nat.sub_le _ _
+    change 2*(p*p)*F+(2*(p*p)-1)*S ≤ 2*(p*p)*F+2*(p*p)*S
+    exact Nat.add_le_add_left (Nat.mul_le_mul_right S (Nat.sub_le (2*(p*p)) 1)) _
   have hweakR : (S : Real)*(S : Real) ≤
       2*((p : Real)*(p : Real))*(F : Real)+2*((p : Real)*(p : Real))*(S : Real) := by
     exact_mod_cast hweak
@@ -189,7 +188,8 @@ theorem ten_coeff_le_source (R S p : Nat) (hR : 0 < R) (hS : 0 < S)
         field_simp [hr.ne',hs.ne'] <;> ring <;> simp
   have hratio : 1/K ≤ (S : Real)/(R : Real) := by
     apply (div_le_div_iff₀ hk hr).2
-    simpa only [one_mul,mul_comm (S : Real) K] using hK
+    rw [one_mul,mul_comm (S : Real) K]
+    exact hK
   have hrec : 1/(K*(p : Real)^2) ≤ (S : Real)/((p : Real)^2*(R : Real)) := by
     calc
       _ = (1/K)/(p : Real)^2 := by
@@ -246,7 +246,9 @@ theorem thin_original_gram_upper_252 (D : Nat) (hD : (252 : Nat)^4 ≤ D) :
   have hn := ellipsePairs_card_le_padded_upper_count D D (Tuned.radius256 D)
     (ellipseVerticalBound D (Tuned.radius256 D)) hD0 le_rfl le_rfl
   have hn' := hn.trans (Tuned.count_le_252 D hD)
-  have hnpos : 0 < 4*(D : Real) := by positivity
+  have hnpos : 0 < 4*(D : Real) := by
+    have hDpos : (0 : Real) < D := by exact_mod_cast hD0
+    positivity
   have hbound (q : Int × Int) (hq : q ∈ ellipsePairs D (Tuned.radius256 D)) :
       ‖pairEval D q‖ ≤ Tuned.radius256 D := by
     apply ellipsePoint_norm_le D (Tuned.radius256 D) hD0

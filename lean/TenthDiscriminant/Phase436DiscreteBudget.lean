@@ -365,7 +365,13 @@ theorem normalized_penalty_lower (rho R S : Nat) (hS : 40000000 ≤ S)
   have hmulR := mul_le_mul_of_nonneg_left hR2
     (by norm_num : (0 : Real) ≤ 22839/1000000)
   apply (le_div_iff₀ (sq_pos_of_pos hr)).2
-  nlinarith only [h0,h1,h2,hmul,hmulR]
+  calc
+    (22839/1000000 : Real)*(R : Real)^2 ≤
+        (22839/1000000 : Real)*((25000001/1000000 : Real)^2*(S : Real)^2) := hmulR
+    _ = ((22839/1000000 : Real)*(25000001/1000000 : Real)^2)*(S : Real)^2 := by ring
+    _ ≤ (c0+c1+c2)*(S : Real)^2 := hmul
+    _ = c0*(S : Real)^2+c1*(S : Real)^2+c2*(S : Real)^2 := by ring
+    _ ≤ _ := add_le_add (add_le_add h0 h1) h2
 
 /-- Logarithmic derivative factor: the two factorial corrections apply
 only on the active rows. The inactive rows keep the original bound. -/

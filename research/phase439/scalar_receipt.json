@@ -1,0 +1,7 @@
+{
+  "scope": "Exact rational scalar comparison, not a new Lean build. Constants from Phase435 and Phase437.",
+  "coarseMargin": "86963/2500000000",
+  "coarseMarginFloor1e12": "34785200",
+  "normalizedBudgetLowerFloor1e12": "22839575010",
+  "withoutGeometricSaving": "-57010537/2500000000"
+}
