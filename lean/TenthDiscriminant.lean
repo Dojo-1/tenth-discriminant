@@ -431,3 +431,4 @@ import TenthDiscriminant.Phase408JointSelectionLog
 import TenthDiscriminant.Phase408UniformColumnGain
 
 import TenthDiscriminant.Phase408Field256Candidate
+import TenthDiscriminant.Phase432DeterminantCRTClosure
