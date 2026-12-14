@@ -1,0 +1,365 @@
+{
+  "zeta17over8Lower": "1541541854661/1000000000000",
+  "rows": [
+    {
+      "H": 1,
+      "best": {
+        "m": 56,
+        "firstExcludedD": 108064
+      },
+      "choices": [
+        {
+          "m": 56,
+          "firstExcludedD": 108064
+        },
+        {
+          "m": 64,
+          "firstExcludedD": 109624
+        },
+        {
+          "m": 48,
+          "firstExcludedD": 111138
+        },
+        {
+          "m": 80,
+          "firstExcludedD": 120100
+        },
+        {
+          "m": 40,
+          "firstExcludedD": 123542
+        },
+        {
+          "m": 96,
+          "firstExcludedD": 136332
+        },
+        {
+          "m": 32,
+          "firstExcludedD": 160245
+        },
+        {
+          "m": 24,
+          "firstExcludedD": 294563
+        },
+        {
+          "m": 16,
+          "firstExcludedD": 1464930
+        }
+      ]
+    },
+    {
+      "H": 2,
+      "best": {
+        "m": 56,
+        "firstExcludedD": 443492
+      },
+      "choices": [
+        {
+          "m": 56,
+          "firstExcludedD": 443492
+        },
+        {
+          "m": 64,
+          "firstExcludedD": 448407
+        },
+        {
+          "m": 48,
+          "firstExcludedD": 458147
+        },
+        {
+          "m": 80,
+          "firstExcludedD": 489011
+        },
+        {
+          "m": 40,
+          "firstExcludedD": 512516
+        },
+        {
+          "m": 96,
+          "firstExcludedD": 553427
+        },
+        {
+          "m": 32,
+          "firstExcludedD": 671260
+        },
+        {
+          "m": 24,
+          "firstExcludedD": 1254743
+        },
+        {
+          "m": 16,
+          "firstExcludedD": 6466974
+        }
+      ]
+    },
+    {
+      "H": 3,
+      "best": {
+        "m": 56,
+        "firstExcludedD": 1012949
+      },
+      "choices": [
+        {
+          "m": 56,
+          "firstExcludedD": 1012949
+        },
+        {
+          "m": 64,
+          "firstExcludedD": 1022194
+        },
+        {
+          "m": 48,
+          "firstExcludedD": 1049156
+        },
+        {
+          "m": 80,
+          "firstExcludedD": 1111770
+        },
+        {
+          "m": 40,
+          "firstExcludedD": 1178017
+        },
+        {
+          "m": 96,
+          "firstExcludedD": 1255997
+        },
+        {
+          "m": 32,
+          "firstExcludedD": 1551676
+        },
+        {
+          "m": 24,
+          "firstExcludedD": 2928981
+        },
+        {
+          "m": 16,
+          "firstExcludedD": 15414671
+        }
+      ]
+    },
+    {
+      "H": 5,
+      "best": {
+        "m": 56,
+        "firstExcludedD": 2867471
+      },
+      "choices": [
+        {
+          "m": 56,
+          "firstExcludedD": 2867471
+        },
+        {
+          "m": 64,
+          "firstExcludedD": 2886591
+        },
+        {
+          "m": 48,
+          "firstExcludedD": 2979743
+        },
+        {
+          "m": 80,
+          "firstExcludedD": 3128960
+        },
+        {
+          "m": 40,
+          "firstExcludedD": 3361381
+        },
+        {
+          "m": 96,
+          "firstExcludedD": 3527002
+        },
+        {
+          "m": 32,
+          "firstExcludedD": 4459369
+        },
+        {
+          "m": 24,
+          "firstExcludedD": 8522078
+        },
+        {
+          "m": 16,
+          "firstExcludedD": 46045992
+        }
+      ]
+    },
+    {
+      "H": 10,
+      "best": {
+        "m": 56,
+        "firstExcludedD": 11768054
+      },
+      "choices": [
+        {
+          "m": 56,
+          "firstExcludedD": 11768054
+        },
+        {
+          "m": 64,
+          "firstExcludedD": 11807378
+        },
+        {
+          "m": 48,
+          "firstExcludedD": 12283473
+        },
+        {
+          "m": 80,
+          "firstExcludedD": 12740235
+        },
+        {
+          "m": 40,
+          "firstExcludedD": 13944766
+        },
+        {
+          "m": 96,
+          "firstExcludedD": 14317588
+        },
+        {
+          "m": 32,
+          "firstExcludedD": 18680210
+        },
+        {
+          "m": 24,
+          "firstExcludedD": 36301301
+        },
+        {
+          "m": 16,
+          "firstExcludedD": 203271351
+        }
+      ]
+    },
+    {
+      "H": 20,
+      "best": {
+        "m": 56,
+        "firstExcludedD": 48295899
+      },
+      "choices": [
+        {
+          "m": 56,
+          "firstExcludedD": 48295899
+        },
+        {
+          "m": 64,
+          "firstExcludedD": 48297169
+        },
+        {
+          "m": 48,
+          "firstExcludedD": 50636491
+        },
+        {
+          "m": 80,
+          "firstExcludedD": 51874620
+        },
+        {
+          "m": 40,
+          "firstExcludedD": 57850184
+        },
+        {
+          "m": 96,
+          "firstExcludedD": 58121128
+        },
+        {
+          "m": 32,
+          "firstExcludedD": 78251046
+        },
+        {
+          "m": 24,
+          "firstExcludedD": 154631823
+        },
+        {
+          "m": 16,
+          "firstExcludedD": 897347207
+        }
+      ]
+    },
+    {
+      "H": 50,
+      "best": {
+        "m": 64,
+        "firstExcludedD": 310910423
+      },
+      "choices": [
+        {
+          "m": 64,
+          "firstExcludedD": 310910423
+        },
+        {
+          "m": 56,
+          "firstExcludedD": 312265498
+        },
+        {
+          "m": 48,
+          "firstExcludedD": 329334843
+        },
+        {
+          "m": 80,
+          "firstExcludedD": 331922670
+        },
+        {
+          "m": 96,
+          "firstExcludedD": 370407635
+        },
+        {
+          "m": 40,
+          "firstExcludedD": 379415906
+        },
+        {
+          "m": 32,
+          "firstExcludedD": 519843632
+        },
+        {
+          "m": 24,
+          "firstExcludedD": 1050242526
+        },
+        {
+          "m": 16,
+          "firstExcludedD": 6389270058
+        }
+      ]
+    },
+    {
+      "H": 100,
+      "best": {
+        "m": 64,
+        "firstExcludedD": 1271755159
+      },
+      "choices": [
+        {
+          "m": 64,
+          "firstExcludedD": 1271755159
+        },
+        {
+          "m": 56,
+          "firstExcludedD": 1281532521
+        },
+        {
+          "m": 80,
+          "firstExcludedD": 1351494875
+        },
+        {
+          "m": 48,
+          "firstExcludedD": 1357625942
+        },
+        {
+          "m": 96,
+          "firstExcludedD": 1503640839
+        },
+        {
+          "m": 40,
+          "firstExcludedD": 1574015648
+        },
+        {
+          "m": 32,
+          "firstExcludedD": 2177615178
+        },
+        {
+          "m": 24,
+          "firstExcludedD": 4473694125
+        },
+        {
+          "m": 16,
+          "firstExcludedD": 28205615883
+        }
+      ]
+    }
+  ]
+}

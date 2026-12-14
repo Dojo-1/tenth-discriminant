@@ -1,0 +1,43 @@
+{
+  "N": 443491,
+  "counts": {
+    "at663": 203,
+    "at2235": 682,
+    "at108063": 32850,
+    "at443491": 134805
+  },
+  "represented": 14056816,
+  "comparisons": 682,
+  "one": [
+    3,
+    4,
+    7,
+    8,
+    11,
+    19,
+    43,
+    67,
+    163
+  ],
+  "two": [
+    15,
+    20,
+    24,
+    35,
+    40,
+    51,
+    52,
+    88,
+    91,
+    115,
+    123,
+    148,
+    187,
+    232,
+    235,
+    267,
+    403,
+    427
+  ],
+  "scope": "Exact finite saturation of reduced primitive proper form counts at 3; classical form-class correspondence external; no exhaustive assertion beyond N."
+}
