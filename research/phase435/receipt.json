@@ -1,0 +1,16 @@
+{
+  "q": "64",
+  "firstBand": 75,
+  "lastBand": 1599,
+  "radialBandCount": 351,
+  "factorialBandCount": 1525,
+  "logMassLowerScaled": "175225390992815",
+  "reciprocalMassLowerScaled": "3053931409349",
+  "reciprocalSquareMassLowerScaled": "807682224140",
+  "radialLower1e9": "17522530",
+  "firstLower1e9": "4886281",
+  "secondLower1e9": "430763",
+  "combinedSavingFloor": "22839/1000000",
+  "marginLower1e9": "58103",
+  "scope": "Exact finite directed rational substitute for the Phase433 integral lower bounds; uniform same-row proof still requires formalization."
+}
