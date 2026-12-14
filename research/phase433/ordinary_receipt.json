@@ -1,0 +1,9 @@
+{
+  "checked": 2912,
+  "banded": 1248,
+  "falling": 1872,
+  "ratios": 5145,
+  "countChecks": 35100,
+  "negativeControl": "For r=2,rho=4 the normalized factorial sequence decreases from j=1 to j=2; do not extend monotonicity past its guard.",
+  "scope": "Exact finite Gaussian integer ordinary-jet controls with even rho=2; generalized row lemma only, not a production-scale Gram computation."
+}
