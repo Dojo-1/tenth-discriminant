@@ -303,7 +303,8 @@ theorem normalized_penalty_lower (rho R S : Nat) (hS : 40000000 ≤ S)
   have h64a : E ≤ ((S/64 : Nat) : Real)*(64/(S : Real)) := by
     have hm := mul_le_mul_of_nonneg_right h64
       (by positivity : 0 ≤ 64/(S : Real))
-    norm_num only [Nat.cast_ofNat] at hm
+    change ((1/64-1/40000000 : Real)*(S : Real))*(64/(S : Real)) ≤
+      ((S/64 : Nat) : Real)*(64/(S : Real)) at hm
     have he : ((1/64-1/40000000 : Real)*(S : Real))*(64/(S : Real))=E := by
       dsimp [E]
       field_simp [hs.ne'] <;> ring
@@ -313,7 +314,11 @@ theorem normalized_penalty_lower (rho R S : Nat) (hS : 40000000 ≤ S)
     (mul_le_mul_of_nonneg_right h64a (by dsimp [M1]; norm_num)).trans hfirst
   have h64b : E/(S : Real) ≤ ((S/64 : Nat) : Real)*(64/(S : Real)^2) := by
     have hm := div_le_div_of_nonneg_right h64a hs.le
-    convert hm using 1 <;> field_simp [hs.ne'] <;> ring
+    have he : ((S/64 : Nat) : Real)*(64/(S : Real))/(S : Real) =
+        ((S/64 : Nat) : Real)*(64/(S : Real)^2) := by
+      field_simp [hs.ne'] <;> ring <;> simp
+    rw [he] at hm
+    exact hm
   have hsecondsum : E/(S : Real)*M2 ≤ ∑ r ∈ Finset.range R,invSqActive rho S r :=
     (mul_le_mul_of_nonneg_right h64b (by dsimp [M2]; norm_num)).trans hsecond
   have h0 : c0*(S : Real)^2 ≤ ((S : Real)-1)*
@@ -339,17 +344,18 @@ theorem normalized_penalty_lower (rho R S : Nat) (hS : 40000000 ≤ S)
         (by unfold factLinear; apply mul_nonneg <;> linarith)) (by norm_num)
   have h2 : c2*(S : Real)^2 ≤ factQuadratic S*
       (∑ r ∈ Finset.range R,invSqActive rho S r) := by
+    have hqnonneg : 0 ≤ factQuadratic S := by
+      unfold factQuadratic factLinear
+      exact div_nonneg
+        (mul_nonneg (mul_nonneg (by linarith) (by linarith)) (by linarith))
+        (by norm_num)
     have hm := mul_le_mul hquad hsecondsum
-      (by dsimp [E,M2]; positivity)
-      (by unfold factQuadratic factLinear
-        apply div_nonneg
-        · apply mul_nonneg
-          · apply mul_nonneg <;> linarith
-          · linarith
-        · norm_num)
-    convert hm using 1
-    dsimp [c2]
-    field_simp [hs.ne'] <;> ring
+      (by dsimp [E,M2]; positivity) hqnonneg
+    calc
+      _ = (A*S*(B*S))*(C*S)/6*(E/(S : Real)*M2) := by
+        dsimp [c2]
+        field_simp [hs.ne'] <;> ring <;> simp
+      _ ≤ _ := hm
   have hR2 : (R : Real)^2 ≤ (25000001/1000000 : Real)^2*(S : Real)^2 := by
     have hh := pow_le_pow_left₀ hr.le hK 2
     simpa only [mul_pow] using hh
@@ -378,13 +384,15 @@ theorem derivative_log_le (rho S r : Nat) (hrho : 0 < rho) (hS : 3 ≤ S) :
       hfp.trans_le (Nat.pow_sub_le_descFactorial r (S-1))
     have hfR : (0 : Real) < r.descFactorial (S-1) := by exact_mod_cast hf
     have hratio : (1 : Real) ≤ (r : Real)/rho :=
-      (le_div_iff₀ hrhoR).2 (by exact_mod_cast (show rho ≤ r by omega))
+      (le_div_iff₀ hrhoR).2 (by
+        rw [one_mul]
+        exact_mod_cast (show rho ≤ r by omega))
     have hmax := Real.log_nonneg hratio
     rw [max_eq_right hmax,Real.log_pow,Real.log_div hfR.ne' (pow_ne_zero _ hrhoR.ne'),
       Real.log_pow,Real.log_div hrR.ne' hrhoR.ne']
     have hh := twice_log_desc_ratio_le r (S-1) hr hj
     rw [Real.log_div hfR.ne' (pow_ne_zero _ hrR.ne'),Real.log_pow] at hh
-    unfold factLinear factQuadratic
+    unfold factQuadratic factLinear
     push_cast [Nat.cast_sub (show 1 ≤ S by omega)] at hh ⊢
     ring_nf at hh ⊢
     linarith only [hh]

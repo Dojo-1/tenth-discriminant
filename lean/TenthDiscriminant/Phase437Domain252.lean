@@ -21,7 +21,8 @@ theorem log_floor_from_252 (D : Nat) (hD : (252 : Nat)^4 ≤ D) :
   norm_num at h
   have hn : (4032758016 : Nat) ≤ D := by omega
   have hR : (4032758016 : Real) ≤ D := by exact_mod_cast hn
-  exact h.1.trans (Real.log_le_log (by norm_num) hR)
+  have hh := h.1.trans (Real.log_le_log (by norm_num) hR)
+  linarith only [hh]
 
 end
 end TenthDiscriminant.Phase437
@@ -353,11 +354,11 @@ theorem count_le_sharp_252 (D : Nat) (hD : (252 : Nat)^4 ≤ D) :
     have h := mul_le_mul_of_nonneg_right ht (pow_nonneg htpos.le 5)
     nlinarith only [h]
   have hsmall3 : (252 : Real)^3*t^3 ≤ t^6 := by
-    have h := pow_le_pow_left₀ (by norm_num : (0 : Real) ≤ 256) ht 3
+    have h := pow_le_pow_left₀ (by norm_num : (0 : Real) ≤ 252) ht 3
     have hm := mul_le_mul_of_nonneg_right h (pow_nonneg htpos.le 3)
     nlinarith only [hm]
   have hsmall4 : (252 : Real)^4*t^2 ≤ t^6 := by
-    have h := pow_le_pow_left₀ (by norm_num : (0 : Real) ≤ 256) ht 4
+    have h := pow_le_pow_left₀ (by norm_num : (0 : Real) ≤ 252) ht 4
     have hm := mul_le_mul_of_nonneg_right h (pow_nonneg htpos.le 2)
     nlinarith only [hm]
   have haxis := mul_le_mul_of_nonneg_right hu (sq_nonneg t)
