@@ -1,0 +1,706 @@
+import TenthDiscriminant.Phase408UniformColumnGain
+import TenthDiscriminant.Phase408DirectUpper256
+import TenthDiscriminant.AxiomAudit
+
+/-! Phase437: independently re-establish the old source's guards on the
+252^4 domain. Same radius256 definition, R, S, ellipse, ordinary jets,
+trace metric and arithmetic production mass. This is not a new field
+theorem until the exact source lower and upper have been composed. -/
+namespace TenthDiscriminant.Phase437
+set_option autoImplicit false
+noncomputable section
+
+theorem log_floor_from_252 (D : Nat) (hD : (252 : Nat)^4 ≤ D) :
+    (221176/10000 : Real) ≤ Real.log (D : Real) := by
+  have hc : checkPositiveLogBounds 8 (4032758016 : Rat) 31
+      (221176/10000) (221178/10000) = true := by
+    norm_num [checkPositiveLogBounds,binaryLogLowerRat,binaryLogUpperRat,
+      oddLogPrefixRat,oddLogRemainderRat,Finset.sum_range_succ]
+  have h := checkPositiveLogBounds_sound 8 (4032758016 : Rat) 31
+    (221176/10000) (221178/10000) hc
+  norm_num at h
+  have hn : (4032758016 : Nat) ≤ D := by omega
+  have hR : (4032758016 : Real) ≤ D := by exact_mod_cast hn
+  exact h.1.trans (Real.log_le_log (by norm_num) hR)
+
+end
+end TenthDiscriminant.Phase437
+
+namespace TenthDiscriminant.FirstCertificate.Tuned
+open TenthDiscriminant.Phase408 TenthDiscriminant.Phase437
+open TenthDiscriminant.RadialCutoff
+set_option autoImplicit false
+noncomputable section
+
+theorem dimensions_252 (D : Nat) (hD : (252 : Nat)^4 ≤ D) :
+    100000000 ≤ R D ∧ 500000 ≤ S D ∧ 10*R D ≤ 251*S D ∧
+    R D ≤ 10000*S D ∧ (D : Real)/5 ≤ R D ∧
+    (R D : Real) ≤ (D : Real)/4 ∧ (S D : Real) ≤ (R D : Real)/25 := by
+  have hlo : D ≤ 5*(D/4) := by omega
+  have hhi : 4*(D/4) ≤ D := by omega
+  have hs : 25*((D/4)/25) ≤ D/4 := by omega
+  refine ⟨by unfold R envelopeR; omega, by unfold S R envelopeR; omega,
+    by unfold S R envelopeR; omega, by unfold S R envelopeR; omega, ?_, ?_, ?_⟩
+  · have h : (D : Real) ≤ 5*(D/4 : Nat) := by exact_mod_cast hlo
+    change (D : Real)/5 ≤ (D/4 : Nat)
+    linarith
+  · have h : 4*((D/4 : Nat) : Real) ≤ D := by exact_mod_cast hhi
+    change ((D/4 : Nat) : Real) ≤ (D : Real)/4
+    linarith
+  · have h : 25*(((D/4)/25 : Nat) : Real) ≤ (D/4 : Nat) := by exact_mod_cast hs
+    change (((D/4)/25 : Nat) : Real) ≤ ((D/4 : Nat) : Real)/25
+    linarith
+
+theorem aspect_ratio_sharp_252 (D : Nat) (hD : (252 : Nat)^4 ≤ D) :
+    (R D : Real) ≤ (250001/10000 : Real)*S D := by
+  have hd := dimensions_252 D hD
+  have hfloor : R D ≤ 25*S D+24 := by unfold S; omega
+  have hnat : 10000*R D ≤ 250001*S D := by omega
+  have h : (10000 : Real)*R D ≤ 250001*S D := by exact_mod_cast hnat
+  linarith
+
+theorem log_R_bounds_sharp_252 (D : Nat) (hD : (252 : Nat)^4 ≤ D) :
+    Real.log D-13863/10000 ≤ Real.log (R D) ∧
+    Real.log (R D) ≤ Real.log D-13862/10000 := by
+  have hd := dimensions_252 D hD
+  have hp : (0 : Real) < D := by exact_mod_cast (show 0<D by omega)
+  have hr : (0 : Real) < R D := by exact_mod_cast (show 0<R D by omega)
+  have hlarge : (100000000 : Real) ≤ R D := by exact_mod_cast hd.1
+  have h4 : Real.log (4 : Real) = 2*Real.log 2 := by
+    have he : (4 : Real) = 2^2 := by norm_num
+    rw [he, Real.log_pow]
+    norm_num
+  have hfloor : D ≤ 4*R D+3 := by unfold R envelopeR; omega
+  have hfloorR : (D : Real) ≤ 4*(R D : Real)+3 := by exact_mod_cast hfloor
+  have hfrac : (D : Real)/(4*(R D : Real)) ≤ 1+1/1000000 := by
+    apply (div_le_iff₀ (by positivity : 0 < 4*(R D : Real))).2
+    linarith
+  have hlog := Real.log_le_sub_one_of_pos
+      (div_pos hp (by positivity : 0 < 4*(R D : Real)))
+  rw [Real.log_div hp.ne' (by positivity : 4*(R D : Real) ≠ 0),
+      Real.log_mul (by norm_num : (4 : Real) ≠ 0) hr.ne', h4] at hlog
+  constructor
+  · linarith only [hlog, hfrac, log_two_sharp.2]
+  · have hh := Real.log_le_log hr hd.2.2.2.2.2.1
+    rw [Real.log_div hp.ne' (by norm_num : (4 : Real) ≠ 0), h4] at hh
+    linarith only [hh, TenthDiscriminant.log_two_rational_control.1]
+
+theorem fourthRoot_ge_252 (D : Nat) (hD : (252 : Nat)^4 ≤ D) :
+    (252 : Real) ≤ fourthRoot D := by
+  unfold fourthRoot
+  apply Real.le_sqrt_of_sq_le
+  apply Real.le_sqrt_of_sq_le
+  exact_mod_cast (show (252 : Nat)^2^2 ≤ D by omega)
+
+theorem radius_upper_252 (D : Nat) (hD : (252 : Nat)^4 ≤ D) :
+    (radius256 D : Real) ≤ (405001/1000000 : Real)*fourthRoot D^3 := by
+  have ht := fourthRoot_ge_252 D hD
+  have hc : (252 : Real)^3 ≤ fourthRoot D^3 :=
+    pow_le_pow_left₀ (by norm_num) ht 3
+  have hceil : (radius256 D : Real) < (81/200 : Real)*fourthRoot D^3+1 := by
+    unfold radius256
+    exact Nat.ceil_lt_add_one (by positivity)
+  nlinarith only [hc,hceil]
+
+theorem R_ge_62999_cubes_252 (D : Nat) (hD : (252 : Nat)^4 ≤ D) :
+    (62999/1000 : Real)*fourthRoot D^3 ≤ R D := by
+  have hi := fourthRoot_identities D
+  have ht := fourthRoot_ge_252 D hD
+  have hc : (252 : Real)^3 ≤ fourthRoot D^3 :=
+    pow_le_pow_left₀ (by norm_num) ht 3
+  have hgap : (4/1000 : Real) ≤ fourthRoot D-4*(62999/1000 : Real) := by linarith
+  have hm := mul_le_mul_of_nonneg_right hgap (pow_nonneg hi.1 3)
+  have hfloor : D ≤ 4*R D+3 := by unfold R envelopeR; omega
+  have hf : (D : Real) ≤ 4*(R D : Real)+3 := by exact_mod_cast hfloor
+  rw [← hi.2.2] at hf
+  nlinarith only [hf,hm,hc]
+
+theorem radius_guards_252 (D : Nat) (hD : (252 : Nat)^4 ≤ D) :
+    10 ≤ radius256 D ∧ radius256 D < R D := by
+  have ht := fourthRoot_ge_252 D hD
+  have hc : (252 : Real)^3 ≤ fourthRoot D^3 :=
+    pow_le_pow_left₀ (by norm_num) ht 3
+  have hlo : (81/200 : Real)*fourthRoot D^3 ≤ (radius256 D : Real) := by
+    unfold radius256
+    exact Nat.le_ceil _
+  have hu := radius_upper_252 D hD
+  have hR := R_ge_62999_cubes_252 D hD
+  have h10 : (10 : Real) ≤ radius256 D := by nlinarith only [hlo,hc]
+  have hlt : (radius256 D : Real) < R D := by nlinarith only [hu,hR,hc]
+  exact ⟨by exact_mod_cast h10, by exact_mod_cast hlt⟩
+
+theorem log_radius_upper_252 (D : Nat) (hD : (252 : Nat)^4 ≤ D) :
+    Real.log (radius256 D) ≤ (3/4 : Real)*Real.log D-90386/100000 := by
+  have hi := fourthRoot_identities D
+  have ht := fourthRoot_ge_252 D hD
+  have htpos : 0 < fourthRoot D := by linarith
+  have hthin : (0 : Real) < radius256 D := by
+    exact_mod_cast (show 0 < radius256 D by
+      have h := (radius_guards_252 D hD).1
+      omega)
+  have h := Real.log_le_log hthin (radius_upper_252 D hD)
+  rw [Real.log_mul (by norm_num : (405001/1000000 : Real) ≠ 0)
+      (pow_ne_zero _ htpos.ne'),Real.log_pow] at h
+  have hroot : 4*Real.log (fourthRoot D) = Real.log D := by
+    have hh := congrArg Real.log hi.2.2
+    rw [Real.log_pow] at hh
+    simpa only [Nat.cast_ofNat] using hh
+  norm_num only [Nat.cast_ofNat] at h
+  linarith [log_radius256_factor]
+
+theorem log_over_R_sharp_252 (D : Nat) (hD : (252 : Nat)^4 ≤ D) :
+    Real.log D/(R D : Real) ≤ 1/1000000 := by
+  have hi := fourthRoot_identities D
+  have ht := fourthRoot_ge_252 D hD
+  have htpos : 0 < fourthRoot D := by linarith
+  have hR := R_ge_62999_cubes_252 D hD
+  have hRp : (0 : Real) < R D := by
+    have hd := dimensions_252 D hD
+    exact_mod_cast (show 0 < R D by omega)
+  have h2 : (252 : Real)^2 ≤ fourthRoot D^2 :=
+    pow_le_pow_left₀ (by norm_num) ht 2
+  have hsq : (4 : Real) ≤ (62999/1000000000 : Real)*fourthRoot D^2 := by
+    nlinarith only [h2]
+  have hm := mul_le_mul_of_nonneg_right hsq htpos.le
+  have hL := Real.log_le_sub_one_of_pos htpos
+  have he : 4*Real.log (fourthRoot D) = Real.log D := by
+    have hh := congrArg Real.log hi.2.2
+    rw [Real.log_pow] at hh
+    simpa only [Nat.cast_ofNat] using hh
+  apply (div_le_iff₀ hRp).2
+  nlinarith only [hL,he,hm,hR]
+
+
+theorem stronger_dimensions_252 (D : Nat) (hD : (252 : Nat)^4 ≤ D) :
+    40000000 ≤ S D ∧ 1000000000 ≤ R D ∧
+    25*S D ≤ R D ∧ (R D : Real) ≤ (25000001/1000000 : Real)*S D ∧
+    1000 ≤ radius256 D ∧ 6*radius256 D ≤ S D := by
+  have hs : 40000000 ≤ S D := by unfold S R envelopeR; omega
+  have hr : 1000000000 ≤ R D := by unfold R envelopeR; omega
+  have h25 : 25*S D ≤ R D := by unfold S; omega
+  have hf : R D ≤ 25*S D+24 := by unfold S; omega
+  have hn : 1000000*R D ≤ 25000001*S D := by omega
+  have hnr : (1000000 : Real)*R D ≤ 25000001*S D := by exact_mod_cast hn
+  have hK : (R D : Real) ≤ (25000001/1000000 : Real)*S D := by linarith
+  let t := fourthRoot D
+  have hi := fourthRoot_identities D
+  have ht : (252 : Real) ≤ t := fourthRoot_ge_252 D hD
+  have ht3 : (252 : Real)^3 ≤ t^3 := pow_le_pow_left₀ (by norm_num) ht 3
+  have hlo : (81/200 : Real)*t^3 ≤ (radius256 D : Real) := by
+    unfold radius256
+    exact Nat.le_ceil _
+  have h1000 : (1000 : Real) ≤ radius256 D := by nlinarith only [hlo,ht3]
+  have hceil : (radius256 D : Real) ≤ (405001/1000000 : Real)*t^3 :=
+    radius_upper_252 D hD
+  have hfloor : D ≤ 100*S D+99 := by unfold S R envelopeR; omega
+  have hfloorR : (D : Real) ≤ 100*(S D : Real)+99 := by exact_mod_cast hfloor
+  have hgap : (1/20 : Real) ≤ t/100-6*(405001/1000000 : Real) := by
+    linarith only [ht]
+  have hm := mul_le_mul_of_nonneg_right hgap (pow_nonneg (show 0 ≤ t by linarith) 3)
+  have he : t^4 = (D : Real) := hi.2.2
+  have hrad : (6 : Real)*radius256 D ≤ S D := by
+    rw [← he] at hfloorR
+    nlinarith only [hm,hceil,hfloorR,ht3]
+  exact ⟨hs,hr,h25,hK,by exact_mod_cast h1000,by exact_mod_cast hrad⟩
+
+private theorem cell_error_le_252 (t : Real) (ht : 252 ≤ t) :
+    (1+t^2)/2 ≤ (397/200000 : Real)*t^3 := by
+  have hs : (63504 : Real) ≤ t^2 := by
+    have hm : 0 ≤ (t-252)*(t+252) :=
+      mul_nonneg (by linarith) (by linarith)
+    nlinarith only [hm]
+  have hm : 0 ≤ (t-252)*t^2 :=
+    mul_nonneg (by linarith) (sq_nonneg t)
+  nlinarith only [hs,hm]
+
+/-- All constants are rational, and the strict margin is positive.
+The rational margin is strictly positive. -/
+private theorem rational_cell_gap_252 (t : Real) (ht : 0 < t) :
+    (51/100 : Real)*t^6 <
+      (157/50 : Real)*((80603/200000 : Real)*t^3)^2 := by
+  have h6 : 0 < t^6 := pow_pos ht 6
+  nlinarith only [h6]
+
+/-- An exact uniform ORIGINAL-SOURCE geometric theorem.
+No change of Q, full row family, ordinary Z derivatives or trace. -/
+theorem radius256_interpolation_count_252 (D : Nat)
+    (hD : (252 : Nat)^4 ≤ D) :
+    2*(R D-1)+(S D-1) <
+      (ellipsePairs D (radius256 D)).card := by
+  let t : Real := fourthRoot D
+  let rr : Real := radius256 D
+  let delta : Real := (1+Real.sqrt D)/2
+  let mm : Real := (80603/200000 : Real)*t^3
+  have hi := fourthRoot_identities D
+  have ht : (252 : Real) ≤ t := fourthRoot_ge_252 D hD
+  have htpos : 0 < t := by linarith
+  have ht2pos : 0 < t^2 := pow_pos htpos 2
+  have hDpos : 0 < D := by omega
+  have hceil : (81/200 : Real)*t^3 ≤ rr := by
+    change (81/200 : Real)*fourthRoot D^3 ≤ (radius256 D : Real)
+    unfold radius256
+    exact Nat.le_ceil _
+  have herror : delta ≤ (397/200000 : Real)*t^3 := by
+    dsimp [delta,t]
+    rw [← hi.2.1]
+    exact cell_error_le_252 (fourthRoot D)
+      (fourthRoot_ge_252 D hD)
+  have hmpos : 0 ≤ mm := by
+    dsimp [mm]
+    positivity
+  have hside : mm ≤ rr-delta := by
+    dsimp [mm]
+    linarith [hceil,herror]
+  have hsidenonneg : 0 ≤ rr-delta := le_trans hmpos hside
+  have hrho : (1+Real.sqrt D)/2 ≤ (radius256 D : Real) := by
+    dsimp [rr,delta] at hsidenonneg
+    linarith
+  have harea := ellipsePairs_cell_area_bound
+    D (radius256 D) hDpos hrho
+  have hsq : mm^2 ≤ (rr-delta)^2 := by
+    have hprod : 0 ≤ ((rr-delta)-mm)*((rr-delta)+mm) :=
+      mul_nonneg (sub_nonneg.mpr hside)
+        (add_nonneg hsidenonneg hmpos)
+    nlinarith only [hprod]
+  have hrnat : 4*R D ≤ D := by
+    dsimp [R,envelopeR]
+    omega
+  have hsnat : 25*S D ≤ R D := by
+    dsimp [S]
+    omega
+  have hrreal : (4 : Real)*(R D : Real) ≤ (D : Real) := by
+    exact_mod_cast hrnat
+  have hsreal : (25 : Real)*(S D : Real) ≤ (R D : Real) := by
+    exact_mod_cast hsnat
+  have hq : ((2*R D+S D : Nat) : Real) ≤
+      (51/100 : Real)*(D : Real) := by
+    push_cast
+    linarith only [hrreal,hsreal]
+  have hpi : (157/50 : Real) < Real.pi := by
+    convert Real.pi_gt_d2 using 1 <;> norm_num
+  have hbound :
+      ((2*R D+S D : Nat) : Real)*t^2 <
+        ((ellipsePairs D (radius256 D)).card : Real)*t^2 := by
+    calc
+      ((2*R D+S D : Nat) : Real)*t^2 ≤
+          ((51/100 : Real)*(D : Real))*t^2 :=
+        mul_le_mul_of_nonneg_right hq (sq_nonneg t)
+      _ = (51/100 : Real)*t^6 := by
+        dsimp [t]
+        rw [← hi.2.2]
+        ring
+      _ < (157/50 : Real)*mm^2 := by
+        exact rational_cell_gap_252 t htpos
+      _ ≤ Real.pi*mm^2 := by
+        exact mul_le_mul_of_nonneg_right
+          (le_of_lt hpi) (sq_nonneg mm)
+      _ ≤ Real.pi*(rr-delta)^2 := by
+        exact mul_le_mul_of_nonneg_left hsq Real.pi_pos.le
+      _ ≤ ((ellipsePairs D (radius256 D)).card : Real)*t^2 := by
+        simpa only [rr,delta,t,← hi.2.1] using harea
+  have hcast :
+      ((2*R D+S D : Nat) : Real) <
+        ((ellipsePairs D (radius256 D)).card : Real) :=
+    (mul_lt_mul_right ht2pos).mp hbound
+  have hnat : 2*R D+S D <
+      (ellipsePairs D (radius256 D)).card := by
+    exact_mod_cast hcast
+  omega
+
+/-- Full original integer ordinary-Z-jet Gram is strictly positive.
+This is not positivity of a selected minor or a modified Gram. -/
+theorem radius256_integer_gram_pos_252 (D : Nat)
+    (hD : (252 : Nat)^4 ≤ D) :
+    0 < (integerRectangularTraceGram
+      (ellipsePairs D (radius256 D)) D
+      (S D) (R D) (S D)).det := by
+  exact ellipseIntegerTraceGram_det_pos_of_count
+    D (radius256 D) (S D) (R D) (S D)
+    (by omega)
+    (by change 1 ≤ D/4; omega)
+    (by change 1 ≤ D/4/25; omega)
+    le_rfl
+    (radius256_interpolation_count_252 D hD)
+
+
+theorem count_le_sharp_252 (D : Nat) (hD : (252 : Nat)^4 ≤ D) :
+    ellipsePaddedUpperCount D (radius256 D) (ellipseVerticalBound D (radius256 D)) ≤
+      (519/1000 : Real)*(D : Real) := by
+  let t := fourthRoot D
+  let a : Real := 405001/1000000
+  have hi := fourthRoot_identities D
+  have ht : (252 : Real) ≤ t := fourthRoot_ge_252 D hD
+  have htpos : 0 < t := by linarith
+  have ht2 : 0 < t^2 := pow_pos htpos 2
+  have hu : (radius256 D : Real) ≤ a*t^3 := radius_upper_252 D hD
+  have hru : (radius256 D : Real)^2 ≤ (a*t^3)^2 :=
+    pow_le_pow_left₀ (Nat.cast_nonneg _) hu 2
+  have hpi : Real.pi ≤ (22/7 : Real) := by
+    have h := Real.pi_lt_d20
+    linarith
+  have hp := mul_le_mul_of_nonneg_right hpi (sq_nonneg (radius256 D : Real))
+  have hpi2 := mul_le_mul_of_nonneg_left hru (by norm_num : (0 : Real) ≤ 22/7)
+  have hy : (ellipseVerticalBound D (radius256 D) : Real) ≤
+      (radius256 D : Real)/Real.sqrt D := by
+    unfold ellipseVerticalBound
+    exact Nat.floor_le (by positivity)
+  have hsqrt : Real.sqrt D = t^2 := hi.2.1.symm
+  rw [hsqrt] at hy
+  have hy2 := (le_div_iff₀ ht2).mp hy
+  have ht6 : t^4*t^2=t^6 := by ring
+  have hd : (D : Real)=t^4 := hi.2.2.symm
+  have hsmall1 : 252*t^5 ≤ t^6 := by
+    have h := mul_le_mul_of_nonneg_right ht (pow_nonneg htpos.le 5)
+    nlinarith only [h]
+  have hsmall3 : (252 : Real)^3*t^3 ≤ t^6 := by
+    have h := pow_le_pow_left₀ (by norm_num : (0 : Real) ≤ 256) ht 3
+    have hm := mul_le_mul_of_nonneg_right h (pow_nonneg htpos.le 3)
+    nlinarith only [hm]
+  have hsmall4 : (252 : Real)^4*t^2 ≤ t^6 := by
+    have h := pow_le_pow_left₀ (by norm_num : (0 : Real) ≤ 256) ht 4
+    have hm := mul_le_mul_of_nonneg_right h (pow_nonneg htpos.le 2)
+    nlinarith only [hm]
+  have haxis := mul_le_mul_of_nonneg_right hu (sq_nonneg t)
+  unfold ellipsePaddedUpperCount
+  push_cast
+  rw [hsqrt,hd]
+  apply (mul_le_mul_iff_of_pos_right ht2).mp
+  rw [add_mul,add_mul,div_mul_cancel₀ _ ht2.ne']
+  dsimp only [a] at hu hpi2 haxis
+  nlinarith only [hp,hpi2,hy2,hu,haxis,hsmall1,hsmall3,hsmall4]
+
+theorem count_le_252 (D : Nat) (hD : (252 : Nat)^4 ≤ D) :
+    ellipsePaddedUpperCount D (radius256 D) (ellipseVerticalBound D (radius256 D)) ≤
+      4*(D : Real) := by
+  have h := count_le_sharp_252 D hD
+  have hD0 : (0 : Real) ≤ D := by exact_mod_cast Nat.zero_le D
+  linarith only [h,hD0]
+
+theorem log_ratio_bounds_252 (D : Nat) (hD : (252 : Nat)^4 ≤ D) :
+    0 ≤ Real.log ((R D : Real)/radius256 D) ∧
+    Real.log ((R D : Real)/radius256 D) ≤ Real.log D := by
+  have hthin : 0 < radius256 D := by
+    have h := (radius_guards_252 D hD).1
+    omega
+  have hr := (radius_guards_252 D hD).2
+  have hp : (0 : Real) < radius256 D := by exact_mod_cast hthin
+  have hRp : (0 : Real) < R D := by exact_mod_cast (lt_trans hthin hr)
+  have hlr := (log_R_bounds_sharp_252 D hD).2
+  have hlp : 0 ≤ Real.log (radius256 D) :=
+    Real.log_nonneg (by exact_mod_cast hthin)
+  have hratio : (1 : Real) ≤ (R D : Real)/radius256 D := by
+    apply (le_div_iff₀ hp).2
+    simpa only [one_mul] using
+      (show (radius256 D : Real) ≤ R D by exact_mod_cast hr.le)
+  refine ⟨Real.log_nonneg hratio,?_⟩
+  rw [Real.log_div hRp.ne' hp.ne']
+  linarith
+
+theorem count_log_error_252 (D : Nat) (hD : (252 : Nat)^4 ≤ D) :
+    Real.log (2*(4*(D : Real))*S D)/(R D : Real) ≤ 3/1000000 := by
+  have hd := dimensions_252 D hD
+  have hr : (0 : Real) < R D := by
+    exact_mod_cast (show 0 < R D by omega)
+  have hs : (0 : Real) < S D := by
+    exact_mod_cast (show 0 < S D by omega)
+  have hdp : (0 : Real) < D := by exact_mod_cast (show 0 < D by omega)
+  have hS : (S D : Real) ≤ D := by
+    linarith [hd.2.2.2.2.2.1,hd.2.2.2.2.2.2]
+  have harg : 2*(4*(D : Real))*S D ≤ 8*(D : Real)^2 := by
+    nlinarith [mul_le_mul_of_nonneg_left hS hdp.le]
+  have hl := Real.log_le_log
+    (by positivity : 0 < 2*(4*(D : Real))*S D) harg
+  rw [Real.log_mul (by norm_num : (8 : Real) ≠ 0)
+    (pow_ne_zero _ hdp.ne'),Real.log_pow] at hl
+  have h8 : Real.log (8 : Real) ≤ 3 := by
+    have h := Real.log_le_sub_one_of_pos (by norm_num : (0 : Real) < 2)
+    have he : (8 : Real)=2^3 := by norm_num
+    rw [he,Real.log_pow]
+    norm_num only [Nat.cast_ofNat]
+    linarith
+  have hlog := (div_le_iff₀ hr).mp (log_over_R_sharp_252 D hD)
+  have hR : (100000000 : Real) ≤ R D := by exact_mod_cast hd.1
+  apply (div_le_iff₀ hr).2
+  norm_num only [Nat.cast_ofNat] at hl
+  linarith only [hl,h8,hlog,hR]
+
+theorem endpoint_error_252 (D : Nat) (hD : (252 : Nat)^4 ≤ D) :
+    2*((S D : Real)-1)/(R D : Real)^2*
+      (radius256 D+Real.log ((R D : Real)/radius256 D)) ≤ 52/100000 := by
+  have hd := dimensions_252 D hD
+  have hr : (0 : Real) < R D := by exact_mod_cast (show 0 < R D by omega)
+  have hs : (0 : Real) ≤ (S D : Real)-1 := by
+    have h : (500000 : Real) ≤ S D := by exact_mod_cast hd.2.1
+    linarith
+  have hratio := log_ratio_bounds_252 D hD
+  have hu := radius_upper_252 D hD
+  have hcube := R_ge_62999_cubes_252 D hD
+  have hnonneg : 0 ≤ fourthRoot D^3 :=
+    pow_nonneg (fourthRoot_identities D).1 3
+  have hrad : (radius256 D : Real) ≤ (643/100000 : Real)*R D := by
+    nlinarith only [hu,hcube,hnonneg]
+  have hlog := (div_le_iff₀ hr).mp (log_over_R_sharp_252 D hD)
+  have hc : 2*((S D : Real)-1) ≤ (2/25 : Real)*R D := by
+    linarith [hd.2.2.2.2.2.2]
+  have hpos : 0 ≤ (radius256 D : Real)+Real.log ((R D : Real)/radius256 D) :=
+    add_nonneg (Nat.cast_nonneg _) hratio.1
+  have hm := mul_le_mul_of_nonneg_right hc hpos
+  have hsbound : (radius256 D : Real)+Real.log ((R D : Real)/radius256 D) ≤
+      (6431/1000000 : Real)*R D := by linarith
+  have he := mul_le_mul_of_nonneg_left hsbound hr.le
+  have hdiv : 2*((S D : Real)-1)*
+      (radius256 D+Real.log ((R D : Real)/radius256 D))/(R D : Real)^2 ≤
+      52/100000 := by
+    apply (div_le_iff₀ (sq_pos_of_pos hr)).2
+    nlinarith only [hm,he,sq_nonneg (R D : Real)]
+  convert hdiv using 1
+  ring
+
+theorem normalized_upper_252 (D : Nat) (hD : (252 : Nat)^4 ≤ D) :
+    enderUpperB (R D) (S D) (S D) (radius256 D)
+      (4*(D : Real))/comparisonScale (R D) (S D) ≤
+      (4/5 : Real)*Real.log D-105807/100000 := by
+  have hd := dimensions_252 D hD
+  have hRn : 0 < R D := by omega
+  have hSn : 1 ≤ S D := by omega
+  have hr : (0 : Real) < R D := by exact_mod_cast hRn
+  have hs : (0 : Real) ≤ S D := Nat.cast_nonneg _
+  rw [upperB_normalized _ _ _ _ hRn hSn (by have h := (radius_guards_252 D hD).1; omega)]
+  have hfirst := count_log_error_252 D hD
+  have hend := endpoint_error_252 D hD
+  have hu := TenthDiscriminant.Phase437.log_floor_from_252 D hD
+  have hlogR := (log_R_bounds_sharp_252 D hD).2
+  have hlogrho := log_radius_upper_252 D hD
+  have hx : (S D : Real)/R D ≤ 1/25 :=
+    (div_le_iff₀ hr).2 (by linarith [hd.2.2.2.2.2.2])
+  have hx0 : (0 : Real) ≤ (S D : Real)/R D := by positivity
+  have ha : 0 ≤ 1-(S D : Real)/R D := by linarith
+  have hrad := mul_le_mul_of_nonneg_left hlogrho ha
+  have hcoef : (0 : Real) ≤ 2*((S D : Real)-1)/R D := by
+    apply div_nonneg _ hr.le
+    have h : (1 : Real) ≤ S D := by exact_mod_cast hSn
+    linarith
+  have hRlog := mul_le_mul_of_nonneg_left
+    (sub_le_sub_right hlogR 1) hcoef
+  have hdrop : 2*((S D : Real)-1)/R D*
+      (Real.log D-13862/10000-1) ≤
+      2*((S D : Real)/R D)*(Real.log D-23862/10000) := by
+    have he : 2*((S D : Real)-1)/R D ≤
+        2*((S D : Real)/R D) := by
+      apply (div_le_iff₀ hr).2
+      field_simp
+    have hm := mul_le_mul_of_nonneg_right he
+      (show 0 ≤ Real.log D-23862/10000 by linarith)
+    convert hm using 1
+    ring
+  have hmain := mul_le_mul_of_nonneg_right hx
+      /- Direct thin-radius logarithm, rather than a padded radius saving. -/
+    (show 0 ≤ (5/4 : Real)*Real.log D-386854/100000 by linarith)
+  nlinarith only [hfirst,hend,hrad,hRlog,hdrop,hmain]
+
+
+theorem normalized_lower_252 (D : Nat) (hD : (252 : Nat)^4 ≤ D) :
+    (999997/1000000 : Real)*Real.log D-58004/10000 ≤
+      rawPrimeMassLower (R D) (S D)
+        FirstEnderInterval.tailBudget/comparisonScale (R D) (S D) := by
+  have hd := dimensions_252 D hD
+  have hl := (log_R_bounds_sharp_252 D hD).1
+  have hlog := log_floor_from_252 D hD
+  have hK := aspect_ratio_sharp_252 D hD
+  have hm := rawPrimeMassLower_aspect_ratio (R D) (S D)
+    (250001/10000 : Real) hd.1 hd.2.1 (by norm_num) hK (by linarith)
+  linarith only [hm,hl]
+
+theorem recovered_normalized_lower_252 (D : Nat)
+    (hD : (252 : Nat)^4 ≤ D) :
+    (999997/1000000 : Real)*Real.log D-57103/10000 ≤
+      recoveredPrimeMassLower (R D) (S D)
+        FirstEnderInterval.tailBudget/comparisonScale (R D) (S D) := by
+  have hd := dimensions_252 D hD
+  have hS : 500000 ≤ S D := hd.2.1
+  have h25 : 25*S D ≤ R D := by unfold S; omega
+  have hfloor : R D ≤ 25*S D+24 := by unfold S; omega
+  have hh := phase200_raw_normalized_add_gain_322 (R D) (S D)
+    FirstEnderInterval.tailBudget hS h25 hfloor
+  linarith [normalized_lower_252 D hD]
+
+/-- The recovered lower mass remains below the exact original odd
+production mass at the smaller domain. -/
+theorem recovered_mass_le_exact_odd_252 (D : Nat)
+    (hD : (252 : Nat)^4 ≤ D) :
+    recoveredPrimeMassLower (R D) (S D)
+      FirstEnderInterval.tailBudget ≤ exactOddPrimeMass (R D) (S D) := by
+  have hd := dimensions_252 D hD
+  have hs : 1 ≤ S D := by omega
+  have htail := certifiedPrimeMassLower_antitone_tail
+    (R D) (S D) hs FirstEnderInterval.tail_le_budget
+  have hrec :
+      recoveredPrimeMassLower (R D) (S D)
+        FirstEnderInterval.tailBudget ≤
+      recoveredPrimeMassLower (R D) (S D) (enderTailIntegral 10000) := by
+    unfold recoveredPrimeMassLower
+    linarith [htail]
+  have hprod := recoveredPrimeMassLower_le_production
+    (R D) (S D) (enderTailIntegral 10000) (by omega) hs
+  have hmass := enderPrimeMassLower_le_exact_production
+    (R D) (S D) 10000 (by omega) hs (by decide) hd.2.2.2.1
+  exact hrec.trans (hprod.trans hmass)
+
+
+end
+end TenthDiscriminant.FirstCertificate.Tuned
+
+namespace TenthDiscriminant.Phase437
+open scoped BigOperators Classical
+open TenthDiscriminant.FirstCertificate TenthDiscriminant.Phase408 TenthDiscriminant.Phase323
+set_option autoImplicit false
+noncomputable section
+
+theorem radius256_capacity_252 (D : Nat) (hD : (252 : Nat)^4 ≤ D) :
+    0 < (ellipsePairs D (Tuned.radius256 D)).card ∧
+    Tuned.R D ≤ (ellipsePairs D (Tuned.radius256 D)).card ∧
+    (ellipsePairs D (Tuned.radius256 D)).card ≤ 52*Tuned.S D ∧
+    1000000000 ≤ Tuned.R D := by
+  let C := (ellipsePairs D (Tuned.radius256 D)).card
+  have hcount := Tuned.radius256_interpolation_count_252 D hD
+  have hd := Tuned.dimensions_252 D hD
+  have hR : 1000000000 ≤ Tuned.R D := by
+    unfold Tuned.R envelopeR
+    omega
+  have hC : Tuned.R D ≤ C := by dsimp [C]; omega
+  have hD0 : 0 < D := by omega
+  have hu := ellipsePairs_card_le_padded_upper_count D D (Tuned.radius256 D)
+    (ellipseVerticalBound D (Tuned.radius256 D)) hD0 le_rfl le_rfl
+  have hu' := hu.trans (Tuned.count_le_sharp_252 D hD)
+  have hf : D ≤ 100*Tuned.S D+99 := by unfold Tuned.S Tuned.R envelopeR; omega
+  have hfR : (D : Real) ≤ 100*(Tuned.S D : Real)+99 := by exact_mod_cast hf
+  have hlarge : (4032758016 : Real) ≤ D := by exact_mod_cast hD
+  have h52 : (C : Real) ≤ 52*(Tuned.S D : Real) := by
+    dsimp [C] at *
+    linarith only [hu',hfR,hlarge]
+  exact ⟨by omega,hC,by exact_mod_cast h52,hR⟩
+
+theorem uniform_column_floor_252 (D p : Nat) (hD : (252 : Nat)^4 ≤ D)
+    (hp : 0 < p) :
+    normalizedColumnFloor p ≤
+      (2*selectionCost (Tuned.R D*Tuned.S D)
+        (ellipsePairs D (Tuned.radius256 D)).card p : Nat)/
+        comparisonScale (Tuned.R D) (Tuned.S D) := by
+  let R := Tuned.R D
+  let S := Tuned.S D
+  let C := (ellipsePairs D (Tuned.radius256 D)).card
+  obtain ⟨hC,hRC,hCS,hR⟩ := radius256_capacity_252 D hD
+  have hd := Tuned.dimensions_252 D hD
+  have hR0 : 0 < R := by dsimp [R]; omega
+  have hS0 : 0 < S := by dsimp [S]; omega
+  have hCr : (0 : Real) < C := by exact_mod_cast hC
+  have hRr : (0 : Real) < R := by exact_mod_cast hR0
+  have hratio : (1/52 : Real) ≤ (S : Real)/C := by
+    apply (le_div_iff₀ hCr).2
+    have hh : (C : Real) ≤ 52*(S : Real) := by exact_mod_cast hCS
+    linarith
+  have hdebt : (5 : Real)/R ≤ 1/200000000 := by
+    apply (div_le_iff₀ hRr).2
+    have hh : (1000000000 : Real) ≤ R := by exact_mod_cast hR
+    linarith
+  have hnonneg : 0 ≤ reciprocalLayers p := by
+    unfold reciprocalLayers
+    positivity
+  have hm := mul_le_mul_of_nonneg_right hratio hnonneg
+  have hcost := normalized_selection_cost R S C p hR0 hS0 hC hp
+  unfold normalizedColumnFloor
+  dsimp [R,S,C] at *
+  linarith only [hm,hdebt,hcost]
+
+
+theorem normalized_extraMass_lower_252 (D : Nat) (hD : (252 : Nat)^4 ≤ D) :
+    (1386/100000 : Real) ≤
+      extraMass (Tuned.R D) (Tuned.S D) (ellipsePairs D (Tuned.radius256 D)).card /
+      comparisonScale (Tuned.R D) (Tuned.S D) := by
+  let R := Tuned.R D
+  let S := Tuned.S D
+  let C := (ellipsePairs D (Tuned.radius256 D)).card
+  obtain ⟨hC,hRC,hCS,hR⟩ := radius256_capacity_252 D hD
+  have hd := Tuned.dimensions_252 D hD
+  have hR0 : 0 < R := by dsimp [R]; omega
+  have hS0 : 0 < S := by dsimp [S]; omega
+  have hscale := comparisonScale_pos R S hR0 hS0
+  have hsub : selectedOddSet ⊆ oddPrimesBelow R :=
+    selectedOddSet_subset R (by omega)
+  have hnot : 2 ∉ selectedOddSet := by decide
+  have hb := mul_le_mul_of_nonneg_right (uniform_column_floor_252 D 2 hD (by decide))
+    (Real.log_nonneg (by norm_num : (1 : Real) ≤ 2))
+  have ho : (∑ p ∈ selectedOddSet, (normalizedColumnFloor p*Real.log (p : Real))) ≤
+      ∑ p ∈ oddPrimesBelow R,
+        (((2*extraOddCost R S C p : Nat)/comparisonScale R S)*Real.log (p : Real)) := by
+    calc
+      _ ≤ ∑ p ∈ selectedOddSet,
+          (((2*extraOddCost R S C p : Nat)/comparisonScale R S)*Real.log (p : Real)) := by
+        apply Finset.sum_le_sum
+        intro p hp
+        have hprime := (selectedOddSet_props p hp).1
+        have hl : 0 ≤ Real.log (p : Real) := Real.log_nonneg
+          (by exact_mod_cast hprime.pos)
+        have h := uniform_column_floor_252 D p hD hprime.pos
+        dsimp [R,S,C]
+        rw [extraOddCost,if_pos hp]
+        exact mul_le_mul_of_nonneg_right h hl
+      _ ≤ _ := by
+        apply Finset.sum_le_sum_of_subset_of_nonneg hsub
+        intro p hp hpn
+        simp [extraOddCost,hpn]
+  have hsum := finite_column_scalar
+  unfold selectedPrimes at hsum
+  rw [Finset.sum_insert hnot] at hsum
+  have he : extraMass R S C / comparisonScale R S =
+      ((2*selectionCost (R*S) C 2 : Nat)/comparisonScale R S)*Real.log 2 +
+      ∑ p ∈ oddPrimesBelow R,
+        (((2*extraOddCost R S C p : Nat)/comparisonScale R S)*Real.log (p : Real)) := by
+    unfold extraMass
+    rw [add_div,Finset.sum_div]
+    congr 1
+    · ring
+    · apply Finset.sum_congr rfl
+      intro p hp
+      ring
+  change (1386/100000 : Real) ≤ extraMass R S C / comparisonScale R S
+  rw [he]
+  dsimp [R,S,C] at *
+  linarith only [hb,ho,hsum]
+
+
+/-- The end-to-end scalar collision is independent of how the two
+envelopes were obtained; the actual field return must use the SAME Gram. -/
+theorem no_scalar_overlap_252 (D : Nat) (hD : (252 : Nat)^4 ≤ D)
+    (L : Real)
+    (hupper : L ≤ (4/5 : Real)*Real.log D-105807/100000-22839/1000000)
+    (hlower : (999997/1000000 : Real)*Real.log D-57103/10000+
+      Real.log 2/4+((4659/625000 : Real)-16895455/(625000*(D : Real)))+
+      ((6931/1000000 : Real)-2/(Tuned.R D : Real))+
+      (111/25000 : Real)+(1386/100000 : Real) ≤ L) : False := by
+  have hf := log_floor_from_252 D hD
+  have htwo := Phase408.log_two_sharp.1
+  have hDnat : 4032758016 ≤ D := by omega
+  have hlarge : (4032758016 : Real) ≤ D := by exact_mod_cast hDnat
+  have hp : (0 : Real) < D := by linarith
+  have hRnat := (Tuned.stronger_dimensions_252 D hD).2.1
+  have hR : (1000000000 : Real) ≤ Tuned.R D := by exact_mod_cast hRnat
+  have hRp : (0 : Real) < Tuned.R D := by linarith
+  have hd : (16895455 : Real)/(625000*(D : Real)) ≤ 1/100000000 := by
+    apply (div_le_iff₀ (by positivity : 0 < 625000*(D : Real))).2
+    linarith only [hlarge]
+  have h2 : (2 : Real)/(Tuned.R D : Real) ≤ 2/1000000000 := by
+    apply (div_le_iff₀ hRp).2
+    linarith only [hR]
+  linarith only [hupper,hlower,hf,htwo,hd,h2]
+
+end
+end TenthDiscriminant.Phase437
+
+#print axioms TenthDiscriminant.FirstCertificate.Tuned.stronger_dimensions_252
+#print axioms TenthDiscriminant.FirstCertificate.Tuned.radius256_interpolation_count_252
+#print axioms TenthDiscriminant.FirstCertificate.Tuned.normalized_upper_252
+#print axioms TenthDiscriminant.FirstCertificate.Tuned.recovered_mass_le_exact_odd_252
+#print axioms TenthDiscriminant.Phase437.normalized_extraMass_lower_252
+#print axioms TenthDiscriminant.Phase437.no_scalar_overlap_252
+#audit_namespace TenthDiscriminant.Phase437

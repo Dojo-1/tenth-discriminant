@@ -434,3 +434,4 @@ import TenthDiscriminant.Phase408Field256Candidate
 import TenthDiscriminant.Phase434RowTransport
 import TenthDiscriminant.Phase435DiscreteSums
 import TenthDiscriminant.Phase436DiscreteBudget
+import TenthDiscriminant.Phase437Domain252

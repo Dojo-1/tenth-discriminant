@@ -71,7 +71,8 @@ theorem scaled_floor_le (M a b : Nat) (hM : 0 < M) (hb : 0 < b) :
   have h := Nat.div_mul_le_self (M*a) b
   have hR : ((M*a/b : Nat) : Real)*(b : Real) ≤
       (M : Real)*(a : Real) := by exact_mod_cast h
-  exact (div_le_div_iff₀ (by exact_mod_cast hM) (by exact_mod_cast hb)).2 hR
+  apply (div_le_div_iff₀ (by exact_mod_cast hM) (by exact_mod_cast hb)).2
+  simpa only [mul_comm (a : Real) (M : Real)] using hR
 
 def bandConstant (i : Nat) : Real :=
   (500001/1000000 : Real)+16/((i-16 : Nat) : Real)
@@ -117,7 +118,8 @@ theorem radial_prefix_lower (i : Nat) (hi : 49 ≤ i) :
     <;> field_simp [hdR.ne'] <;> ring
   have htform : (1/b-1)/(1/b+1) = z := by
     dsimp [z]
-    field_simp [hb.ne'] <;> ring
+    have hp : 0 < 1/b+1 := by positivity
+    field_simp [hb.ne',hp.ne'] <;> ring <;> simp
   have hlog := log_transform_identity (1/b) (by positivity)
   rw [htform,Real.log_div (by norm_num) hb.ne',Real.log_one,zero_sub] at hlog
   have hodd := oddLogPrefix_le 4 z hz0 hz1
@@ -197,11 +199,12 @@ theorem inv_sum_lower (rho R S : Nat) (hS : 0 < S)
       unfold invActive
       rw [if_pos ha]
       apply hh.trans
-      rw [div_mul_eq_mul_div]
-      apply (div_le_div_iff₀ hd hp).2
-      apply (div_le_iff₀ hsR).2
-      push_cast at hu ⊢
-      nlinarith only [hu])
+      calc
+        _ = 64/((S : Real)*((i+1 : Nat) : Real)) := by
+          field_simp [hsR.ne',hd.ne'] <;> ring
+        _ ≤ _ := by
+          apply (div_le_div_iff₀ (mul_pos hsR hd) hp).2
+          nlinarith only [hu])
   rw [← Finset.mul_sum,← Finset.sum_div,← Nat.cast_sum,finite_reciprocal_sum] at hs
   convert hs using 1 <;> ring
 
@@ -233,12 +236,13 @@ theorem invSq_sum_lower (rho R S : Nat) (hS : 0 < S)
       have hsq := pow_le_pow_left₀ (by positivity :
         0 ≤ (64 : Real)*(bandStart 64 S i+k : Nat))
         hu.le 2
-      have he : (64/(S : Real)^2)*(64/(((i+1 : Nat) : Real)^2)) ≤
-          1/((bandStart 64 S i+k : Nat) : Real)^2 := by
-        apply (le_div_iff₀ (sq_pos_of_pos hp)).2
-        field_simp [hsR.ne',hd.ne']
-        nlinarith only [hsq]
-      exact he)
+      calc
+        _ = 4096/((S : Real)^2*((i+1 : Nat) : Real)^2) := by
+          field_simp [hsR.ne',hd.ne'] <;> ring
+        _ ≤ _ := by
+          apply (div_le_div_iff₀ (mul_pos (sq_pos_of_pos hsR) (sq_pos_of_pos hd))
+            (sq_pos_of_pos hp)).2
+          nlinarith only [hsq])
   rw [← Finset.mul_sum,← Finset.sum_div,← Nat.cast_sum,finite_square_reciprocal_sum] at hs
   convert hs using 1 <;> ring
 
@@ -315,7 +319,8 @@ theorem normalized_penalty_lower (rho R S : Nat) (hS : 40000000 ≤ S)
   have h0 : c0*(S : Real)^2 ≤ ((S : Real)-1)*
       (∑ r ∈ Finset.range R,radialPenalty S r) := by
     have hm := mul_le_mul ha hradsum
-      (by dsimp [M0]; positivity)
+      (mul_nonneg (mul_nonneg (by norm_num : (0 : Real) ≤ 1/16-1/40000000)
+        hs.le) (by dsimp [M0]; norm_num))
       (by linarith : 0 ≤ (S : Real)-1)
     convert hm using 1 <;> dsimp [c0] <;> ring
   have hlin : A*S*(B*S) ≤ factLinear S := by
@@ -381,10 +386,11 @@ theorem derivative_log_le (rho S r : Nat) (hrho : 0 < rho) (hS : 3 ≤ S) :
     rw [Real.log_div hfR.ne' (pow_ne_zero _ hrR.ne'),Real.log_pow] at hh
     unfold factLinear factQuadratic
     push_cast [Nat.cast_sub (show 1 ≤ S by omega)] at hh ⊢
-    convert hh using 1 <;> ring
+    ring_nf at hh ⊢
+    linarith only [hh]
   · rw [Real.log_pow,log_max_one_ratio rho r hrho]
     ring_nf
-    rfl
+    <;> rfl
 
 theorem row_log_le (rho S r s : Nat) (n : Real)
     (hrho : 0 < rho) (hS : 3 ≤ S) (hn : 0 < n) :
@@ -397,10 +403,12 @@ theorem row_log_le (rho S r s : Nat) (n : Real)
   have hb := bandBase_pos S r
   have hf := derivativeFactor_pos rho S r hrho (by omega)
   have hd := derivative_log_le rho S r hrho hS
-  unfold rowSquareBound SharpRadialDetBound.rowLog radialPenalty
   have hB := rowSquareBound_pos rho S r s hrho (by omega)
-  rw [Real.log_mul (by positivity) (by positivity),Real.log_mul (by positivity) (by positivity),
-    Real.log_mul (by positivity) hf.ne',Real.log_pow,Real.log_pow]
+  rw [Real.log_mul (show (2*n*(S : Real)) ≠ 0 by positivity) hB.ne']
+  unfold rowSquareBound SharpRadialDetBound.rowLog radialPenalty
+  have hp := pow_ne_zero (2*(r+s)) hr.ne'
+  rw [Real.log_mul (pow_ne_zero (2*s) hb.ne') (mul_ne_zero hp hf.ne'),
+    Real.log_mul hp hf.ne',Real.log_pow,Real.log_pow]
   linarith only [hd]
 
 /-- Exact row aggregation on the original Gram. Only generic geometric

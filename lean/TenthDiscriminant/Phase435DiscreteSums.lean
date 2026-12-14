@@ -21,7 +21,7 @@ theorem log_one_sub_quadratic_le (x : Real) (hx : 0 ≤ x) (hx1 : x < 1) :
   have hden : 0 < 1/(1-x)+1 := by positivity
   have htrans : (1/(1-x)-1)/(1/(1-x)+1) = z := by
     dsimp [z]
-    field_simp [h1.ne',h2.ne',hden.ne'] <;> ring
+    field_simp [h1.ne',h2.ne',hden.ne'] <;> ring <;> simp
   have hlog := log_transform_identity (1/(1-x)) (by positivity)
   rw [htrans,Real.log_div (by norm_num) h1.ne',Real.log_one,zero_sub] at hlog
   have hp := oddLogPrefix_le 1 z hz0 hz1
@@ -151,6 +151,7 @@ theorem blocks_injective (q S i j k l : Nat) (hq : 0 < q) (hS : 0 < S)
     (hk : k < S/q) (hl : l < S/q)
     (h : bandStart q S i+k = bandStart q S j+l) : i=j ∧ k=l := by
   have he := congrArg (fun r : Nat => q*r/S) h
+  change q*(bandStart q S i+k)/S = q*(bandStart q S j+l)/S at he
   rw [block_band q S i k hq hS hk,block_band q S j l hq hS hl] at he
   subst j
   exact ⟨rfl,by omega⟩

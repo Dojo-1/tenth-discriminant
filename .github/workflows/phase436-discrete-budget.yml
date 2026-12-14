@@ -5,6 +5,7 @@ on:
     paths:
       - 'lean/TenthDiscriminant/Phase435DiscreteSums.lean'
       - 'lean/TenthDiscriminant/Phase436DiscreteBudget.lean'
+      - 'lean/TenthDiscriminant/Phase437Domain252.lean'
       - '.github/workflows/phase436-discrete-budget.yml'
 permissions:
   contents: read
@@ -51,9 +52,10 @@ jobs:
       - name: Exact source and transitive axiom audit
         run: |
           set -o pipefail
-          lake build TenthDiscriminant.Phase436DiscreteBudget 2>&1 | tee /tmp/phase436.log
+          lake build TenthDiscriminant.Phase436DiscreteBudget TenthDiscriminant.Phase437Domain252 2>&1 | tee /tmp/phase436.log
           grep -q 'AUDIT_OK TenthDiscriminant.Phase435:' /tmp/phase436.log
           grep -q 'AUDIT_OK TenthDiscriminant.Phase436:' /tmp/phase436.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase437:' /tmp/phase436.log
       - name: Replay Phase433 exact arithmetic and controls
         run: |
           node ../research/phase433/guards.mjs > /tmp/phase433-guards.json
