@@ -1,0 +1,67 @@
+name: Phase436 discrete same-Gram upper
+on:
+  push:
+    branches: ['research/phase436-discrete-gram-upper']
+    paths:
+      - 'lean/TenthDiscriminant/Phase435DiscreteSums.lean'
+      - 'lean/TenthDiscriminant/Phase436DiscreteBudget.lean'
+      - '.github/workflows/phase436-discrete-budget.yml'
+permissions:
+  contents: read
+concurrency:
+  group: phase436-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  focused-lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            ~/.elan
+            ~/.cache/mathlib
+            lean/.lake/packages
+          key: lean-4.19.0-mathlib-c44e0c8-linux-v2
+      - name: Pinned toolchain and dependency cache
+        run: |
+          if [ ! -x "$HOME/.elan/bin/elan" ]; then
+            curl --fail --location --retry 3 https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz -o /tmp/elan.tar.gz
+            mkdir -p /tmp/elan-install
+            tar -xzf /tmp/elan.tar.gz -C /tmp/elan-install
+            /tmp/elan-install/elan-init -y --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          if ! elan which lake >/dev/null 2>&1; then
+            pinned="$(cat lean-toolchain)"
+            elan toolchain uninstall "$pinned" || true
+            elan toolchain install "$pinned"
+          fi
+          git rev-parse HEAD
+          lake update
+          lake exe cache get
+          lean --version
+      - name: Exact source and transitive axiom audit
+        run: |
+          set -o pipefail
+          lake build TenthDiscriminant.Phase436DiscreteBudget 2>&1 | tee /tmp/phase436.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase435:' /tmp/phase436.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase436:' /tmp/phase436.log
+      - name: Replay Phase433 exact arithmetic and controls
+        run: |
+          node ../research/phase433/guards.mjs > /tmp/phase433-guards.json
+          node ../research/phase433/ordinary_controls.mjs > /tmp/phase433-controls.json
+          cmp /tmp/phase433-guards.json ../research/phase433/guards_receipt.json
+          cmp /tmp/phase433-controls.json ../research/phase433/ordinary_receipt.json
+
+      - name: Replay Phase435 exact discrete certificate
+        run: |
+          node ../research/phase435/discrete_guard.mjs > /tmp/phase435.json
+          cmp /tmp/phase435.json ../research/phase435/receipt.json

@@ -433,3 +433,4 @@ import TenthDiscriminant.Phase408UniformColumnGain
 import TenthDiscriminant.Phase408Field256Candidate
 import TenthDiscriminant.Phase434RowTransport
 import TenthDiscriminant.Phase435DiscreteSums
+import TenthDiscriminant.Phase436DiscreteBudget
