@@ -527,5 +527,60 @@ theorem scale_gain_sharp (R S : Nat)
         (by positivity)
 
 
+/-! Phase434: expose a stronger, explicitly rounded center and a general
+row-ratio bound using the very same ordinary derivative norm proof. -/
+theorem centered_disc_tight_434 (rho : Nat) (hrho : 1000 ≤ rho)
+    (z : Complex) (hz : ‖z‖ ≤ rho) :
+    ‖z*conj z-((rho^2/2 : Nat) : Complex)‖ ≤
+      (500001/1000000 : Real)*(rho : Real)^2 := by
+  have hmod := Nat.mod_lt (rho^2) (by decide : 0 < 2)
+  have hdiv := Nat.mod_add_div (rho^2) 2
+  have hlo : 2*(rho^2/2) ≤ rho^2 := by omega
+  have hhi : rho^2 ≤ 2*(rho^2/2)+1 := by omega
+  have hlo' : 2*((rho^2/2 : Nat) : Real) ≤ (rho : Real)^2 := by exact_mod_cast hlo
+  have hhi' : (rho : Real)^2 ≤ 2*((rho^2/2 : Nat) : Real)+1 := by exact_mod_cast hhi
+  have hrho' : (1000 : Real) ≤ rho := by exact_mod_cast hrho
+  have hn0 : 0 ≤ ‖z‖^2 := sq_nonneg ‖z‖
+  have hn1 : ‖z‖^2 ≤ (rho : Real)^2 := by nlinarith [norm_nonneg z]
+  have hr2 : (1000000 : Real) ≤ (rho : Real)^2 := by
+    nlinarith [sq_nonneg ((rho : Real)-1000)]
+  have he : z*conj z-((rho^2/2 : Nat) : Complex) =
+      ((‖z‖^2-((rho^2/2 : Nat) : Real) : Real) : Complex) := by
+    rw [Complex.mul_conj']
+    push_cast
+    rfl
+  rw [he, Complex.norm_real, Real.norm_eq_abs]
+  apply abs_le.mpr
+  constructor <;> nlinarith
+
+
+/-- Uniform coefficient majorant on an arbitrary permitted radial band.
+The old jet, polynomial, and center are unchanged. -/
+theorem ordinary_jet_gain_of_ratio_434 (rho r s j : Nat)
+    (hrho : 1000 ≤ rho) (hrs : s ≤ r) (hjr : j ≤ r) (b : Real)
+    (hb : (500001/1000000 : Real)+(j : Real)/(r-j+1 : Nat) ≤ b)
+    (z : Complex) (hz : ‖z‖ ≤ rho) :
+    ‖jet (rho^2/2 : Nat) r s j z‖ ≤
+      b^s*(r.descFactorial j : Real)*(rho : Real)^(r+s-j) := by
+  have hc : ‖z*conj z-(((rho^2/2 : Nat) : Int) : Complex)‖ ≤
+      (500001/1000000 : Real)*(rho : Real)^2 := by
+    simpa using centered_disc_tight_434 rho hrho z hz
+  have hp : ((500001/1000000 : Real)+(j : Real)/(r-j+1 : Nat))^s ≤ b^s :=
+    pow_le_pow_left₀ (by positivity) hb s
+  calc
+    _ ≤ coefficient r s j (500001/1000000)*(rho : Real)^(r+s-j) :=
+      norm_le_coefficient _ r s j hrs hjr rho (500001/1000000)
+        (by positivity) (by norm_num) z hz hc
+    _ ≤ ((r.descFactorial j : Real)*
+        ((500001/1000000 : Real)+(j : Real)/(r-j+1 : Nat))^s)*(rho : Real)^(r+s-j) :=
+      mul_le_mul_of_nonneg_right
+        (coefficient_bound r s j (500001/1000000) (by norm_num) hjr) (by positivity)
+    _ ≤ _ := by
+      have h := mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left hp
+          (show (0 : Real) ≤ r.descFactorial j by positivity))
+        (show (0 : Real) ≤ (rho : Real)^(r+s-j) by positivity)
+      convert h using 1 <;> ring
+
 end
 end TenthDiscriminant.RadialJetMajorant
