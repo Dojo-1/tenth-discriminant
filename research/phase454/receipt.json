@@ -1,0 +1,88 @@
+{
+  "checks": {
+    "literal": 357,
+    "domains": 365,
+    "exactSlices": 146584,
+    "oldSlices": 146438,
+    "oldRadiusActualPass": 365,
+    "oldRadiusActualFail": 0,
+    "newInterpolation": 365,
+    "capacity52": 365,
+    "capacity53": 365,
+    "concaveUpper": 365,
+    "lastSliceGuard": 365,
+    "mutatedSliceRejected": 365,
+    "primeCapacityCells": 132860,
+    "aggregateCells": 365,
+    "layerChecks": 664300,
+    "capacityMonotonicity": 128115
+  },
+  "crossCells": 133225,
+  "minCountRatioFloor1e12": "516527200320",
+  "maxCountRatioFloor1e12": "516689037938",
+  "minOldInterpolationSlack": "8056414",
+  "minNewInterpolationSlack": "10582262",
+  "minConcaveCapacitySlack": "4131194",
+  "minActualColumnFloor1e12": "13956706462",
+  "min52ColumnFloor1e12": "13867821201",
+  "min53ColumnFloor1e12": "13606157832",
+  "analyticUpperFloor1e12": "517427008003",
+  "anchors": [
+    {
+      "D": "1600000096",
+      "R": "400000024",
+      "S": "16000000",
+      "radius": "3244001",
+      "oldRadius": "3240001",
+      "C": "826582789",
+      "oldC": "824066525",
+      "Y": "81",
+      "actualGainFloor1e12": "13958709443"
+    },
+    {
+      "D": "1632240897",
+      "R": "408060224",
+      "S": "16322408",
+      "radius": "3292904",
+      "oldRadius": "3288844",
+      "C": "843293511",
+      "oldC": "841266395",
+      "Y": "81",
+      "actualGainFloor1e12": "13957811066"
+    },
+    {
+      "D": "1698181777",
+      "R": "424545444",
+      "S": "16981817",
+      "radius": "3392181",
+      "oldRadius": "3387999",
+      "C": "877431835",
+      "oldC": "875251743",
+      "Y": "82",
+      "actualGainFloor1e12": "13956707663"
+    },
+    {
+      "D": "3662186352",
+      "R": "915546588",
+      "S": "36621863",
+      "radius": "6036653",
+      "oldRadius": "6029210",
+      "C": "1891618865",
+      "oldC": "1887165723",
+      "Y": "99",
+      "actualGainFloor1e12": "13961240480"
+    },
+    {
+      "D": "281474976710752",
+      "R": "70368744177688",
+      "S": "2814749767107",
+      "radius": "27865747817",
+      "oldRadius": "27831388079",
+      "C": "145401727871163",
+      "oldC": "145043497260979",
+      "Y": "1660",
+      "actualGainFloor1e12": "13960216768"
+    }
+  ],
+  "scope": "Exact lattice slice counts and arithmetic floor sums for 365 domains; concavity bound is an analytic candidate until formal transport, not production Gram evaluation."
+}
