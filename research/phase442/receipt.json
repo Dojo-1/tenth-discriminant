@@ -1,0 +1,10 @@
+{
+  "subsetCases": 393216,
+  "coefficientCases": 3272,
+  "equalities": 1754,
+  "strict": 1518,
+  "ratioCases": 908,
+  "derivativeCases": 18109,
+  "scope": "Independent enumerated subsets and exact cross-products; not a universal proof or log numerical test.",
+  "negativeControl": "r=s=j=1 with h=1/2: normalized coefficient 1 exceeds the naive h^s=1/2."
+}

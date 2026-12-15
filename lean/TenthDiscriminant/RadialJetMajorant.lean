@@ -582,5 +582,210 @@ theorem ordinary_jet_gain_of_ratio_434 (rho r s j : Nat)
         (show (0 : Real) ≤ (rho : Real)^(r+s-j) by positivity)
       convert h using 1 <;> ring
 
+/-! Phase442: the positive finite-sampling expansion is an identity of
+the original coefficient, not a new polynomial observation. -/
+namespace Phase442
+
+private theorem shifted_eval (r s j : Nat) (h : Real) :
+    ((derivative^[j]) ((X : Real[X])^(r-s)*(X-C (1-h))^s)).eval 1 =
+      coefficient r s j h := by
+  have hp : (X-C (1-h) : Real[X]) = X*C (1 : Real)-C (1-h) := by simp
+  have ht (k : Nat) :
+      (j.choose k •
+        ((derivative^[j-k]) ((X : Real[X])^(r-s)) *
+         (derivative^[k]) ((X-C (1-h))^s))).eval 1 =
+      (s.choose k : Real)*(j.descFactorial k : Real)*
+        ((r-s).descFactorial (j-k) : Real)*h^(s-k) := by
+    rw [eval_smul,eval_mul,iterate_derivative_X_pow_eq_C_mul,hp,linear_power_derivative]
+    simp only [eval_mul,eval_C,eval_pow,eval_X,eval_sub,one_pow,mul_one,one_mul,
+      nsmul_eq_mul,sub_sub_cancel]
+    have hc : (j.choose k : Real)*(s.descFactorial k : Real)=
+        (s.choose k : Real)*(j.descFactorial k : Real) := by
+      simpa only [Nat.cast_mul] using
+        congrArg (fun n : Nat => (n : Real)) (choose_falling j s k)
+    calc
+      _ = ((j.choose k : Real)*(s.descFactorial k : Real))*
+          ((r-s).descFactorial (j-k) : Real)*h^(s-k) := by ring
+      _ = _ := by rw [hc]
+  rw [iterate_derivative_mul,eval_finset_sum]
+  simp_rw [ht]
+  unfold coefficient
+  apply sum_same_support
+  · intro k hk
+    simp [Nat.descFactorial_of_lt hk]
+  · intro k hk
+    simp [Nat.choose_eq_zero_of_lt hk]
+
+/-- Expand the shifted product with nonnegative coefficients when
+0<=h<=1. This polynomial identity itself does not need those signs. -/
+private theorem shifted_decomposition (r s : Nat) (h : Real) (hrs : s ≤ r) :
+    (X : Real[X])^(r-s)*(X-C (1-h))^s =
+      ∑ k ∈ Finset.range (s+1),
+        C ((s.choose k : Real)*h^(s-k)*(1-h)^k)*
+          ((X : Real[X])^(r-k)*(X-C 1)^k) := by
+  have hsum : C (1-h)+C h = (1 : Real[X]) := by
+    rw [← map_add]
+    simp
+  have he : (X-C (1-h) : Real[X]) = C (1-h)*(X-C 1)+C h*X := by
+    rw [mul_sub,map_one,mul_one,sub_add_eq_add_sub,← add_mul,hsum,one_mul]
+  rw [he,add_pow,Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro k hk
+  have hks : k ≤ s := by have := Finset.mem_range.mp hk; omega
+  have h₁ : (C (1-h)*(X-C 1) : Real[X])^k =
+      C ((1-h)^k)*(X-C 1)^k := by rw [mul_pow,map_pow]
+  have h₂ : (C h*X : Real[X])^(s-k) =
+      C (h^(s-k))*X^(s-k) := by rw [mul_pow,map_pow]
+  have hcast : (s.choose k : Real[X]) = C (s.choose k : Real) := by simp
+  have hc : C ((s.choose k : Real)*h^(s-k)*(1-h)^k) =
+      C (s.choose k : Real)*C (h^(s-k))*C ((1-h)^k) := by simp
+  have hpow : (X : Real[X])^(r-s)*X^(s-k)=X^(r-k) := by
+    rw [← pow_add]
+    congr 1 <;> omega
+  rw [h₁,h₂,hcast,hc]
+  calc
+    _ = C (s.choose k : Real)*C (h^(s-k))*C ((1-h)^k)*
+        ((X : Real[X])^(r-s)*X^(s-k))*(X-C 1)^k := by ring
+    _ = _ := by rw [hpow]; ring
+
+private theorem coefficient_at_zero (r k j : Nat) :
+    coefficient r k j 0 =
+      (j.descFactorial k : Real)*((r-k).descFactorial (j-k) : Real) := by
+  unfold coefficient
+  rw [Finset.sum_eq_single k]
+  · simp
+  · intro b hb hne
+    have hlt : b < k := by have := Finset.mem_range.mp hb; omega
+    rw [zero_pow (by omega : k-b ≠ 0)] <;> ring
+  · simp
+
+/-- Exact expansion of the existing ordinary Leibniz coefficient. -/
+theorem coefficient_positive_expansion (r s j : Nat) (h : Real) (hrs : s ≤ r) :
+    coefficient r s j h =
+      ∑ k ∈ Finset.range (s+1),
+        (s.choose k : Real)*h^(s-k)*(1-h)^k*
+          (j.descFactorial k : Real)*((r-k).descFactorial (j-k) : Real) := by
+  rw [← shifted_eval r s j h,shifted_decomposition r s h hrs,
+    iterate_derivative_sum,eval_finset_sum]
+  apply Finset.sum_congr rfl
+  intro k _
+  rw [iterate_derivative_C_mul,eval_mul,eval_C]
+  have he : ((derivative^[j]) ((X : Real[X])^(r-k)*(X-C 1)^k)).eval 1 =
+      coefficient r k j 0 := by
+    simpa only [sub_zero] using shifted_eval r k j 0
+  rw [he,coefficient_at_zero]
+  ring
+
+/-- The probability of retaining k specified elements in sampling
+without replacement is bounded by the with-replacement product.
+Cross multiply first, so the lemma also handles zero factors. -/
+theorem desc_ratio_cross (r j k : Nat) (hj : j ≤ r) :
+    (j.descFactorial k : Real)*(r : Real)^k ≤
+      (r.descFactorial k : Real)*(j : Real)^k := by
+  have hjr : (j : Real) ≤ r := by exact_mod_cast hj
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    by_cases hk : k+1 ≤ j
+    · have hstep : ((j-k : Nat) : Real)*(r : Real) ≤
+          ((r-k : Nat) : Real)*(j : Real) := by
+        rw [Nat.cast_sub (show k ≤ j by omega),Nat.cast_sub (show k ≤ r by omega)]
+        nlinarith only [mul_nonneg (show (0 : Real) ≤ k by positivity)
+          (sub_nonneg.mpr hjr)]
+      simp only [Nat.descFactorial_succ,Nat.cast_mul,pow_succ]
+      calc
+        _ = ((j.descFactorial k : Real)*(r : Real)^k)*
+            (((j-k : Nat) : Real)*(r : Real)) := by ring
+        _ ≤ ((r.descFactorial k : Real)*(j : Real)^k)*
+            (((r-k : Nat) : Real)*(j : Real)) :=
+          mul_le_mul ih hstep (by positivity) (by positivity)
+        _ = _ := by ring
+    · rw [Nat.descFactorial_of_lt (show j < k+1 by omega),Nat.cast_zero,zero_mul]
+      positivity
+
+private theorem normalized_term_le (r j k : Nat) (hr : 0 < r) (hj : j ≤ r) :
+    (j.descFactorial k : Real)*((r-k).descFactorial (j-k) : Real) ≤
+      (r.descFactorial j : Real)*((j : Real)/(r : Real))^k := by
+  have hrR : (0 : Real) < r := by exact_mod_cast hr
+  by_cases hk : k ≤ j
+  · have hs : ((r-k).descFactorial (j-k) : Real)*(r.descFactorial k : Real) =
+        (r.descFactorial j : Real) := by
+      exact_mod_cast (Nat.descFactorial_mul_descFactorial (n:=r) (m:=j) (k:=k) hk)
+    rw [div_pow,← mul_div_assoc]
+    apply (le_div_iff₀ (pow_pos hrR k)).2
+    calc
+      _ = ((r-k).descFactorial (j-k) : Real)*
+          ((j.descFactorial k : Real)*(r : Real)^k) := by ring
+      _ ≤ ((r-k).descFactorial (j-k) : Real)*
+          ((r.descFactorial k : Real)*(j : Real)^k) :=
+        mul_le_mul_of_nonneg_left (desc_ratio_cross r j k hj) (by positivity)
+      _ = _ := by rw [← mul_assoc,hs]
+  · rw [Nat.descFactorial_of_lt (show j < k by omega),Nat.cast_zero,zero_mul]
+    positivity
+
+/-- Sharper uniform coefficient on the original polynomial.
+No independence assumption and no change of derivative convention. -/
+theorem coefficient_sharp (r s j : Nat) (h : Real) (hr : 0 < r)
+    (hrs : s ≤ r) (hj : j ≤ r) (hh : 0 ≤ h) (hh1 : h ≤ 1) :
+    coefficient r s j h ≤
+      (r.descFactorial j : Real)*(h+(1-h)*((j : Real)/(r : Real)))^s := by
+  rw [coefficient_positive_expansion r s j h hrs]
+  calc
+    _ ≤ ∑ k ∈ Finset.range (s+1),
+        (s.choose k : Real)*h^(s-k)*(1-h)^k*
+          ((r.descFactorial j : Real)*((j : Real)/(r : Real))^k) := by
+      apply Finset.sum_le_sum
+      intro k _
+      have hweight : 0 ≤ (s.choose k : Real)*h^(s-k)*(1-h)^k :=
+        mul_nonneg (mul_nonneg (by positivity) (pow_nonneg hh _))
+          (pow_nonneg (sub_nonneg.mpr hh1) _)
+      have hm := mul_le_mul_of_nonneg_left (normalized_term_le r j k hr hj) hweight
+      convert hm using 1 <;> ring
+    _ = _ := by
+      rw [add_comm h,add_pow,Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro k _
+      rw [mul_pow]
+      ring
+
+/-- Transport the new coefficient estimate through the already
+checked actual ordinary-jet norm inequality and rounded center. -/
+theorem ordinary_jet_gain (rho r s j : Nat) (hrho : 1000 ≤ rho)
+    (hr : 0 < r) (hrs : s ≤ r) (hjr : j ≤ r) (b : Real)
+    (hb : (500001/1000000 : Real)+(1-500001/1000000)*((j : Real)/(r : Real)) ≤ b)
+    (z : Complex) (hz : ‖z‖ ≤ rho) :
+    ‖jet (rho^2/2 : Nat) r s j z‖ ≤
+      b^s*(r.descFactorial j : Real)*(rho : Real)^(r+s-j) := by
+  have hc : ‖z*conj z-(((rho^2/2 : Nat) : Int) : Complex)‖ ≤
+      (500001/1000000 : Real)*(rho : Real)^2 := by
+    simpa using centered_disc_tight_434 rho hrho z hz
+  have hp : ((500001/1000000 : Real)+(1-500001/1000000)*
+      ((j : Real)/(r : Real)))^s ≤ b^s :=
+    pow_le_pow_left₀ (add_nonneg (by norm_num) (mul_nonneg (by norm_num) (by positivity))) hb s
+  calc
+    _ ≤ coefficient r s j (500001/1000000)*(rho : Real)^(r+s-j) :=
+      norm_le_coefficient _ r s j hrs hjr rho (500001/1000000)
+        (by positivity) (by norm_num) z hz hc
+    _ ≤ ((r.descFactorial j : Real)*
+        ((500001/1000000 : Real)+(1-500001/1000000)*
+          ((j : Real)/(r : Real)))^s)*(rho : Real)^(r+s-j) :=
+      mul_le_mul_of_nonneg_right
+        (coefficient_sharp r s j (500001/1000000) hr hrs hjr (by norm_num) (by norm_num))
+        (by positivity)
+    _ ≤ _ := by
+      have hm := mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left hp
+          (show (0 : Real) ≤ r.descFactorial j by positivity))
+        (show (0 : Real) ≤ (rho : Real)^(r+s-j) by positivity)
+      convert hm using 1 <;> ring
+
+/-- Hostile boundary control: all derivatives can hit the marked
+radial factor, so a uniform multiplier h^s would be false. -/
+theorem missing_derivative_loss_control :
+    ¬ coefficient 1 1 1 (1/2 : Real) ≤ ((1 : Nat).descFactorial 1 : Real)*(1/2 : Real)^1 := by
+  norm_num [coefficient,Finset.sum_range_succ,Nat.descFactorial,Nat.choose]
+
+end Phase442
+
 end
 end TenthDiscriminant.RadialJetMajorant
