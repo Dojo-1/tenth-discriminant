@@ -1,0 +1,8 @@
+{
+  "coefficientCases": 12528,
+  "ratioCases": 163624,
+  "blockChecks": 1280,
+  "derivativeEndpointChecks": 1430,
+  "negativeControl": "r=s=j=1 gives coefficient/(r)_j=1>h; a uniform h^s multiplier is invalid.",
+  "scope": "Exact finite checks of coefficient identity, ratio and directed band endpoints; not the universal Lean proof."
+}
