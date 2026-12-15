@@ -1,0 +1,46 @@
+{
+  "rows": [
+    {
+      "p": 7,
+      "logFloor": 1945910,
+      "floor1e9": "123521497"
+    },
+    {
+      "p": 11,
+      "logFloor": 2397895,
+      "floor1e9": "29001865"
+    },
+    {
+      "p": 13,
+      "logFloor": 2564949,
+      "floor1e9": "13987201"
+    },
+    {
+      "p": 17,
+      "logFloor": 2833213,
+      "floor1e9": "2676883"
+    },
+    {
+      "p": 19,
+      "logFloor": 2944438,
+      "floor1e9": "939478"
+    },
+    {
+      "p": 23,
+      "logFloor": 3135494,
+      "floor1e9": "25151"
+    }
+  ],
+  "sum": "170152075",
+  "small35Floor1e12": "102272231812",
+  "logD": [
+    "21.1932",
+    "21.1933"
+  ],
+  "logInvRadius": [
+    "0.9026",
+    "0.9027"
+  ],
+  "residualFloor1e9": "170152075",
+  "scope": "Exact new aspect-ratio rational floor checks; same Phase452 rampResidual, not additional mass."
+}

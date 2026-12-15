@@ -1,0 +1,126 @@
+name: Phase453-457 relaxed 200 chart closure
+on:
+  push:
+    branches: ['research/phase453-relaxed-200-chart']
+    paths:
+      - 'lean/TenthDiscriminant/Phase453RelaxedGeometry.lean'
+      - 'lean/TenthDiscriminant/Phase455Arithmetic200.lean'
+      - 'lean/TenthDiscriminant/Phase456Domain200.lean'
+      - 'lean/TenthDiscriminant/Phase457Field200Candidate.lean'
+      - 'research/phase453/**'
+      - 'research/phase454/**'
+      - 'research/phase455/**'
+      - '.github/workflows/phase453-457-closure.yml'
+permissions:
+  contents: read
+concurrency:
+  group: phase457-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  focused-lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            ~/.elan
+            ~/.cache/mathlib
+            lean/.lake/packages
+          key: lean-4.19.0-mathlib-c44e0c8-linux-v2
+      - name: Pinned toolchain and dependency cache
+        run: |
+          if [ ! -x "$HOME/.elan/bin/elan" ]; then
+            curl --fail --location --retry 3 https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz -o /tmp/elan.tar.gz
+            mkdir -p /tmp/elan-install
+            tar -xzf /tmp/elan.tar.gz -C /tmp/elan-install
+            /tmp/elan-install/elan-init -y --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          if ! elan which lake >/dev/null 2>&1; then
+            pinned="$(cat lean-toolchain)"
+            elan toolchain uninstall "$pinned" || true
+            elan toolchain install "$pinned"
+          fi
+          git rev-parse HEAD
+          lake update
+          lake exe cache get
+          lean --version
+      - name: Exact source and transitive axiom audit
+        run: |
+          set -o pipefail
+          lake build TenthDiscriminant.Phase457Field200Candidate 2>&1 | tee /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.RadialJetMajorant.Phase442:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase442:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase443:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase444:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase445:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase446:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Threshold250:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase448:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase449Short:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase449:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase450:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase451:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Threshold246:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase452:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase453:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase455:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase456:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase457:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Threshold200:' /tmp/phase442.log
+      - name: Replay Phase441 and independent Phase442 controls
+        run: |
+          node ../research/phase441/guard.mjs > /tmp/phase441-guard.json
+          node ../research/phase441/controls.mjs > /tmp/phase441-controls.json
+          node ../research/phase442/subset_controls.mjs > /tmp/phase442-controls.json
+          cmp /tmp/phase441-guard.json ../research/phase441/receipt.json
+          cmp /tmp/phase441-controls.json ../research/phase441/controls_receipt.json
+          cmp /tmp/phase442-controls.json ../research/phase442/receipt.json
+
+      - name: Replay Phase443 directed tangent witnesses
+        run: |
+          node ../research/phase443/tangent.mjs > /tmp/phase443.json
+          cmp /tmp/phase443.json ../research/phase443/receipt.json
+
+      - name: Replay smaller-domain scalar certificates
+        run: |
+          node ../research/phase445/domain_guard.mjs > /tmp/phase445.json
+          cmp /tmp/phase445.json ../research/phase445/receipt.json
+      - name: Replay crossed source and observation controls (365 x 365)
+        run: |
+          node ../research/phase446/cross_audit.mjs > /tmp/phase446.json
+          cmp /tmp/phase446.json ../research/phase446/receipt.json
+
+      - name: Replay arithmetic grid and full-ramp controls
+        run: |
+          python ../research/phase447/arith_cross.py > /tmp/phase447.json
+          cmp /tmp/phase447.json ../research/phase447/receipt.json
+          node ../research/phase448/ramp_controls.mjs > /tmp/phase448.json
+          cmp /tmp/phase448.json ../research/phase448/controls_receipt.json
+
+      - name: Replay revised 246 domain and tangent debt
+        run: |
+          node ../research/phase449/guard.mjs > /tmp/phase449.json
+          cmp /tmp/phase449.json ../research/phase449/receipt.json
+
+      - name: Replay retained-prime residual and double-counting controls
+        run: |
+          python ../research/phase452/residual_controls.py > /tmp/phase452.json
+          cmp /tmp/phase452.json ../research/phase452/receipt.json
+
+      - name: Replay relaxed chart and exact slice controls
+        run: |
+          node ../research/phase453/chart.mjs > /tmp/phase453.json
+          cmp /tmp/phase453.json ../research/phase453/receipt.json
+          node ../research/phase454/count.mjs > /tmp/phase454.json
+          cmp /tmp/phase454.json ../research/phase454/receipt.json
+          node ../research/phase455/residual_guard.mjs > /tmp/phase455.json
+          cmp /tmp/phase455.json ../research/phase455/receipt.json
