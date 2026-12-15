@@ -266,7 +266,9 @@ theorem normalized_penalty_lower (rho R S : Nat) (hS : 39000000 ≤ S)
   have hb : B*(S : Real) ≤ (S : Real)-2 := by dsimp [B]; linarith
   have hc : C*(S : Real) ≤ 2*(S : Real)-3 := by dsimp [C]; linarith
   have h64 := cast_floor_uniform_444 S 64 (by decide) hS
-  have hrad := radial_sum_lower R S hsN hR
+  have hrad : ((S/64 : Nat) : Real)*M0 ≤
+      ∑ r ∈ Finset.range R,radialLoss S r :=
+    Phase443.radial_sum_lower R S hsN hR
   have hfirst := long_inv_sum_lower rho R S hsN hR hrho
   have hsecond := long_invSq_sum_lower rho R S hsN hR hrho
   have hradsum : (1/64-1/39000000 : Real)*S*M0 ≤
