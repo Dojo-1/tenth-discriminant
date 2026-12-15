@@ -116,8 +116,13 @@ theorem residual_point_lower (R S p : Nat) (hS : 1000000 ≤ S)
       2*((valuationWeight R S p : Real)-uniformValuationLower R S p)/comparisonScale R S := by
   have h := sub_le_sub (normalized_weight_lower_452 R S p hS h25 hK hp hp25)
     (uniform_proxy_upper R S p hS h25 hp)
+  have he : 2*((valuationWeight R S p : Real)-uniformValuationLower R S p)/
+      comparisonScale R S =
+      2*(valuationWeight R S p : Real)/comparisonScale R S-
+        2*uniformValuationLower R S p/comparisonScale R S := by
+    rw [mul_sub,sub_div]
+  rw [he]
   unfold residualCoeff
-  rw [mul_sub,sub_div]
   linarith only [h]
 
 private theorem log_lower_7 : (1945910/1000000 : Real) ≤ Real.log 7 := by
@@ -241,7 +246,9 @@ theorem uniform_plus_residual_le_retained (R S : Nat) (hS : 1 ≤ S) :
   have hsub : rampPrimes ⊆ retainedSmallPrimes 7 10000 := by
     intro p hp
     simp [rampPrimes] at hp
-    rcases hp with h|h|h|h|h|h <;> subst p <;> decide
+    simp only [retainedSmallPrimes,productionSmallPrimes,Finset.mem_filter,Finset.mem_range]
+    rcases hp with h|h|h|h|h|h <;> subst p <;>
+      exact ⟨⟨by decide,by decide⟩,by decide⟩
   have hcorr : rampResidual R S ≤
       ∑ p ∈ retainedSmallPrimes 7 10000,
         ((valuationWeight R S p : Real)-uniformValuationLower R S p)*Real.log p := by
