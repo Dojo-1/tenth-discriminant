@@ -1,0 +1,101 @@
+{
+  "sourceHead": "362b81cef498910affb773ef6615c75490b79c66",
+  "run": 49380092285,
+  "job": 151976090809,
+  "overall": "failure",
+  "leanDiagnostic": "2026-12-14T20:17:47.2319667Z error: ././././TenthDiscriminant/Phase438Field252Candidate.lean:426:67: unexpected token 'namespace'; expected 'lemma'",
+  "audits": [
+    {
+      "namespace": "TenthDiscriminant.Phase435",
+      "logical": 30,
+      "theorems": 24,
+      "runtimeExcluded": 12
+    },
+    {
+      "namespace": "TenthDiscriminant.Phase436",
+      "logical": 56,
+      "theorems": 50,
+      "runtimeExcluded": 5
+    },
+    {
+      "namespace": "TenthDiscriminant.Phase437",
+      "logical": 17,
+      "theorems": 17,
+      "runtimeExcluded": 0
+    },
+    {
+      "namespace": "TenthDiscriminant.Phase438",
+      "logical": 57,
+      "theorems": 52,
+      "runtimeExcluded": 6
+    },
+    {
+      "namespace": "TenthDiscriminant.Threshold252",
+      "logical": 18,
+      "theorems": 18,
+      "runtimeExcluded": 0
+    }
+  ],
+  "totals": {
+    "logical": 178,
+    "theorems": 161,
+    "runtimeExcluded": 23
+  },
+  "axiomRows": [
+    {
+      "target": "Phase436.normalized_original_gram_upper",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "target": "Phase438.normalized_ten_prime_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "target": "Phase438.thin_original_gram_upper_252",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "target": "Phase438.original_source_joint_selection_lower_252",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "target": "Threshold252.totallyComplex_degree_two_classNumber_one_discriminant_bound_252",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "target": "Threshold252.field_discriminant_abs_le_163_via_252",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "fix": "One character change in comment opener from /-- to /-!; no proof body, statement, source or workflow changed.",
+  "promotion": "Pending successful clean build and receipt replays at new head.",
+  "numericalComparison": {
+    "oldCutoff": "4294967296",
+    "candidateCutoff": "4032758016",
+    "decrease": "262209280"
+  }
+}

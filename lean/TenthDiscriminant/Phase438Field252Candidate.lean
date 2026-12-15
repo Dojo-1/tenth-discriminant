@@ -422,7 +422,7 @@ end TenthDiscriminant.Threshold252
 
 
 
-/-- Contract the NEW determinant cutoff using the bounded Phase269
+/-! Contract the NEW determinant cutoff using the bounded Phase269
 certificate, rather than calling an older global classification. -/
 namespace TenthDiscriminant.Threshold252
 set_option autoImplicit false
