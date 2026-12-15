@@ -1,10 +1,11 @@
-name: Phase442 local coefficient and derivative transport
+name: Phase442-443 coefficient and tangent transport
 on:
   push:
     branches: ['research/phase441-coefficient-transport-250']
     paths:
       - 'lean/TenthDiscriminant/RadialJetMajorant.lean'
       - 'lean/TenthDiscriminant/Phase442LocalTransport.lean'
+      - 'lean/TenthDiscriminant/Phase443TangentBudget.lean'
       - '.github/workflows/phase442-local-transport.yml'
 permissions:
   contents: read
@@ -51,9 +52,10 @@ jobs:
       - name: Exact source and transitive axiom audit
         run: |
           set -o pipefail
-          lake build TenthDiscriminant.Phase442LocalTransport 2>&1 | tee /tmp/phase442.log
+          lake build TenthDiscriminant.Phase443TangentBudget 2>&1 | tee /tmp/phase442.log
           grep -q 'AUDIT_OK TenthDiscriminant.RadialJetMajorant.Phase442:' /tmp/phase442.log
           grep -q 'AUDIT_OK TenthDiscriminant.Phase442:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase443:' /tmp/phase442.log
       - name: Replay Phase441 and independent Phase442 controls
         run: |
           node ../research/phase441/guard.mjs > /tmp/phase441-guard.json
@@ -62,3 +64,8 @@ jobs:
           cmp /tmp/phase441-guard.json ../research/phase441/receipt.json
           cmp /tmp/phase441-controls.json ../research/phase441/controls_receipt.json
           cmp /tmp/phase442-controls.json ../research/phase442/receipt.json
+
+      - name: Replay Phase443 directed tangent witnesses
+        run: |
+          node ../research/phase443/tangent.mjs > /tmp/phase443.json
+          cmp /tmp/phase443.json ../research/phase443/receipt.json
