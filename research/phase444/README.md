@@ -1,0 +1,17 @@
+# Phase 444 — masked same-Gram aggregation and correction
+
+2026-12-15. Frozen parent bee3264682a2347a04bc53700a27f880b36f6459. Phase443 CI 49503909795/job 152401033197 failed on the shortSlopeRat definition boundary, finite witness-table reduction, and two malformed show expressions in the real-cast guards. Audit rejected the resulting sorryAx dependencies; exact replay steps were skipped. Phase442 at 5eda1a75a1001abd0fa31d88e87758bad8c0cbaf remains checked (run 49502050858); Phase440's verified 252^4 is unchanged. The correction parenthesizes the initial negative rational coefficient, makes the show syntax explicit, and decomposes the finite rational table into concrete Fin 64 cases with kernel decide / norm_num fallback. No theorem statement or witness is altered.
+
+## Target and promotion
+Freeze the original ordinary-jet integer trace Gram, its radial change of basis and the Phase443 rational witnesses. Reuse the checked Phase436 block injection, normalize under S>=39000000, 25S<=R<=25.000001S, rho>=1000, 6rho<=S. No assumption of the target discriminant bound. Require clean exact-head build, all namespace/axiom audits and existing certificate replays; on failure retain H. One capped focused CI workflow, no Work mode, no main write. This round does not assert an intrinsic 250^4 theorem.
+
+## Disjoint assembly
+The masked longInv and longInvSq sums are rebuilt from the same selected blocks i=75,...,1599. Each selected block is inside the mask by the exact block_band theorem, and the previous factorial_block_geometry ensures rho+S<=r. The short blocks are 11<=i<75 and cannot overlap them. The original radial penalty is independent of derivative depth. Define
+ P=(S-1) sum radialLoss + factLinear(S) sum longInv
+    + factQuadratic(S) sum longInvSq + S sum shortLoss.
+The new candidate normalized_penalty_lower proves P/R^2>=.029591 by explicit comparisons from the four finite sums. The short coefficient is (1/64-1/S0)*M3, M3=89172696988771/10^12. No old unmasked long sum is reused as a lower for the masked sum. Outside the short sector retain the Phase434 derivativeFactor; on the short sector use the exponential of the proved log upper. The high-derivative zero case never enters a logarithm. The full actual diagonal and Hadamard transport are the same as Phase434, with new row factors. The candidate normalized_original_gram_upper is
+ log(det G)/(R^2 S) <= enderUpperB/(R^2 S)-.029591.
+It assumes original interpolation/cardinality, radius and aspect guards, not a surrogate observation. The source-to-field domain and arithmetic lower transport remain open.
+
+## Independent finite replay (M)
+Actual Python Fraction execution independently exhausted all 1025 possible t=k/1024 in every one of the 64 short bands (65600 exact candidate comparisons), rather than using the earlier two-neighbor search. It reproduced short scaled mass 89172696988771 and radial scaled mass 881789125992839 exactly. Combined normalized coefficient floor 29591047764/10^12 exceeds .029591. Hostile overlap control: S=39000000, rho=390000, r=42900000, rowIndex=70. The old active predicate is TRUE despite the short sector; the new long mask is FALSE. Thus the mask is essential, not a stylistic partition. The numerical 250^4 margin .000435662 remains a candidate-envelope scalar fact, not a new field bound. Independent human review and enterprise-wide remaining CI balance remain open/unverified.

@@ -164,16 +164,22 @@ def shortSlopeRat (i : Nat) : Rat :=
   let L := shortLogRat i
   let v := shortVRat i
   let t := shortTRat i
-  -2*L+2*t/v+t^2/v^2
+  (-2 : Rat)*L+2*t/v+t^2/v^2
 
 set_option maxRecDepth 20000 in
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 12000000 in
 theorem finite_short_table : ∀ a : Fin 64,
     let i := a.val+11
     checkPositiveLogBounds 8 (6*(i : Rat)/64) (shortShift i) (shortLogRat i) 3 = true ∧
     shortMRat i ≤ shortBaseRat i ∧
     shortMRat i ≤ shortBaseRat i+shortSlopeRat i := by
-  decide +kernel
+  intro a
+  fin_cases a <;> first
+    | decide +kernel
+    | norm_num [shortData,shortShift,shortLogRat,shortTRat,shortVRat,
+        shortMRat,shortBaseRat,shortSlopeRat,checkPositiveLogBounds,
+        binaryLogLowerRat,binaryLogUpperRat,oddLogPrefixRat,
+        oddLogRemainderRat,Finset.sum_range_succ]
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 1600000 in
@@ -282,7 +288,7 @@ theorem short_row_loss (rho S r j i : Nat) (hS : 39000000 ≤ S)
     have hm := mul_le_mul_of_nonneg_left hSratio (show (0 : Real) ≤ i by positivity)
     apply (div_le_div_iff₀ (by norm_num : (0 : Real)<64) hp).2
     nlinarith only [hm,hrow]
-  have hiR : (0 : Real) < i := by exact_mod_cast (show 0<i by omega)
+  have hiR : (0 : Real) < i := by exact_mod_cast (show 0 < i by omega)
   have hLell : L ≤ ell := hlog.trans
     (Real.log_le_log (by positivity) hratio)
   have h := affine_tangent_loss x u v a e L ell t (shortMRat i : Real)
@@ -330,7 +336,7 @@ theorem radial_prefix_lower (i : Nat) (hi : 64 ≤ i) :
   let b := Phase442.radialBand i
   have hb : 0 < b := Phase442.radialBand_pos i
   have hb1 : b ≤ 1 := Phase442.radialBand_le_one i hi
-  have hiR : (0 : Real) < i := by exact_mod_cast (show 0<i by omega)
+  have hiR : (0 : Real) < i := by exact_mod_cast (show 0 < i by omega)
   have hd : 0 < radialDen i := by unfold radialDen; omega
   have hdR : (0 : Real) < radialDen i := by exact_mod_cast hd
   let z : Real := (1-b)/(1+b)

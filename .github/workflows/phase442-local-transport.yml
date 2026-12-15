@@ -6,6 +6,7 @@ on:
       - 'lean/TenthDiscriminant/RadialJetMajorant.lean'
       - 'lean/TenthDiscriminant/Phase442LocalTransport.lean'
       - 'lean/TenthDiscriminant/Phase443TangentBudget.lean'
+      - 'lean/TenthDiscriminant/Phase444MaskedBudget.lean'
       - '.github/workflows/phase442-local-transport.yml'
 permissions:
   contents: read
@@ -52,10 +53,11 @@ jobs:
       - name: Exact source and transitive axiom audit
         run: |
           set -o pipefail
-          lake build TenthDiscriminant.Phase443TangentBudget 2>&1 | tee /tmp/phase442.log
+          lake build TenthDiscriminant.Phase444MaskedBudget 2>&1 | tee /tmp/phase442.log
           grep -q 'AUDIT_OK TenthDiscriminant.RadialJetMajorant.Phase442:' /tmp/phase442.log
           grep -q 'AUDIT_OK TenthDiscriminant.Phase442:' /tmp/phase442.log
           grep -q 'AUDIT_OK TenthDiscriminant.Phase443:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase444:' /tmp/phase442.log
       - name: Replay Phase441 and independent Phase442 controls
         run: |
           node ../research/phase441/guard.mjs > /tmp/phase441-guard.json
