@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "literal": 357,
+    "weighted_cells": 357,
+    "domains": 365,
+    "actual_slices": 146438,
+    "lower": 365,
+    "upper": 365,
+    "interpolation": 365,
+    "capacity52": 365,
+    "old_cell_certificate_failure": 219,
+    "omit_origin_rejected": 357,
+    "omit_axis_rejected": 340,
+    "grid": 133225,
+    "coordinate_rounding": 133225
+  },
+  "uniform_lower": "2044996746499/4000000000000",
+  "uniform_upper": "2909534882519/5600000000000",
+  "uniform_lower_floor1e12": "511249186624",
+  "uniform_upper_floor1e12": "519559800449",
+  "uniform_margin_over_051_floor1e12": "1249186624",
+  "min_actual_interpolation_slack": "8056411",
+  "min_actual_capacity_slack": "7498801",
+  "min_directed_lower_ratio_floor1e12": "511236599659",
+  "max_directed_upper_ratio_floor1e12": "519557563547",
+  "scope": "Exact rational and integer controls; area cover is a universal paper derivation, Lean candidate not checked. Old radius, no new discriminant theorem."
+}
