@@ -1,0 +1,8 @@
+{
+  "cells": 133225,
+  "full": 4492,
+  "truncated": 128733,
+  "unguardedFails": 103302,
+  "literal": 845,
+  "scope": "Exact safe-integer bounded row sums versus truncated layer identity. Full formula checked only on p*S<=R, literal subset. No production Gram."
+}
