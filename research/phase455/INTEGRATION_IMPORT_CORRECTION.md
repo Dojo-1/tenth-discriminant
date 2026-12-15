@@ -1,0 +1,3 @@
+# Phase457 integration correction
+
+The immediate exact-source inspection of integration head e62cddfd8bf0c850ba6118813d7bc270fd247b9b found one stale import in Phase457Field200Candidate.lean. It imported Phase450Domain246 rather than Phase456Domain200. This is corrected before treating the integration as a verification candidate. No theorem, radius, arithmetic constant or workflow changed. The new job supersedes any queued/in-progress job at the stale integration head using the existing workflow concurrency guard. Verification and axiom checks are required on the corrected exact head. The older 246 theorem and verified Phase452 are unaffected.
