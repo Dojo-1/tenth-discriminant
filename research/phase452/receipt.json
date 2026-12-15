@@ -1,0 +1,49 @@
+{
+  "checks": {
+    "cells": 133225,
+    "full_ramp": 9125,
+    "truncated": 124100,
+    "unguarded_failures": 124100,
+    "proxy_lower": 133225,
+    "residual_lower": 2190,
+    "full_weight_addition_rejected": 1825,
+    "aggregate": 365,
+    "literal": 1248,
+    "invalid_aspect_rejected": 151
+  },
+  "rows": [
+    {
+      "p": 7,
+      "logFloor": 1945910,
+      "gainFloor1e9": 123521500
+    },
+    {
+      "p": 11,
+      "logFloor": 2397895,
+      "gainFloor1e9": 29001868
+    },
+    {
+      "p": 13,
+      "logFloor": 2564949,
+      "gainFloor1e9": 13987205
+    },
+    {
+      "p": 17,
+      "logFloor": 2833213,
+      "gainFloor1e9": 2676887
+    },
+    {
+      "p": 19,
+      "logFloor": 2944438,
+      "gainFloor1e9": 939483
+    },
+    {
+      "p": 23,
+      "logFloor": 3135494,
+      "gainFloor1e9": 25156
+    }
+  ],
+  "gain_floor_1e9": 170152099,
+  "min_observed_floor_1e12": 170152809403,
+  "scope": "Finite exact controls on valuationWeight and uniformValuationLower; not a new field bound or full Gram."
+}
