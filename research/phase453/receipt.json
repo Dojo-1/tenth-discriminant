@@ -1,0 +1,204 @@
+{
+  "threshold": "1600000000",
+  "S0": "16000000",
+  "R0": "400000000",
+  "longStart": 77,
+  "shortSaving": 0,
+  "radialMass": "881789125992839",
+  "longFirstMass": "3027786501626",
+  "longSecondMass": "785807491327",
+  "components1e12": [
+    "22044635065",
+    "4844437341",
+    "419095467",
+    "27308167874"
+  ],
+  "column": "13606050",
+  "ten": "4440568",
+  "residualFloor1e12": "170152076599",
+  "logFloor": "52983/2500",
+  "margin": "9992727/5000000000",
+  "marginFloor1e12": "1998545400",
+  "guards": [
+    {
+      "name": "radius ceil",
+      "margin": "7/8000000"
+    },
+    {
+      "name": "cell debt",
+      "margin": "3/3200000"
+    },
+    {
+      "name": "cell gap",
+      "margin": "21995819160159/100000000000000000"
+    },
+    {
+      "name": "old radius guard fails",
+      "margin": "104531403930841/100000000000000000"
+    },
+    {
+      "name": "upper count",
+      "margin": "904699181/5600000000000"
+    },
+    {
+      "name": "capacity",
+      "margin": "14399948421/16000000000"
+    },
+    {
+      "name": "rho/S",
+      "margin": "38347513/51200000000"
+    },
+    {
+      "name": "old 6rho/S fails",
+      "margin": "433/1000"
+    },
+    {
+      "name": "R cubic",
+      "margin": "31997/32000000"
+    },
+    {
+      "name": "log over R",
+      "margin": "49997/149997000000"
+    },
+    {
+      "name": "rho/R ratio",
+      "margin": "1534/156246875"
+    },
+    {
+      "name": "endpoint error",
+      "margin": "129/12500000"
+    },
+    {
+      "name": "count error",
+      "margin": "397/400000000"
+    },
+    {
+      "name": "log radius",
+      "margin": "22143644535503665857289105253335930210107157413274971958453432126719372015180624428144192706837782457354964575173028530268552663118953962315652318532818978607055649721115991341541725225046123417837799702907213717971333374466335017352185847780490591390973853173005405096023906367110403526869021816319284782154715039939/693303167811844582181090512246048287655060104855946350277416368134259153400899059113489507450409816395158990330148080065950758791439483983203650958583071767664658430874243895173742227727573994092191340809820304573063061688289062390831622157814127296974165018446155658677472381763480394500450918262431068150634193763985000"
+    },
+    {
+      "name": "upper baseline",
+      "margin": "29/1000000"
+    },
+    {
+      "name": "aspect",
+      "margin": "1/2000000"
+    },
+    {
+      "name": "old aspect debt fails",
+      "margin": "1/2000000"
+    },
+    {
+      "name": "raw linear debt",
+      "margin": "101/2000000"
+    },
+    {
+      "name": "raw loss",
+      "margin": "996789/10000000000"
+    },
+    {
+      "name": "small35 gain",
+      "margin": "430519381/192901250000000"
+    },
+    {
+      "name": "retained residual",
+      "margin": "206123993295134543033346413/17068049597555278322000000000000"
+    },
+    {
+      "name": "geometry",
+      "margin": "1742480213693875211389085053869247109/213333367466668032000000000000000000000000"
+    },
+    {
+      "name": "column debt",
+      "margin": "1/2000000000"
+    },
+    {
+      "name": "column",
+      "margin": "121/20000000"
+    },
+    {
+      "name": "ten",
+      "margin": "71/125000000"
+    },
+    {
+      "name": "D debt",
+      "margin": "620909/200000000000000"
+    }
+  ],
+  "primeRows": [
+    {
+      "p": 2,
+      "columnFloor1e9": "6334766",
+      "tenFloor1e9": "0"
+    },
+    {
+      "p": 3,
+      "columnFloor1e9": "3440523",
+      "tenFloor1e9": "0"
+    },
+    {
+      "p": 5,
+      "columnFloor1e9": "1517830",
+      "tenFloor1e9": "0"
+    },
+    {
+      "p": 7,
+      "columnFloor1e9": "874096",
+      "tenFloor1e9": "1588488"
+    },
+    {
+      "p": 11,
+      "columnFloor1e9": "411269",
+      "tenFloor1e9": "792680"
+    },
+    {
+      "p": 13,
+      "columnFloor1e9": "310191",
+      "tenFloor1e9": "607075"
+    },
+    {
+      "p": 17,
+      "columnFloor1e9": "196495",
+      "tenFloor1e9": "392126"
+    },
+    {
+      "p": 19,
+      "columnFloor1e9": "162404",
+      "tenFloor1e9": "326238"
+    },
+    {
+      "p": 23,
+      "columnFloor1e9": "116876",
+      "tenFloor1e9": "237072"
+    },
+    {
+      "p": 29,
+      "columnFloor1e9": "78199",
+      "tenFloor1e9": "160139"
+    },
+    {
+      "p": 31,
+      "columnFloor1e9": "69624",
+      "tenFloor1e9": "142916"
+    },
+    {
+      "p": 37,
+      "columnFloor1e9": "51102",
+      "tenFloor1e9": "105487"
+    },
+    {
+      "p": 41,
+      "columnFloor1e9": "42675",
+      "tenFloor1e9": "88347"
+    }
+  ],
+  "controls": {
+    "domains": 365,
+    "cells": 133225,
+    "oldAspect": 71,
+    "oldRatio": 219,
+    "oldBandInactive": 219,
+    "wrongBand": 133225,
+    "scope": "Exact integer domain/count envelope and delayed-long activation checks; not actual ellipse enumeration, Gram evaluation or proof."
+  }
+}
