@@ -1,4 +1,4 @@
-name: Phase442-443 coefficient and tangent transport
+name: Phase442-446 same-Gram multiview verification
 on:
   push:
     branches: ['research/phase441-coefficient-transport-250']
@@ -7,6 +7,9 @@ on:
       - 'lean/TenthDiscriminant/Phase442LocalTransport.lean'
       - 'lean/TenthDiscriminant/Phase443TangentBudget.lean'
       - 'lean/TenthDiscriminant/Phase444MaskedBudget.lean'
+      - 'lean/TenthDiscriminant/Phase445Domain250.lean'
+      - 'lean/TenthDiscriminant/Phase446Field250Candidate.lean'
+      - 'research/phase446/**'
       - '.github/workflows/phase442-local-transport.yml'
 permissions:
   contents: read
@@ -53,11 +56,14 @@ jobs:
       - name: Exact source and transitive axiom audit
         run: |
           set -o pipefail
-          lake build TenthDiscriminant.Phase444MaskedBudget 2>&1 | tee /tmp/phase442.log
+          lake build TenthDiscriminant.Phase446Field250Candidate 2>&1 | tee /tmp/phase442.log
           grep -q 'AUDIT_OK TenthDiscriminant.RadialJetMajorant.Phase442:' /tmp/phase442.log
           grep -q 'AUDIT_OK TenthDiscriminant.Phase442:' /tmp/phase442.log
           grep -q 'AUDIT_OK TenthDiscriminant.Phase443:' /tmp/phase442.log
           grep -q 'AUDIT_OK TenthDiscriminant.Phase444:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase445:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase446:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Threshold250:' /tmp/phase442.log
       - name: Replay Phase441 and independent Phase442 controls
         run: |
           node ../research/phase441/guard.mjs > /tmp/phase441-guard.json
@@ -71,3 +77,12 @@ jobs:
         run: |
           node ../research/phase443/tangent.mjs > /tmp/phase443.json
           cmp /tmp/phase443.json ../research/phase443/receipt.json
+
+      - name: Replay smaller-domain scalar certificates
+        run: |
+          node ../research/phase445/domain_guard.mjs > /tmp/phase445.json
+          cmp /tmp/phase445.json ../research/phase445/receipt.json
+      - name: Replay crossed source and observation controls (365 x 365)
+        run: |
+          node ../research/phase446/cross_audit.mjs > /tmp/phase446.json
+          cmp /tmp/phase446.json ../research/phase446/receipt.json
