@@ -343,10 +343,13 @@ theorem radial_prefix_lower (i : Nat) (hi : 64 ≤ i) :
   have hz0 : 0 ≤ z := div_nonneg (by linarith) (by linarith)
   have hz1 : z < 1 := (div_lt_one (by linarith : 0 < 1+b)).2 (by linarith)
   have hz : z = (radialNum i : Real)/(radialDen i : Real) := by
-    dsimp [z,b,Phase442.radialBand,radialNum,radialDen]
-    rw [Nat.cast_sub hi]
+    have hbp : 0 < 1+b := by linarith
+    dsimp [z]
+    apply (div_eq_div_iff hbp.ne' hdR.ne').2
+    dsimp [b,Phase442.radialBand,radialNum,radialDen]
+    rw [Nat.cast_mul, Nat.cast_sub hi]
     push_cast
-    field_simp [hiR.ne',hdR.ne'] <;> ring
+    field_simp [hiR.ne'] <;> ring
   have hprefix : oddLogPrefix 4 z =
       (radialPrefixN i : Real)/(radialPrefixD i : Real) := by
     rw [hz]
