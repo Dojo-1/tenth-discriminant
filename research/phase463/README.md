@@ -12,3 +12,9 @@ Phase464.originalSourceValue names the exact integer Gram, S28, rho198 and compa
 
 ## Evidence and gate
 The exact domain instrument was executed in Code Mode before staging: 20 directed rational guard comparisons including the deliberate 197 failure; 365 actual ellipse counts by exact slices, 145927 nonnegative slices, 365 directed area enclosures, interpolation and 58S comparisons, radius ceilings and domain guards. Minimum actual interpolation slack relative to 2R+S28 was 6062390; minimum actual capacity slack was 7433387. All 365 old aspect-25 inventories differ from S28. These are bounded deterministic controls and rational checks, not a proof of the universal count lemma or an evaluation of the production Gram. The instrument and exact receipt will be retained in this research fiber. No standalone Lean check yet. All new theorem targets H. Source inspection found and corrected two scripting pattern mismatches before any repository update. The 181 domain remains a geometry result only. No independent human review or claim about Siegel-zero exclusion.
+
+## Reproduction
+The same BigInt body was rerun successfully in Code Mode before committing the following artifacts. Standalone Node replay remains outstanding.
+
+    node research/phase463/domain.mjs > /tmp/phase463.json
+    cmp /tmp/phase463.json research/phase463/receipt.json
