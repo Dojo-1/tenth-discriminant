@@ -1,0 +1,137 @@
+{
+  "rows": [
+    {
+      "p": 2,
+      "logFloor": 693147,
+      "horizontalFloor": 6188808,
+      "columnFloor": 5788664,
+      "residualFloor": 0,
+      "small35Floor": 0
+    },
+    {
+      "p": 3,
+      "logFloor": 1098612,
+      "horizontalFloor": 4359565,
+      "columnFloor": 3143924,
+      "residualFloor": 0,
+      "small35Floor": 37834807
+    },
+    {
+      "p": 5,
+      "logFloor": 1609437,
+      "horizontalFloor": 2299187,
+      "columnFloor": 1386979,
+      "residualFloor": 0,
+      "small35Floor": 54058404
+    },
+    {
+      "p": 7,
+      "logFloor": 1945910,
+      "horizontalFloor": 1418291,
+      "columnFloor": 798738,
+      "residualFloor": 156367668,
+      "small35Floor": 0
+    },
+    {
+      "p": 11,
+      "logFloor": 2397895,
+      "horizontalFloor": 707748,
+      "columnFloor": 375809,
+      "residualFloor": 41395497,
+      "small35Floor": 0
+    },
+    {
+      "p": 13,
+      "logFloor": 2564949,
+      "horizontalFloor": 542029,
+      "columnFloor": 283445,
+      "residualFloor": 21778414,
+      "small35Floor": 0
+    },
+    {
+      "p": 17,
+      "logFloor": 2833213,
+      "horizontalFloor": 350110,
+      "columnFloor": 179550,
+      "residualFloor": 5547696,
+      "small35Floor": 0
+    },
+    {
+      "p": 19,
+      "logFloor": 2944438,
+      "horizontalFloor": 291282,
+      "columnFloor": 148397,
+      "residualFloor": 2527924,
+      "small35Floor": 0
+    },
+    {
+      "p": 23,
+      "logFloor": 3135494,
+      "horizontalFloor": 211669,
+      "columnFloor": 106794,
+      "residualFloor": 314878,
+      "small35Floor": 0
+    },
+    {
+      "p": 29,
+      "logFloor": 3367295,
+      "horizontalFloor": 142979,
+      "columnFloor": 71451,
+      "residualFloor": 0,
+      "small35Floor": 0
+    },
+    {
+      "p": 31,
+      "logFloor": 3433987,
+      "horizontalFloor": 127601,
+      "columnFloor": 63615,
+      "residualFloor": 0,
+      "small35Floor": 0
+    },
+    {
+      "p": 37,
+      "logFloor": 3610917,
+      "horizontalFloor": 94182,
+      "columnFloor": 46689,
+      "residualFloor": 0,
+      "small35Floor": 0
+    },
+    {
+      "p": 41,
+      "logFloor": 3713572,
+      "horizontalFloor": 78878,
+      "columnFloor": 38988,
+      "residualFloor": 0,
+      "small35Floor": 0
+    }
+  ],
+  "totals": {
+    "horizontalFloor": 16812329,
+    "columnFloor": 12433043,
+    "residualFloor": 227932077,
+    "small35Floor": 91893211
+  },
+  "targets": {
+    "horizontalFloor": 16810000,
+    "columnFloor": 12430000,
+    "residualFloor": 227930000,
+    "small35Floor": 91890000
+  },
+  "checks": {
+    "domains": 365,
+    "grid": 133225,
+    "layer_evaluations": 664300,
+    "horizontal": 4745,
+    "residual": 2190,
+    "small35": 730,
+    "column": 132860,
+    "monotone": 128115,
+    "double_count_rejected": 1825,
+    "aggregate": 365,
+    "literal_floor": 1200
+  },
+  "geometryFloor1e12": 24385258085,
+  "coarseMargin": "7580537/7000000000",
+  "coarseMarginFloor1e12": 1082933857,
+  "scope": "Exact bounded source floor checks and conditional scalar separation; no Lean compilation, no field theorem or production Gram evaluation."
+}
