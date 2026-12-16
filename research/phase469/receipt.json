@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-16",
+  "head": "0eb02e25b8884945785d4c459e2e5417f3d56009",
+  "tree": "b1f1269745a9591d99bc8a6a53dd118c34eeb2fc",
+  "run": 49823180750,
+  "job": 153510918569,
+  "conclusion": "success",
+  "toolchain": "leanprover/lean4:v4.19.0",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "started": "2026-12-16T14:43:33Z",
+  "finished": "2026-12-16T15:06:58Z",
+  "audits": [
+    [
+      "Phase460",
+      11,
+      11,
+      0
+    ],
+    [
+      "Phase461",
+      147,
+      134,
+      14
+    ],
+    [
+      "Phase462",
+      56,
+      53,
+      0
+    ],
+    [
+      "Phase463",
+      62,
+      60,
+      2
+    ],
+    [
+      "Phase464",
+      9,
+      8,
+      0
+    ],
+    [
+      "Threshold198",
+      18,
+      18,
+      0
+    ]
+  ],
+  "totals": {
+    "logical": 303,
+    "theorems": 284,
+    "runtime_excluded": 16
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "endpoints": [
+    "TenthDiscriminant.Phase464.thin_original_gram_upper_198",
+    "TenthDiscriminant.Phase464.original_source_corrected_lower_198",
+    "TenthDiscriminant.Threshold198.totallyComplex_degree_two_classNumber_one_discriminant_bound_198",
+    "TenthDiscriminant.Threshold198.field_discriminant_abs_le_163_via_198"
+  ],
+  "source_blobs": {
+    "Phase460": "6f0ded037e4f23ee629a6786d99530977aa2d438",
+    "Phase461": "549b4be51140e300d8c8713170f9b28075623a47",
+    "Phase462": "d3d2fc821b4d626898f673407ef0f9e0c775ff1e",
+    "Phase463": "ea5074c82b890aa0dd475a7dcd503e08c33f6082",
+    "Phase464": "3c3641a68f6fc923d5a3e248ff47c08f5e3cc676",
+    "Phase458": "b397748311809e53075a30f1a5c7270aabd081e8"
+  },
+  "replays": "All workflow preflight and receipt comparisons successful.",
+  "scope": "Focused endpoint build and transitive axiom audits; not a whole-root build or independent human review."
+}
