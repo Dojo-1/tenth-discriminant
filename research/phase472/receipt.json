@@ -1,0 +1,53 @@
+{
+  "checks": {
+    "cells": 133225,
+    "negative": 95033,
+    "positive": 38191,
+    "zero": 1,
+    "upper": 133225,
+    "positive_region": 12852,
+    "p1": 365,
+    "drop_remainder_rejected": 131010,
+    "normalized_direction": 133225,
+    "literal": 192,
+    "zero_R": 365
+  },
+  "tail": [
+    {
+      "t": 198,
+      "primes": 1220,
+      "whole_residual_directed_log_floor1e18": 24844413334606,
+      "asymptote_directed_log_floor1e18": 24650531681878,
+      "upper": "6100/96059601"
+    },
+    {
+      "t": 200,
+      "primes": 1220,
+      "whole_residual_directed_log_floor1e18": 23865443192557,
+      "asymptote_directed_log_floor1e18": 23679201196534,
+      "upper": "61/1000000"
+    },
+    {
+      "t": 246,
+      "primes": 1220,
+      "whole_residual_directed_log_floor1e18": 10426741128420,
+      "asymptote_directed_log_floor1e18": 10345372130324,
+      "upper": "6100/228886641"
+    },
+    {
+      "t": 4096,
+      "primes": 1220,
+      "whole_residual_directed_log_floor1e18": 135659070,
+      "asymptote_directed_log_floor1e18": 134600399,
+      "upper": "1525/4398046511104"
+    },
+    {
+      "t": 1000000,
+      "primes": 1220,
+      "whole_residual_directed_log_floor1e18": 0,
+      "asymptote_directed_log_floor1e18": 0,
+      "upper": "61/625000000000000000000"
+    }
+  ],
+  "scope": "Bounded exact arithmetic controls; log-weighted lower floors and uniform paper upper, not a new field bound or compiled proof."
+}

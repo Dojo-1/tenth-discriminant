@@ -1,0 +1,72 @@
+name: Phase471-472 normalized sign boundary
+on:
+  push:
+    branches: ['research/phase467-cubic-residual']
+    paths:
+      - 'lean/TenthDiscriminant/Phase471NormalizedSaturation.lean'
+      - 'lean/TenthDiscriminant/Phase472InterceptBoundary.lean'
+      - 'research/phase471/**'
+      - 'research/phase472/**'
+      - '.github/workflows/phase471-472-boundary.yml'
+permissions:
+  contents: read
+concurrency:
+  group: phase472-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  focused-lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Replay normalized residual controls
+        run: |
+          node ../research/phase467/residual.mjs > /tmp/phase467.json
+          cmp /tmp/phase467.json ../research/phase467/receipt.json
+          python ../research/phase470/saturation.py > /tmp/phase470.json
+          cmp /tmp/phase470.json ../research/phase470/receipt.json
+          node ../research/phase471/controls.mjs > /tmp/phase471.json
+          cmp /tmp/phase471.json ../research/phase471/receipt.json
+          python ../research/phase472/sign_boundary.py > /tmp/phase472.json
+          cmp /tmp/phase472.json ../research/phase472/receipt.json
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            ~/.elan
+            ~/.cache/mathlib
+            lean/.lake/packages
+          key: lean-4.19.0-mathlib-c44e0c8-linux-v2
+      - name: Pinned toolchain and dependency cache
+        run: |
+          if [ ! -x "$HOME/.elan/bin/elan" ]; then
+            curl --fail --location --retry 3 https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz -o /tmp/elan.tar.gz
+            mkdir -p /tmp/elan-install
+            tar -xzf /tmp/elan.tar.gz -C /tmp/elan-install
+            /tmp/elan-install/elan-init -y --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          if ! elan which lake >/dev/null 2>&1; then
+            pinned="$(cat lean-toolchain)"
+            elan toolchain uninstall "$pinned" || true
+            elan toolchain install "$pinned"
+          fi
+          git rev-parse HEAD
+          lake update
+          lake exe cache get
+          lean --version
+      - name: Exact source and transitive axiom audit
+        run: |
+          set -o pipefail
+          lake build TenthDiscriminant.Phase472InterceptBoundary 2>&1 | tee /tmp/phase470.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase448:' /tmp/phase470.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase452:' /tmp/phase470.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase467:' /tmp/phase470.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase470:' /tmp/phase470.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase471:' /tmp/phase470.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase472:' /tmp/phase470.log
