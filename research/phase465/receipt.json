@@ -1,0 +1,73 @@
+{
+  "checks": [
+    "row inventory",
+    "radius",
+    "domain aspect and activation",
+    "actual lower count",
+    "actual capacity",
+    "observable",
+    "upper same chart",
+    "lower same chart",
+    "collision same observable",
+    "intrinsic field return",
+    "bounded CRT return",
+    "radial mask",
+    "radial inventory",
+    "long inventory",
+    "square inventory",
+    "source determinant upper",
+    "actual odd residual",
+    "corrected mass",
+    "joint source decomposition",
+    "one lower divisor",
+    "column capacity coefficient",
+    "scalar endpoint"
+  ],
+  "rejected": [
+    {
+      "name": "old row inventory",
+      "contract": "row inventory"
+    },
+    {
+      "name": "old radius",
+      "contract": "radius"
+    },
+    {
+      "name": "wrong upper radius",
+      "contract": "upper same chart"
+    },
+    {
+      "name": "wrong lower row inventory",
+      "contract": "lower same chart"
+    },
+    {
+      "name": "wrong denominator",
+      "contract": "observable"
+    },
+    {
+      "name": "old mask",
+      "contract": "radial mask"
+    },
+    {
+      "name": "old long start",
+      "contract": "long inventory"
+    },
+    {
+      "name": "full valuation credited",
+      "contract": "actual odd residual"
+    },
+    {
+      "name": "old column capacity",
+      "contract": "column capacity coefficient"
+    },
+    {
+      "name": "bypass scalar contradiction",
+      "contract": "collision same observable"
+    },
+    {
+      "name": "weaken narrow lower guard",
+      "contract": "actual lower count"
+    }
+  ],
+  "scope": "Scoped textual source contracts and single-site negative controls; no elaboration, proof, or universal mathematical validation."
+}

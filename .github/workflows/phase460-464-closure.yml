@@ -1,0 +1,104 @@
+name: Phase460-464 aspect-28 closure
+on:
+  push:
+    branches: ['research/phase460-aspect-atlas']
+    paths:
+      - 'lean/TenthDiscriminant/Phase458OutwardCells.lean'
+      - 'lean/TenthDiscriminant/Phase460AspectArithmetic.lean'
+      - 'lean/TenthDiscriminant/Phase461Aspect28Lower.lean'
+      - 'lean/TenthDiscriminant/Phase462Aspect28Geometry.lean'
+      - 'lean/TenthDiscriminant/Phase463Aspect28Domain198.lean'
+      - 'lean/TenthDiscriminant/Phase464Field198Candidate.lean'
+      - 'research/phase460/**'
+      - 'research/phase461/**'
+      - 'research/phase462/**'
+      - 'research/phase463/**'
+      - 'research/phase465/**'
+      - '.github/workflows/phase460-464-closure.yml'
+permissions:
+  contents: read
+concurrency:
+  group: phase464-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  focused-lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Preflight source chart and replay exact instruments
+        run: |
+          node ../research/phase465/preflight.mjs .. > /tmp/phase465.json
+          cmp /tmp/phase465.json ../research/phase465/receipt.json
+          node ../research/phase460/aspect.mjs /tmp/phase460-grid.tsv > /tmp/phase460.json
+          cmp /tmp/phase460.json ../research/phase460/receipt.json
+          cmp /tmp/phase460-grid.tsv ../research/phase460/grid.tsv
+          python ../research/phase461/controls.py > /tmp/phase461.json
+          cmp /tmp/phase461.json ../research/phase461/receipt.json
+          node ../research/phase462/geometry.mjs > /tmp/phase462.json
+          cmp /tmp/phase462.json ../research/phase462/receipt.json
+          node ../research/phase463/domain.mjs > /tmp/phase463.json
+          cmp /tmp/phase463.json ../research/phase463/receipt.json
+          python ../research/phase458/outward_controls.py > /tmp/phase458.json
+          cmp /tmp/phase458.json ../research/phase458/receipt.json
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            ~/.elan
+            ~/.cache/mathlib
+            lean/.lake/packages
+          key: lean-4.19.0-mathlib-c44e0c8-linux-v2
+      - name: Pinned toolchain and dependency cache
+        run: |
+          if [ ! -x "$HOME/.elan/bin/elan" ]; then
+            curl --fail --location --retry 3 https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz -o /tmp/elan.tar.gz
+            mkdir -p /tmp/elan-install
+            tar -xzf /tmp/elan.tar.gz -C /tmp/elan-install
+            /tmp/elan-install/elan-init -y --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          if ! elan which lake >/dev/null 2>&1; then
+            pinned="$(cat lean-toolchain)"
+            elan toolchain uninstall "$pinned" || true
+            elan toolchain install "$pinned"
+          fi
+          git rev-parse HEAD
+          lake update
+          lake exe cache get
+          lean --version
+      - name: Exact source and transitive axiom audit
+        run: |
+          set -o pipefail
+          lake build TenthDiscriminant.Phase457Field200Candidate TenthDiscriminant.Phase464Field198Candidate 2>&1 | tee /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.RadialJetMajorant.Phase442:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase442:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase443:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase444:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase445:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase446:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Threshold250:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase448:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase449Short:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase449:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase450:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase451:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Threshold246:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase452:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase453:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase455:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase456:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase457:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Threshold200:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase458:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase460:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase461:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase462:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase463:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Phase464:' /tmp/phase442.log
+          grep -q 'AUDIT_OK TenthDiscriminant.Threshold198:' /tmp/phase442.log
