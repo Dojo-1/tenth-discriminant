@@ -1,0 +1,46 @@
+{
+  "checks": {
+    "cells": 133225,
+    "saturated": 130575,
+    "full_only": 2650,
+    "overlap": 1842,
+    "literal": 1000,
+    "affine_forward": 130575,
+    "residue_positive": 127877,
+    "missing_residue_rejected": 126160,
+    "backward_extension_rejected": 2574,
+    "backward_extension_holds": 76,
+    "positive_slope": 131400,
+    "zero_radius": 1825,
+    "zero_depth": 120085,
+    "q_zero": 120085
+  },
+  "tail_rows": [
+    {
+      "t": 198,
+      "retained_tail_primes": 1220,
+      "increment_floor1e18": 24258206569804
+    },
+    {
+      "t": 200,
+      "retained_tail_primes": 1220,
+      "increment_floor1e18": 23302335209616
+    },
+    {
+      "t": 246,
+      "retained_tail_primes": 1220,
+      "increment_floor1e18": 10180720193757
+    },
+    {
+      "t": 4096,
+      "retained_tail_primes": 1220,
+      "increment_floor1e18": 132458161
+    },
+    {
+      "t": 1000000,
+      "retained_tail_primes": 1220,
+      "increment_floor1e18": 0
+    }
+  ],
+  "scope": "Finite exact controls on the original valuation and proxy; no uniform positive tail constant, new divisor, field cutoff or Lean verification."
+}
