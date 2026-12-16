@@ -1,0 +1,28 @@
+{
+  "counts": {
+    "cells": 133225,
+    "negative": 95033,
+    "positive": 38191,
+    "zero": 1,
+    "normalizedChecks": 133225,
+    "wrongDirectionRejected": 38191
+  },
+  "examples": {
+    "negative": {
+      "R": "1",
+      "p": "1",
+      "interceptNumerator": "-6"
+    },
+    "positive": {
+      "R": "8",
+      "p": "2",
+      "interceptNumerator": "24"
+    },
+    "zero": {
+      "R": "9",
+      "p": "2",
+      "interceptNumerator": "0"
+    }
+  },
+  "scope": "Exact scaled integer controls; sign classification of normalized saturation, not a field cutoff."
+}

@@ -1,0 +1,25 @@
+{
+  "head": "97d86c735141049337ee1e907ff77bd0d5e399ea",
+  "run": 49851321082,
+  "job": 153611060817,
+  "conclusion": "success",
+  "audits": [
+    [
+      "Phase467",
+      9,
+      9
+    ],
+    [
+      "Phase470",
+      13,
+      12
+    ]
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "replays": "both passed",
+  "scope": "Focused build, not whole root or independent human review"
+}
