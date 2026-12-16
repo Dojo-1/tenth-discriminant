@@ -84,7 +84,10 @@ theorem volume_outwardCell (D : Nat) (p : Int × Int) :
   have hy : Real.sqrt D*outwardUpper p.2-Real.sqrt D*outwardLower p.2 =
       Real.sqrt D*(1+(if p.2=0 then (1 : Real) else 0)) := by
     rw [← mul_sub,outward_width]
-  rw [outward_width,hy,← ENNReal.ofReal_mul (by split_ifs <;> norm_num)]
+  have hw : 0 ≤ outwardUpper p.1-outwardLower p.1 := by
+    rw [outward_width]
+    split_ifs <;> norm_num
+  rw [← ENNReal.ofReal_mul hw,outward_width,hy]
   congr 1
   unfold outwardWeight
   by_cases hx : p.1=0 <;> by_cases hy0 : p.2=0 <;>
@@ -186,8 +189,10 @@ theorem outward_area_lower (D rho : Nat) (hD : 0 < D) :
     simp only [ENNReal.coe_toReal,NNReal.coe_real_pi]
     ring
   rw [hdisk] at hreal
-  simp_rw [volume_outwardCell,ENNReal.toReal_ofReal (by positivity :
-    0 ≤ (_ : Real)*Real.sqrt D)] at hreal
+  have hpoint (p : Int × Int) : (volume (outwardCell D p)).toReal =
+      (outwardWeight p : Real)*Real.sqrt D := by
+    rw [volume_outwardCell,ENNReal.toReal_ofReal (by positivity)]
+  simp_rw [hpoint] at hreal
   rw [← Finset.sum_mul,← Nat.cast_sum] at hreal
   exact hreal.trans (mul_le_mul_of_nonneg_right
     (by exact_mod_cast weight_sum_upper D rho hD) (Real.sqrt_nonneg _))

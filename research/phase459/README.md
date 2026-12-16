@@ -1,0 +1,19 @@
+# Phase 459 — verified 200^4 and original-radius geometry down to 181
+
+2026-12-16. Live exact-head verification: cbdb980fbcb1f8c08128ac96e5f4b87bb04fd6ce, run 49644917200/job 152901609545 completed SUCCESS. All requested audits and all prior certificate replays passed. New namespaces Phase453 40 logical/39 theorems; Phase455 61/56; Phase456 123/114; Phase457 4/3; Threshold200 18/18. Total 246 logical declarations, 230 theorems, 18 runtime-only auxiliaries excluded in these five namespaces. All four printed endpoint axiom dependencies (upper, lower, actual intrinsic cutoff, CRT return) are exactly propext, Classical.choice, Quot.sound. Thus P for actual field D<200^4=1600000000 and separate D<=163 on the frozen research branch. Not a whole-root audit or independent human review. Main remains at the reviewed 256^4 floor.
+
+## Contract and separated geometry frontier
+
+Keep the original radius256 = ceil(.405*t^3), R=floor(D/4), S=floor(R/25), actual ellipse and ordinary-jet Gram. Test the outward-cell lower count combined with the verified inward-cell upper. At t>=181, A=.405001, exact monotone scalar coefficients give lower 2193035156019802079/4293132484000000000 > .5108 and upper 1953318839986143224331/3756490923500000000000 < .51999. D<=100S+99 and S>=1e7 imply C<=52S; C>=.5108D>2R+S. At 180 the padded sufficient capacity certificate exceeds .52 (floor 520009839527/1e12); this is NOT failure of actual interpolation or actual capacity. No new class-number-one theorem below 200. No scalar extrapolation of the verified arithmetic or geometric savings.
+
+New formal candidate Phase459 uses the actual Phase458 outward coverage lemma, verified-pattern radius and count lemmas, and exact floor dimensions. Re-establish S>=1e7, R>=268e6, 25S<=R<=25.000003S, 1000<=rho<R, 64rho<=15S. The last implies long derivative activation when 79S<=64r. The actual count lower, capacity, original Gram positivity and activation are explicit theorem targets. The next determinant comparison at a smaller domain will need a rebuilt budget with those hypotheses, not just these count facts. No new observable or divisor is introduced.
+
+## Actual independent replay and controls
+
+Phase458 original Python source reconstructed locally and run under Python 3.13.5. Git blob hashes match the frozen remote source b9ade5446679e95af825be29e3e1155328d0a488 and stdout receipt 580b2c33b8f863c2fc1f656986b65162caddd752 byte-for-byte. Source SHA256 6717baa5a4d934a95cfc3257168e3251bfed895429f3c0af0c011f1cfcb1789a, output c4ef23bd2d898b3a89f68a1aa5482d4f0bf63b39c6987ec6c61e7f2204793ed4. Fresh M evidence, not a new proof.
+
+Independent new Python Fraction/isqrt script actually executed locally: five anchors 181,182,190,200,4096 with 73 offsets each; 365 exact domains, 143518 exact slices, 133225 row/block activation controls; 219 cases reject the old start-77 activation. All positive comparisons passed. Minimum actual interpolation slack 5773227, min capacity slack 4896109. These are bounded observations, not proof of universal guards. The 180 matched null rejects only the sufficient padded bound. No production Gram materialization, no statistical independence. Local script/output git blobs f8db02cd9c2e98a64b7965a777142cd76c14a963 / 4acf5b67d5568fd736ef0b05112fbb5845b2e03a.
+
+## Verification gate
+
+Phase458 has two preventive elaboration refinements: explicit nonnegative width before ENNReal.ofReal_mul and explicitly typed cell-volume conversion. Mathematical statements unchanged. One focused capped 30-minute CI builds Phase459 and audits both new namespaces and the verified parent dependencies; replays only the two new Python instruments, since prior receipts were already verified at the frozen parent. Abort on any source proof, axiom or replay failure. H until green. Work mode not used; main untouched; remaining enterprise CI allowance unverified. No independent human review and no assertion about Siegel-zero exclusion.

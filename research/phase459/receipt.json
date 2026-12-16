@@ -1,0 +1,18 @@
+{
+  "threshold": 1073283121,
+  "min_S": 10732831,
+  "lower": "2193035156019802079/4293132484000000000",
+  "upper": "1953318839986143224331/3756490923500000000000",
+  "lower_floor1e12": "510824011183",
+  "upper_floor1e12": "519984975277",
+  "old180_upper_floor1e12": "520009839527",
+  "domains": 365,
+  "actual_slices": 143518,
+  "long_activation_cells": 133225,
+  "old_start77_inactive": 219,
+  "min_actual_interpolation_slack": 5773227,
+  "min_actual_capacity_slack": 4896109,
+  "min_directed_area_margin_floor1e12": "8629518",
+  "max_directed_upper_floor1e12": "519982803844",
+  "scope": "Bounded exact controls; 181 is geometry-domain threshold, not an actual-field bound. At 180 only the sufficient upper capacity certificate fails."
+}
