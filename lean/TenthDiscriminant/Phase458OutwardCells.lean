@@ -159,9 +159,10 @@ theorem weight_sum_upper (D rho : Nat) (hD : 0 < D) :
   have hzc := Finset.card_le_card hz
   rw [Finset.card_singleton] at hzc
   change (∑ p ∈ Q,outwardWeight p) ≤ Q.card+2*rho+2*Y+3
+  have hone : (∑ _p ∈ Q, (1 : Nat)) = Q.card := by
+    simp
   unfold outwardWeight
-  simp only [Finset.sum_add_distrib,Finset.sum_const,nsmul_eq_mul,mul_one,
-    indicator_sum]
+  simp only [Finset.sum_add_distrib,hone,indicator_sum]
   omega
 
 /-- Uniform complementary lower count, with explicit axis debt. No
