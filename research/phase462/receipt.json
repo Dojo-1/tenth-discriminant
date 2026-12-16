@@ -1,0 +1,28 @@
+{
+  "threshold": "1536953616",
+  "S0": "13722800",
+  "R0": "384238404",
+  "radialSum": "1007750212450037",
+  "oldRadialSum": "881789125992839",
+  "longFirst": "3115602970631",
+  "longSecond": "769316509196",
+  "componentFloor1e12": [
+    "20084206616",
+    "3973962842",
+    "327088626",
+    "24385258085"
+  ],
+  "oldMaskTotalFloor1e12": "21874885520",
+  "certificateSlack": "35690679338565841484979795602405539/6787770877815190174367504512200100000000",
+  "checks": {
+    "domains": 365,
+    "recipes": 133225,
+    "radialBlocks": 133225,
+    "longBlocks": 133225,
+    "oldMaskMisses": 14965,
+    "oldLongInactive": 219,
+    "wrongBandRejected": 266450,
+    "distinctRecipePairs": 133225
+  },
+  "scope": "Exact bounded dimension/radius/block and rational certificate controls. Not actual Gram evaluation, no Lean verification."
+}
