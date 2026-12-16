@@ -88,10 +88,10 @@ theorem volume_outwardCell (D : Nat) (p : Int × Int) :
     rw [outward_width]
     split_ifs <;> norm_num
   rw [← ENNReal.ofReal_mul hw,outward_width,hy]
-  congr 1
+  apply congrArg ENNReal.ofReal
   unfold outwardWeight
   by_cases hx : p.1=0 <;> by_cases hy0 : p.2=0 <;>
-    simp [hx,hy0] <;> ring
+    norm_num [hx,hy0] <;> ring
 
 /-- Cover the original disk, not a smaller disk with a half-diagonal
 radius debt. The axis enlargement is accounted for in the area sum. -/
@@ -155,7 +155,7 @@ theorem weight_sum_upper (D rho : Nat) (hD : 0 < D) :
   have hxc := Finset.card_le_card hx
   rw [verticalAxisBox_card] at hxc
   have hyc := Finset.card_le_card hy
-  rw [Finset.card_product,Finset.card_singleton,mul_one,integer_axis_interval_card] at hyc
+  rw [Finset.product_eq_sprod,Finset.card_product,Finset.card_singleton,mul_one,integer_axis_interval_card] at hyc
   have hzc := Finset.card_le_card hz
   rw [Finset.card_singleton] at hzc
   change (∑ p ∈ Q,outwardWeight p) ≤ Q.card+2*rho+2*Y+3
