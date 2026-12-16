@@ -408,7 +408,7 @@ theorem count_lower_198 (D : Nat) (hD : (198 : Nat)^4 ≤ D) :
   have hD0 : 0 < D := by omega
   have hrlo : (4041/10000 : Real)*t^3 ≤ (rho : Real) := by
     change (4041/10000 : Real)*fourthRoot D^3 ≤ (radius198 D : Real)
-    unfselected radius198
+    unfold radius198
     exact Nat.le_ceil _
   have hrhi : (rho : Real) ≤ (404101/1000000 : Real)*t^3 :=
     radius_upper_198 D hD

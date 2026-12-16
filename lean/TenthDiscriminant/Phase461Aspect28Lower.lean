@@ -458,9 +458,9 @@ theorem residual_point_lower (R S p : Nat) (hS : 1000000 ≤ S)
         comparisonScale R S := by
   have h := Phase460.residual_point_lower R S p 28 (28000004/1000000)
     hS (by decide) (by norm_num) h25 hK hp hpk
-  norm_num at h
   unfold residualCoeff
-  linarith only [h]
+  norm_num at h ⊢
+  exact h
 
 def residualLogFloor (p : Nat) : Real :=
   match p with
