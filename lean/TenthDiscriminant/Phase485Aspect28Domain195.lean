@@ -452,7 +452,7 @@ theorem strip_card (v : ℝ) (i : ℕ) :
     2*(v*chord v i)-1 ≤ ((strip v i).card : ℝ) := by
   simp only [strip, card_product, card_singleton, mul_one, Int.card_Icc]
   have h := Int.lt_floor_add_one (v*chord v i)
-  have h' := Int.le_toNat (⌊v*chord v i⌋ + 1 - -⌊v*chord v i⌋)
+  have h' : ⌊v*chord v i⌋ + 1 - -⌊v*chord v i⌋ ≤ ((⌊v*chord v i⌋ + 1 - -⌊v*chord v i⌋).toNat : ℤ) := by omega
   have hh := (Int.cast_le (R := ℝ)).mpr h'
   push_cast at hh
   linarith
