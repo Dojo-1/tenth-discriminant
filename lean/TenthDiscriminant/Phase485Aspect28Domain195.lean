@@ -186,10 +186,10 @@ theorem log_over_R_sharp_195 (D : Nat) (hD : 1444000000 ≤ D) :
 
 
 theorem stronger_dimensions_195 (D : Nat) (hD : 1444000000 ≤ D) :
-    12909907 ≤ S28 D ∧ 361000000 ≤ R D ∧
+    12892857 ≤ S28 D ∧ 361000000 ≤ R D ∧
     28*S28 D ≤ R D ∧ (R D : Real) ≤ (28000004/1000000 : Real)*S28 D ∧
     1000 ≤ radius195 D ∧ 64*radius195 D ≤ 15*S28 D := by
-  have hs : 12909907 ≤ S28 D := by unfold S28 R envelopeR; omega
+  have hs : 12892857 ≤ S28 D := by unfold S28 R envelopeR; omega
   have hr : 361000000 ≤ R D := by unfold R envelopeR; omega
   have h25 : 28*S28 D ≤ R D := by unfold S28; omega
   have hf : R D ≤ 28*S28 D+27 := by unfold S28; omega
@@ -479,7 +479,7 @@ theorem count_lower_195 (D : Nat) (hD : 1444000000 ≤ D) (hmax : D < 196^4) :
   have hr : (40257/100000 : ℝ)*t^3 ≤ radius195 D := by
     unfold radius195
     change (40257/100000 : ℝ)*fourthRoot D^3 ≤ _
-    convert Nat.le_ceil ((40257/100000 : ℝ)*fourthRoot D^3) using 1 <;> ring
+    exact Nat.le_ceil ((40257/100000 : ℝ)*fourthRoot D^3)
   have hr2 := pow_le_pow_left₀ (show 0 ≤ (40257/100000 : ℝ)*t^3 by
     have : 0 ≤ t := by linarith
     positivity) hr 2
@@ -539,7 +539,7 @@ theorem count_capacity_195 (D : Nat) (hD : 1444000000 ≤ D) (hmax : D < 196^4) 
   have hfloor : D ≤ 112*S28 D+111 := by unfold S28 R envelopeR; omega
   have hf : (D : Real) ≤ 112*(S28 D : Real)+111 := by exact_mod_cast hfloor
   have hS0 := (stronger_dimensions_195 D hD).1
-  have hS : (12909907 : Real) ≤ S28 D := by exact_mod_cast hS0
+  have hS : (12892857 : Real) ≤ S28 D := by exact_mod_cast hS0
   have hlt : (2 : Real)*(R D : Real)+(S28 D : Real) < (C : Real) := by
     dsimp [C]
     linarith only [hlo,hr,hs,hDp]
