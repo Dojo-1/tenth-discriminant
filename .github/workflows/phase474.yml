@@ -1,0 +1,61 @@
+name: Phase474 matched tail
+on:
+  push:
+    branches: ['research/phase467-cubic-residual']
+    paths:
+      - 'lean/TenthDiscriminant/Phase474MatchedTail.lean'
+      - 'research/phase474/**'
+      - '.github/workflows/phase474.yml'
+permissions:
+  contents: read
+concurrency:
+  group: phase474-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  focused-lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Replay matched tail
+        run: |
+          node ../research/phase474/controls.mjs > /tmp/phase474.json
+          cmp /tmp/phase474.json ../research/phase474/receipt.json
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            ~/.elan
+            ~/.cache/mathlib
+            lean/.lake/packages
+          key: lean-4.19.0-mathlib-c44e0c8-linux-v2
+      - name: Pinned toolchain and dependency cache
+        run: |
+          if [ ! -x "$HOME/.elan/bin/elan" ]; then
+            curl --fail --location --retry 3 https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz -o /tmp/elan.tar.gz
+            mkdir -p /tmp/elan-install
+            tar -xzf /tmp/elan.tar.gz -C /tmp/elan-install
+            /tmp/elan-install/elan-init -y --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          if ! elan which lake >/dev/null 2>&1; then
+            pinned="$(cat lean-toolchain)"
+            elan toolchain uninstall "$pinned" || true
+            elan toolchain install "$pinned"
+          fi
+          git rev-parse HEAD
+          lake update
+          lake exe cache get
+          lean --version
+      - name: Exact source and transitive axiom audit
+        run: |
+          set -o pipefail
+          lake build TenthDiscriminant.Phase474MatchedTail 2>&1 | tee /tmp/phase474.log
+          for thm in matched_gap matched_bounds; do
+            grep -F "Phase474.$thm' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/phase474.log
+          done
