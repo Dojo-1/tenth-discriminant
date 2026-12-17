@@ -26,6 +26,8 @@ jobs:
         run: |
           python ../research/phase475/check.py > /tmp/phase476.json
           cmp /tmp/phase476.json ../research/phase475/receipt.json
+          python ../research/phase476/gain.py > /tmp/gain.json
+          cmp /tmp/gain.json ../research/phase476/receipt.json
       - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: |
@@ -56,6 +58,6 @@ jobs:
         run: |
           set -o pipefail
           lake build TenthDiscriminant.Phase476PrimeTail 2>&1 | tee /tmp/phase476.log
-          for thm in prime_tail determinant_mass; do
+          for thm in prime_tail determinant_mass budget_gain; do
             grep -F "Phase476.$thm' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/phase476.log
           done

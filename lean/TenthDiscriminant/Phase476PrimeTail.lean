@@ -118,7 +118,40 @@ theorem determinant_mass (R S : ℕ) (hr : 2 ≤ R) (hs : 1 ≤ S) (hrs : R ≤ 
     enderPrimeMassLower R S 10000 (41/171325) ≤ exactOddPrimeMass R S :=
   enderPrimeMassLower_le_exact_of_tail R S 10000 _ hr hs (by decide) hrs (prime_tail R)
 
+/-- The comparison is with the unclipped old tail. The new one may be clipped. -/
+theorem gain (R S : ℕ) (hs : 10000 ≤ S) (hr : 28*S ≤ R) (hu : R ≤ 10000*S)
+    (I : ℝ) (hi : 1021/1000000 ≤ I) :
+    2 * (smallOddValuationMass R S 10000 + enderTailLower R S 10000 I) +
+      8075/1000000 * (R : ℝ)^2 * S ≤ exactOddPrimeMass R S := by
+  have hs' : (10000 : ℝ) ≤ S := by exact_mod_cast hs
+  have hr' : (28 : ℝ) * S ≤ R := by exact_mod_cast hr
+  have hd : (0 : ℝ) ≤ 1021/1000000 - 41/171325 := by norm_num
+  have hl : (9999/10000 : ℝ)*R ≤ (R : ℝ)-1 := by linarith
+  have hk : (10332/1000 : ℝ)*S ≤ (S : ℝ)+((R : ℝ)-2)/3 := by linarith
+  have hprod := mul_le_mul hl hk (by positivity) (by linarith)
+  have hc := mul_le_mul (mul_le_mul_of_nonneg_left hprod (Nat.cast_nonneg R : (0 : ℝ) ≤ R))
+    (sub_le_sub_right hi (41/171325)) hd
+    (mul_nonneg (Nat.cast_nonneg R) (mul_nonneg (by linarith) (by linarith)))
+  have hb : (8075/1000000 : ℝ) * (R : ℝ)^2 * S ≤
+      (R : ℝ) * ((9999/10000 * R) * (10332/1000 * S)) * (1021/1000000 - 41/171325) := by
+    have hn : (0 : ℝ) ≤ (R : ℝ)^2 * S := by positivity
+    linarith only [hn]
+  have htail : 2 * enderTailLower R S 10000 I + 8075/1000000 * (R : ℝ)^2 * S ≤
+      2 * enderTailLower R S 10000 (41/171325) := by
+    unfold enderTailLower triangularMass squareMass
+    linarith only [hb.trans hc]
+  have hm := determinant_mass R S (by omega) (by omega) hu
+  unfold enderPrimeMassLower at hm
+  linarith only [htail, hm, le_max_left (enderTailLower R S 10000 (41/171325)) (0 : ℝ)]
+
+theorem budget_gain (R S : ℕ) (hs : 10000 ≤ S) (hr : 28*S ≤ R) (hu : R ≤ 10000*S) :
+    2 * (smallOddValuationMass R S 10000 + enderTailLower R S 10000
+      ((9210440367148 / 1000000000000 : ℝ) / 10000 + 99995001 / 1000000000000)) +
+      8075/1000000 * (R : ℝ)^2 * S ≤ exactOddPrimeMass R S :=
+  gain R S hs hr hu _ (by norm_num)
+
 end
 end TenthDiscriminant.Phase476
 #print axioms TenthDiscriminant.Phase476.prime_tail
 #print axioms TenthDiscriminant.Phase476.determinant_mass
+#print axioms TenthDiscriminant.Phase476.budget_gain
