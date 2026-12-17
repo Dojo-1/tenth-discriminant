@@ -60,6 +60,4 @@ jobs:
           for ns in Phase460 Phase479 Phase480 Phase481 Phase482 Threshold196; do
             grep -F "AUDIT_OK TenthDiscriminant.$ns:" /tmp/run.log
           done
-          for thm in totallyComplex_degree_two_classNumber_one_discriminant_bound_196 field_discriminant_abs_le_163_via_196; do
-            grep -F "Threshold196.$thm' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/run.log
-          done
+          python3 ../research/phase482/audit.py /tmp/run.log
