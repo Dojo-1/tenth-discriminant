@@ -40,12 +40,13 @@ theorem intercept_pos_large (R p : Nat) (hp : 2 ≤ p) (hR : 5*p ≤ R) :
   let a : Real := p
   let r : Real := R
   let e : Real := (R%p : Nat)
-  have ha2 : 2 ≤ a := by exact_mod_cast hp
+  have ha2 : 2 ≤ a := by dsimp [a, r, e] ; exact_mod_cast hp
   have ha : 0 < a := by linarith
-  have hr5 : 5*a ≤ r := by exact_mod_cast hR
+  have hr5 : 5*a ≤ r := by dsimp [a, r, e] ; exact_mod_cast hR
   have hr : 0 < r := by linarith
   have he0 : 0 ≤ e := by dsimp [e]; positivity
   have hea : e ≤ a := by
+    dsimp [e, a]
     exact_mod_cast (Nat.le_of_lt (Nat.mod_lt R (show 0 < p by omega)))
   have hprod0 : 0 ≤ e*(a-e) := mul_nonneg he0 (sub_nonneg.mpr hea)
   have hprod : 4*(e*(a-e)) ≤ a^2 := by
@@ -68,14 +69,16 @@ theorem intercept_pos_large (R p : Nat) (hp : 2 ≤ p) (hR : 5*p ≤ R) :
     3*(a-1)*r^2-(4*a^2+3*a-1+6*e*(a-e))*r+2*e*(a-e)*(2*e-a) at hpoly
   have hpos : 0 < 6*a^2*Phase471.intercept R p := by
     nlinarith only [hpoly,hbig,hc,hsize,ha3]
-  by_contra hn
-  have hn' := mul_nonpos_of_nonneg_of_nonpos
-    (show 0 ≤ 6*a^2 by positivity) (le_of_not_gt hn)
-  linarith only [hpos,hn']
+  by_cases hb : 0 < Phase471.intercept R p
+  · exact hb
+  · have hn := mul_nonpos_of_nonneg_of_nonpos
+      (show 0 ≤ 6*a^2 by positivity) (le_of_not_gt hb)
+    exact False.elim ((not_lt_of_ge hn) hpos)
 
 theorem intercept_one (R : Nat) :
     Phase471.intercept R 1 = -(R : Real) := by
   have h := intercept_polynomial R 1 (by decide)
+  simp only [Nat.mod_one, Nat.cast_zero] at h
   norm_num at h
   linarith only [h]
 
@@ -88,12 +91,12 @@ theorem intercept_upper (R p : Nat) (hp : 0 < p) :
   let a : Real := p
   let r : Real := R
   let e : Real := (R%p : Nat)
-  have ha : 0 < a := by exact_mod_cast hp
-  have ha1 : 1 ≤ a := by exact_mod_cast (show 1 ≤ p by omega)
+  have ha : 0 < a := by dsimp [a, r, e] ; exact_mod_cast hp
+  have ha1 : 1 ≤ a := by dsimp [a, r, e] ; exact_mod_cast (show 1 ≤ p by omega)
   have hr : 0 ≤ r := by dsimp [r]; positivity
   have he0 : 0 ≤ e := by dsimp [e]; positivity
-  have hea : e ≤ a := by exact_mod_cast (Nat.le_of_lt (Nat.mod_lt R hp))
-  have her : e ≤ r := by exact_mod_cast Nat.mod_le R p
+  have hea : e ≤ a := by dsimp [a, r, e] ; exact_mod_cast (Nat.le_of_lt (Nat.mod_lt R hp))
+  have her : e ≤ r := by dsimp [a, r, e] ; exact_mod_cast Nat.mod_le R p
   have hprod : 0 ≤ e*(a-e) := mul_nonneg he0 (sub_nonneg.mpr hea)
   have hepart : 2*e*(a-e)*(2*e-a)-6*e*(a-e)*r ≤ 0 := by
     have h := mul_nonpos_of_nonneg_of_nonpos hprod
@@ -121,14 +124,15 @@ theorem normalized_tail_upper (R S p : Nat)
   let r : Real := R
   let s : Real := S
   let e : Real := (R%p : Nat)
-  have ha29 : 29 ≤ a := by exact_mod_cast hp
+  have ha29 : 29 ≤ a := by dsimp [a, r, e, s] ; exact_mod_cast hp
   have ha : 0 < a := by linarith
-  have har : a ≤ r := by exact_mod_cast hpR
+  have har : a ≤ r := by dsimp [a, r, e, s] ; exact_mod_cast hpR
   have hr : 0 < r := ha.trans_le har
-  have hs : 0 < s := by exact_mod_cast hS
-  have hRS' : r ≤ 29*s := by exact_mod_cast hRS
+  have hs : 0 < s := by dsimp [a, r, e, s] ; exact_mod_cast hS
+  have hRS' : r ≤ 29*s := by dsimp [a, r, e, s] ; exact_mod_cast hRS
   have he0 : 0 ≤ e := by dsimp [e]; positivity
   have hea : e ≤ a := by
+    dsimp [e, a]
     exact_mod_cast (Nat.le_of_lt (Nat.mod_lt R (show 0 < p by omega)))
   have hprod : 4*(e*(a-e)) ≤ a^2 := by
     nlinarith only [sq_nonneg (a-2*e)]
