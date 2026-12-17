@@ -201,7 +201,7 @@ theorem finite_column_scalar :
 
 
 theorem uniform_column_floor (R S C p : Nat)
-    (hR : 361475156 ≤ R) (hS0 : 0 < S) (hC : 0 < C)
+    (hR : 361000000 ≤ R) (hS0 : 0 < S) (hC : 0 < C)
     (hCS : C ≤ 58*S) (hp : 0 < p) :
     columnFloor p ≤
       (2*selectionCost (R*S) C p : Nat)/comparisonScale R S := by
@@ -214,7 +214,7 @@ theorem uniform_column_floor (R S C p : Nat)
     linarith
   have hdebt : (5 : Real)/R ≤ 14/1000000000 := by
     apply (div_le_iff₀ hRr).2
-    have hh : (361475156 : Real) ≤ R := by exact_mod_cast hR
+    have hh : (361000000 : Real) ≤ R := by exact_mod_cast hR
     linarith
   have hnonneg : 0 ≤ reciprocalLayers p := by
     unfold reciprocalLayers
@@ -227,7 +227,7 @@ theorem uniform_column_floor (R S C p : Nat)
 
 
 theorem normalized_extraMass_lower (R S C : Nat)
-    (hR : 361475156 ≤ R) (hS0 : 0 < S) (hC : 0 < C)
+    (hR : 361000000 ≤ R) (hS0 : 0 < S) (hC : 0 < C)
     (hCS : C ≤ 58*S) :
     (1243/100000 : Real) ≤ extraMass R S C/comparisonScale R S := by
   have hR0 : 0 < R := by omega
@@ -309,28 +309,28 @@ theorem joint_log_split (R S : Nat) (hR : 42 ≤ R) :
 
 
 def horizontalCoeff (p : Nat) : Real :=
-  1/((28000004/1000000 : Real)*(p : Real)^2)-2/361475156
+  1/((28000004/1000000 : Real)*(p : Real)^2)-2/361000000
 
 def horizontalNum (p : Nat) : Nat :=
   match p with
-  | 2 => 6188804
-  | 3 => 4359561
-  | 5 => 2299183
-  | 7 => 1418287
-  | 11 => 707744
-  | 13 => 542025
-  | 17 => 350106
-  | 19 => 291278
-  | 23 => 211665
-  | 29 => 142975
-  | 31 => 127597
-  | 37 => 94178
-  | 41 => 78874
+  | 2 => 6188803
+  | 3 => 4359560
+  | 5 => 2299182
+  | 7 => 1418286
+  | 11 => 707743
+  | 13 => 542024
+  | 17 => 350105
+  | 19 => 291277
+  | 23 => 211664
+  | 29 => 142974
+  | 31 => 127596
+  | 37 => 94177
+  | 41 => 78873
   | _ => 0
 
 
 private theorem horizontal_num_sum :
-    (∑ p ∈ selectedPrimes,horizontalNum p) = 16812277 := by decide +kernel
+    (∑ p ∈ selectedPrimes,horizontalNum p) = 16812264 := by decide +kernel
 
 private theorem horizontal_log_lower (p : Nat) (hp : p ∈ selectedPrimes) :
     primeLogFloor p ≤ Real.log (p : Real) := by
@@ -360,7 +360,7 @@ private theorem horizontal_point_constants (p : Nat) (hp : p ∈ selectedPrimes)
 
 
 theorem horizontal_coeff_le_source (R S p : Nat) (hR : 0 < R) (hS : 0 < S)
-    (hRbig : 361475156 ≤ R)
+    (hRbig : 361000000 ≤ R)
     (hK : (R : Real) ≤ (28000004/1000000 : Real)*S) (hp : 0 < p) :
     horizontalCoeff p ≤ ((2*R*floorMass (p*p) S : Nat) : Real)/comparisonScale R S := by
   let F := floorMass (p*p) S
@@ -369,7 +369,7 @@ theorem horizontal_coeff_le_source (R S p : Nat) (hR : 0 < R) (hS : 0 < S)
   have hs : (0 : Real) < S := by exact_mod_cast hS
   have hpR : (0 : Real) < p := by exact_mod_cast hp
   have hk : 0 < K := by dsimp [K]; norm_num
-  have hr0 : (361475156 : Real) ≤ R := by exact_mod_cast hRbig
+  have hr0 : (361000000 : Real) ≤ R := by exact_mod_cast hRbig
   have hm := floorMass_lower (p*p) S (Nat.mul_pos hp hp)
   have hweak : S*S ≤ 2*(p*p)*F+2*(p*p)*S := by
     apply hm.trans
@@ -408,16 +408,16 @@ theorem horizontal_coeff_le_source (R S p : Nat) (hR : 0 < R) (hS : 0 < S)
       _ ≤ ((S : Real)/(R : Real))/(p : Real)^2 :=
         div_le_div_of_nonneg_right hratio (sq_nonneg _)
       _ = _ := by field_simp [hpR.ne',hr.ne'] <;> ring <;> simp
-  have hdebt : (2 : Real)/(R : Real) ≤ 2/361475156 := by
+  have hdebt : (2 : Real)/(R : Real) ≤ 2/361000000 := by
     apply (div_le_div_iff₀ hr (by norm_num)).2
     linarith only [hr0]
-  change 1/(K*(p : Real)^2)-2/361475156 ≤
+  change 1/(K*(p : Real)^2)-2/361000000 ≤
       ((2*R*F : Nat) : Real)/comparisonScale R S
   linarith only [hnorm,hrec,hdebt]
 
 
 theorem normalized_horizontal_lower (R S : Nat) (hR : 0 < R) (hS : 0 < S)
-    (hRbig : 361475156 ≤ R)
+    (hRbig : 361000000 ≤ R)
     (hK : (R : Real) ≤ (28000004/1000000 : Real)*S) :
     (1681/100000 : Real) ≤ horizontalMass R S/comparisonScale R S := by
   have hsum : (∑ p ∈ selectedPrimes,(horizontalNum p : Real)/1000000000) ≤
@@ -590,7 +590,7 @@ theorem original_source_lower (D rho R S : Nat)
     [Fact ((D : Int)%4=3)] (hsq : Squarefree D)
     (hc : NumberField.classNumber (QuadraticField (((D : Int)+1)/4))=1)
     (hD : 0 < D) (hRcut : (R : Int) < ((D : Int)+1)/4)
-    (hRbig : 361475156 ≤ R) (hSbig : 1000000 ≤ S)
+    (hRbig : 361000000 ≤ R) (hSbig : 1000000 ≤ S)
     (h28 : 28*S ≤ R) (hK : (R : Real) ≤ (28000004/1000000 : Real)*S)
     (hlog : 2 ≤ Real.log R)
     (hC : 0 < (ellipsePairs D rho).card)
@@ -637,6 +637,13 @@ This is NOT a source-domain lemma. All source envelopes must be proved
 at the same R,S,rho before the field theorem can be obtained. -/
 theorem scalar_collision_195 (u x : Real) (hu : 210919/10000 ≤ u)
     (hupper : x ≤ (89/112 : Real)*u-10471/10000-2438/100000)
+    (hlower : (999997/1000000 : Real)*u-5933/1000+
+      9189/100000+22793/100000+693147/4000000+
+      1681/100000+1243/100000+8075/1000000 ≤ x) : False := by
+  linarith only [hu,hupper,hlower]
+
+theorem scalar_collision_38000 (u x : Real) (hu : 210906/10000 ≤ u)
+    (hupper : x ≤ (89/112 : Real)*u-104722/100000-2438/100000)
     (hlower : (999997/1000000 : Real)*u-5933/1000+
       9189/100000+22793/100000+693147/4000000+
       1681/100000+1243/100000+8075/1000000 ≤ x) : False := by
