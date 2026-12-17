@@ -1,0 +1,30 @@
+[
+  {
+    "k": 195,
+    "lower_nano": -3369032,
+    "upper_nano": -3369031,
+    "R": 361475156,
+    "old_R_guard": false
+  },
+  {
+    "k": 196,
+    "lower_nano": 832596,
+    "upper_nano": 832597,
+    "R": 368947264,
+    "old_R_guard": false
+  },
+  {
+    "k": 197,
+    "lower_nano": 5012843,
+    "upper_nano": 5012844,
+    "R": 376534620,
+    "old_R_guard": false
+  },
+  {
+    "k": 198,
+    "lower_nano": 9171923,
+    "upper_nano": 9171924,
+    "R": 384238404,
+    "old_R_guard": true
+  }
+]
