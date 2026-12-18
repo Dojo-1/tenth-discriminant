@@ -294,8 +294,8 @@ open scoped BigOperators Classical
 set_option autoImplicit false
 noncomputable section
 
-theorem odd_large_classNumber_ne_one_37628
-    (D : Nat) (hD : 1415866384 ≤ D)
+theorem odd_large_classNumber_ne_one_37620
+    (D : Nat) (hD : 1415264400 ≤ D)
     [Fact ((D : Int)%4=3)] (hsq : Squarefree D) :
     NumberField.classNumber
       (QuadraticField (((D : Int)+1)/4)) ≠ 1 := by
@@ -304,33 +304,33 @@ theorem odd_large_classNumber_ne_one_37628
   intro hc
   have hupper := Phase490.thin_original_gram_upper_195 D (by omega) hmax
   have hlower := Phase490.original_source_corrected_lower_195 D (by omega) hmax hsq hc
-  exact Phase483.scalar_collision_37628 (Real.log D) (Phase490.originalSourceValue D)
+  exact Phase483.scalar_collision_37620 (Real.log D) (Phase490.originalSourceValue D)
     (Phase490.log_floor_from_195 D (by omega)) hupper hlower
 
 /-- Preserve the original odd/even maximal-order chart split. -/
-theorem imaginaryQuadratic_large_classNumber_ne_one_37628
+theorem imaginaryQuadratic_large_classNumber_ne_one_37620
     (d : Nat) [Fact (0 < d)] (hsq : Squarefree d)
-    (hd : 1415866384 ≤ d) :
+    (hd : 1415264400 ≤ d) :
     NumberField.classNumber (ImaginaryQuadraticField d) ≠ 1 := by
   rcases squarefree_mod_four_cases d hsq with ho | he
   · letI : Fact ((d : Int)%4=3) := ⟨ho⟩
     intro hc
     have hh := classNumber_one_of_field_equiv _ _
       (quadraticChartEquiv d) hc
-    exact odd_large_classNumber_ne_one_37628 d hd hsq hh
+    exact odd_large_classNumber_ne_one_37620 d hd hsq hh
   · letI : Fact ((d : Int)%4=1 ∨ (d : Int)%4=2) := ⟨he⟩
     exact even_classNumber_ne_one d hsq (by omega)
 
 /-- Bound on the ACTUAL absolute field discriminant, not on a
 source-parameter or determinant substituted for that field invariant. -/
-theorem imaginaryQuadratic_classNumber_one_discriminant_bound_37628
+theorem imaginaryQuadratic_classNumber_one_discriminant_bound_37620
     (d : Nat) [Fact (0 < d)] (hsq : Squarefree d)
     (hc : NumberField.classNumber (ImaginaryQuadraticField d)=1) :
     (NumberField.discr (ImaginaryQuadraticField d)).natAbs <
-      1415866384 := by
-  have hrad : d < 1415866384 := by
+      1415264400 := by
+  have hrad : d < 1415264400 := by
     by_contra h
-    exact imaginaryQuadratic_large_classNumber_ne_one_37628 d hsq
+    exact imaginaryQuadratic_large_classNumber_ne_one_37620 d hsq
       (by omega) hc
   rw [imaginaryQuadratic_discr_natAbs d hsq]
   rcases squarefree_mod_four_cases d hsq with ho | he
@@ -344,12 +344,12 @@ theorem imaginaryQuadratic_classNumber_one_discriminant_bound_37628
 /-- Research-target actual-field statement; depends solely on the source
 comparison and the existing maximal-order equivalence transport,
 not on the classification of nine Heegner discriminants. -/
-theorem totallyComplex_degree_two_classNumber_one_discriminant_bound_37628
+theorem totallyComplex_degree_two_classNumber_one_discriminant_bound_37620
     (K : Type*) [Field K] [NumberField K]
     [NumberField.IsTotallyComplex K]
     (hdegree : Module.finrank Rat K = 2)
     (hc : NumberField.classNumber K = 1) :
-    (NumberField.discr K).natAbs < 1415866384 := by
+    (NumberField.discr K).natAbs < 1415264400 := by
   obtain ⟨d,hd,hsq,a,ha⟩ :=
     exists_squarefree_root_of_totallyComplex_degree_two K hdegree
   letI : Fact (0<d) := ⟨hd⟩
@@ -357,8 +357,37 @@ theorem totallyComplex_degree_two_classNumber_one_discriminant_bound_37628
   have hcan := classNumber_one_of_field_equiv K
     (ImaginaryQuadraticField d) e.symm hc
   rw [NumberField.discr_eq_discr_of_algEquiv K e.symm]
-  exact imaginaryQuadratic_classNumber_one_discriminant_bound_37628
+  exact imaginaryQuadratic_classNumber_one_discriminant_bound_37620
     d hsq hcan
+
+theorem odd_large_classNumber_ne_one_37628
+    (D : Nat) (hD : 1415866384 ≤ D)
+    [Fact ((D : Int)%4=3)] (hsq : Squarefree D) :
+    NumberField.classNumber
+      (QuadraticField (((D : Int)+1)/4)) ≠ 1 := by
+  exact odd_large_classNumber_ne_one_37620 D (by omega) hsq
+
+theorem imaginaryQuadratic_large_classNumber_ne_one_37628
+    (d : Nat) [Fact (0 < d)] (hsq : Squarefree d)
+    (hd : 1415866384 ≤ d) :
+    NumberField.classNumber (ImaginaryQuadraticField d) ≠ 1 := by
+  exact imaginaryQuadratic_large_classNumber_ne_one_37620 d hsq (by omega)
+
+theorem imaginaryQuadratic_classNumber_one_discriminant_bound_37628
+    (d : Nat) [Fact (0 < d)] (hsq : Squarefree d)
+    (hc : NumberField.classNumber (ImaginaryQuadraticField d)=1) :
+    (NumberField.discr (ImaginaryQuadraticField d)).natAbs <
+      1415866384 := by
+  exact lt_trans (imaginaryQuadratic_classNumber_one_discriminant_bound_37620 d hsq hc) (by norm_num)
+
+theorem totallyComplex_degree_two_classNumber_one_discriminant_bound_37628
+    (K : Type*) [Field K] [NumberField K]
+    [NumberField.IsTotallyComplex K]
+    (hdegree : Module.finrank Rat K = 2)
+    (hc : NumberField.classNumber K = 1) :
+    (NumberField.discr K).natAbs < 1415866384 := by
+  exact lt_trans (totallyComplex_degree_two_classNumber_one_discriminant_bound_37620 K hdegree hc) (by norm_num)
+
 
 theorem odd_large_classNumber_ne_one_194
     (D : Nat) (hD : (194 : Nat)^4 ≤ D)
@@ -508,6 +537,7 @@ theorem totallyComplex_degree_two_classNumber_one_discriminant_bound_37744
 end
 end TenthDiscriminant.Threshold195
 
+#print axioms TenthDiscriminant.Threshold195.totallyComplex_degree_two_classNumber_one_discriminant_bound_37620
 #print axioms TenthDiscriminant.Threshold195.totallyComplex_degree_two_classNumber_one_discriminant_bound_37628
 #print axioms TenthDiscriminant.Threshold195.totallyComplex_degree_two_classNumber_one_discriminant_bound_194
 #print axioms TenthDiscriminant.Threshold195.totallyComplex_degree_two_classNumber_one_discriminant_bound_37692
