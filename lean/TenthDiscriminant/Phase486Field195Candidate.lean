@@ -287,6 +287,7 @@ end TenthDiscriminant.Threshold195
 
 
 
+#print axioms TenthDiscriminant.Phase476.prime_tail_489
 #print axioms TenthDiscriminant.Phase476.block_shifted
 #print axioms TenthDiscriminant.Phase486.thin_original_gram_upper_195
 #print axioms TenthDiscriminant.Phase486.original_source_corrected_lower_195
