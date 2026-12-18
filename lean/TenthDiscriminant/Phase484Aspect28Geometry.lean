@@ -350,8 +350,6 @@ theorem normalized_penalty_lower (rho R S : Nat) (hS : 12684704 ≤ S)
 
 
 
-/-- Ordinary derivative envelope on every row; no short-sector
-optimization is needed and the radius guard is not used here. -/
 /-- On short rows, jets of order greater than r vanish. This band
 is disjoint from the long-row factorial correction (rho + S ≤ r). -/
 def shortBand (rho S r : ℕ) : Prop := S/2 ≤ r ∧ r < S ∧ 2*rho ≤ r
