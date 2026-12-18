@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 def columnFloor (p : Nat) : Real :=
-  reciprocalLayers p/58-15/1000000000
+  (2/115)*reciprocalLayers p-15/1000000000
 
 private theorem log_lower_2 : (693147/1000000 : Real) ≤ Real.log 2 := by
   have hc : checkPositiveLogBounds 8 2 1 (693147/1000000) (693148/1000000) = true := by
@@ -146,19 +146,19 @@ private theorem selected_prime_bounds (p : Nat) (hp : p ∈ selectedPrimes) :
 at each prime before the final aggregate. -/
 private def primeMassNumerator (p : Nat) : Nat :=
   match p with
-  | 2 => 5788659
-  | 3 => 3143919
-  | 5 => 1386974
-  | 7 => 798733
-  | 11 => 375804
-  | 13 => 283440
-  | 17 => 179545
-  | 19 => 148392
-  | 23 => 106789
-  | 29 => 71446
-  | 31 => 63610
-  | 37 => 46684
-  | 41 => 38983
+  | 2 => 5838995
+  | 3 => 3171257
+  | 5 => 1399034
+  | 7 => 805678
+  | 11 => 379071
+  | 13 => 285904
+  | 17 => 181106
+  | 19 => 149682
+  | 23 => 107717
+  | 29 => 72067
+  | 31 => 64163
+  | 37 => 47089
+  | 41 => 39321
   | _ => 0
 
 private def primeMassFloor (p : Nat) : Real :=
@@ -166,12 +166,12 @@ private def primeMassFloor (p : Nat) : Real :=
 
 -- Kernel-computable finite natural sum, separated from real normalization.
 private theorem primeMassNumerator_sum :
-    (∑ p ∈ selectedPrimes, primeMassNumerator p) = 12432978 := by decide
+    (∑ p ∈ selectedPrimes, primeMassNumerator p) = 12541084 := by decide
 
 private theorem finite_mass_floor :
-    (1243/100000 : Real) ≤ ∑ p ∈ selectedPrimes, primeMassFloor p := by
+    (1254/100000 : Real) ≤ ∑ p ∈ selectedPrimes, primeMassFloor p := by
   calc
-    _ ≤ (12432978 : Real)/1000000000 := by norm_num
+    _ ≤ (12541084 : Real)/1000000000 := by norm_num
     _ = _ := by
       simp only [primeMassFloor, ← Finset.sum_div, ← Nat.cast_sum,
         primeMassNumerator_sum, Nat.cast_ofNat]
@@ -184,7 +184,7 @@ private theorem primeMassFloor_le (p : Nat) (hp : p ∈ selectedPrimes) :
     finiteLayers,primeLogFloor]
 
 theorem finite_column_scalar :
-    (1243/100000 : Real) ≤
+    (1254/100000 : Real) ≤
       ∑ p ∈ selectedPrimes, (columnFloor p*Real.log (p : Real)) := by
   have h : (∑ p ∈ selectedPrimes, (columnFloor p*primeLogFloor p)) ≤
       ∑ p ∈ selectedPrimes, (columnFloor p*Real.log (p : Real)) := by
@@ -201,20 +201,20 @@ theorem finite_column_scalar :
 
 
 theorem uniform_column_floor (R S C p : Nat)
-    (hR : 355888225 ≤ R) (hS0 : 0 < S) (hC : 0 < C)
-    (hCS : C ≤ 58*S) (hp : 0 < p) :
+    (hR : 355511025 ≤ R) (hS0 : 0 < S) (hC : 0 < C)
+    (hCS : 2*C ≤ 115*S) (hp : 0 < p) :
     columnFloor p ≤
       (2*selectionCost (R*S) C p : Nat)/comparisonScale R S := by
   have hR0 : 0 < R := by omega
   have hCr : (0 : Real) < C := by exact_mod_cast hC
   have hRr : (0 : Real) < R := by exact_mod_cast hR0
-  have hratio : (1/58 : Real) ≤ (S : Real)/C := by
+  have hratio : (2/115 : Real) ≤ (S : Real)/C := by
     apply (le_div_iff₀ hCr).2
-    have hh : (C : Real) ≤ 58*(S : Real) := by exact_mod_cast hCS
+    have hh : 2*(C : Real) ≤ 115*(S : Real) := by exact_mod_cast hCS
     linarith
   have hdebt : (5 : Real)/R ≤ 15/1000000000 := by
     apply (div_le_iff₀ hRr).2
-    have hh : (355888225 : Real) ≤ R := by exact_mod_cast hR
+    have hh : (355511025 : Real) ≤ R := by exact_mod_cast hR
     linarith
   have hnonneg : 0 ≤ reciprocalLayers p := by
     unfold reciprocalLayers
@@ -227,9 +227,9 @@ theorem uniform_column_floor (R S C p : Nat)
 
 
 theorem normalized_extraMass_lower (R S C : Nat)
-    (hR : 355888225 ≤ R) (hS0 : 0 < S) (hC : 0 < C)
-    (hCS : C ≤ 58*S) :
-    (1243/100000 : Real) ≤ extraMass R S C/comparisonScale R S := by
+    (hR : 355511025 ≤ R) (hS0 : 0 < S) (hC : 0 < C)
+    (hCS : 2*C ≤ 115*S) :
+    (1254/100000 : Real) ≤ extraMass R S C/comparisonScale R S := by
   have hR0 : 0 < R := by omega
   have hscale := comparisonScale_pos R S hR0 hS0
   have hsub : selectedOddSet ⊆ oddPrimesBelow R :=
@@ -269,7 +269,7 @@ theorem normalized_extraMass_lower (R S C : Nat)
     · apply Finset.sum_congr rfl
       intro p hp
       ring
-  change (1243/100000 : Real) ≤ extraMass R S C / comparisonScale R S
+  change (1254/100000 : Real) ≤ extraMass R S C / comparisonScale R S
   rw [he]
   linarith only [hb,ho,hsum]
 
@@ -309,28 +309,28 @@ theorem joint_log_split (R S : Nat) (hR : 42 ≤ R) :
 
 
 def horizontalCoeff (p : Nat) : Real :=
-  1/((28000004/1000000 : Real)*(p : Real)^2)-2/355888225
+  1/((28000004/1000000 : Real)*(p : Real)^2)-2/355511025
 
 def horizontalNum (p : Nat) : Nat :=
   match p with
-  | 2 => 6188799
-  | 3 => 4359556
-  | 5 => 2299178
-  | 7 => 1418282
-  | 11 => 707739
-  | 13 => 542020
-  | 17 => 350101
-  | 19 => 291273
-  | 23 => 211660
-  | 29 => 142970
-  | 31 => 127592
-  | 37 => 94173
-  | 41 => 78869
+  | 2 => 6188798
+  | 3 => 4359555
+  | 5 => 2299177
+  | 7 => 1418281
+  | 11 => 707738
+  | 13 => 542019
+  | 17 => 350100
+  | 19 => 291272
+  | 23 => 211659
+  | 29 => 142969
+  | 31 => 127591
+  | 37 => 94172
+  | 41 => 78868
   | _ => 0
 
 
 private theorem horizontal_num_sum :
-    (∑ p ∈ selectedPrimes,horizontalNum p) = 16812212 := by decide +kernel
+    (∑ p ∈ selectedPrimes,horizontalNum p) = 16812199 := by decide +kernel
 
 private theorem horizontal_log_lower (p : Nat) (hp : p ∈ selectedPrimes) :
     primeLogFloor p ≤ Real.log (p : Real) := by
@@ -360,7 +360,7 @@ private theorem horizontal_point_constants (p : Nat) (hp : p ∈ selectedPrimes)
 
 
 theorem horizontal_coeff_le_source (R S p : Nat) (hR : 0 < R) (hS : 0 < S)
-    (hRbig : 355888225 ≤ R)
+    (hRbig : 355511025 ≤ R)
     (hK : (R : Real) ≤ (28000004/1000000 : Real)*S) (hp : 0 < p) :
     horizontalCoeff p ≤ ((2*R*floorMass (p*p) S : Nat) : Real)/comparisonScale R S := by
   let F := floorMass (p*p) S
@@ -369,7 +369,7 @@ theorem horizontal_coeff_le_source (R S p : Nat) (hR : 0 < R) (hS : 0 < S)
   have hs : (0 : Real) < S := by exact_mod_cast hS
   have hpR : (0 : Real) < p := by exact_mod_cast hp
   have hk : 0 < K := by dsimp [K]; norm_num
-  have hr0 : (355888225 : Real) ≤ R := by exact_mod_cast hRbig
+  have hr0 : (355511025 : Real) ≤ R := by exact_mod_cast hRbig
   have hm := floorMass_lower (p*p) S (Nat.mul_pos hp hp)
   have hweak : S*S ≤ 2*(p*p)*F+2*(p*p)*S := by
     apply hm.trans
@@ -408,16 +408,16 @@ theorem horizontal_coeff_le_source (R S p : Nat) (hR : 0 < R) (hS : 0 < S)
       _ ≤ ((S : Real)/(R : Real))/(p : Real)^2 :=
         div_le_div_of_nonneg_right hratio (sq_nonneg _)
       _ = _ := by field_simp [hpR.ne',hr.ne'] <;> ring <;> simp
-  have hdebt : (2 : Real)/(R : Real) ≤ 2/355888225 := by
+  have hdebt : (2 : Real)/(R : Real) ≤ 2/355511025 := by
     apply (div_le_div_iff₀ hr (by norm_num)).2
     linarith only [hr0]
-  change 1/(K*(p : Real)^2)-2/355888225 ≤
+  change 1/(K*(p : Real)^2)-2/355511025 ≤
       ((2*R*F : Nat) : Real)/comparisonScale R S
   linarith only [hnorm,hrec,hdebt]
 
 
 theorem normalized_horizontal_lower (R S : Nat) (hR : 0 < R) (hS : 0 < S)
-    (hRbig : 355888225 ≤ R)
+    (hRbig : 355511025 ≤ R)
     (hK : (R : Real) ≤ (28000004/1000000 : Real)*S) :
     (1681/100000 : Real) ≤ horizontalMass R S/comparisonScale R S := by
   have hsum : (∑ p ∈ selectedPrimes,(horizontalNum p : Real)/1000000000) ≤
@@ -590,17 +590,17 @@ theorem original_source_lower (D rho R S : Nat)
     [Fact ((D : Int)%4=3)] (hsq : Squarefree D)
     (hc : NumberField.classNumber (QuadraticField (((D : Int)+1)/4))=1)
     (hD : 0 < D) (hRcut : (R : Int) < ((D : Int)+1)/4)
-    (hRbig : 355888225 ≤ R) (hSbig : 1000000 ≤ S)
+    (hRbig : 355511025 ≤ R) (hSbig : 10000000 ≤ S)
     (h28 : 28*S ≤ R) (hK : (R : Real) ≤ (28000004/1000000 : Real)*S)
     (hlog : 2 ≤ Real.log R)
     (hC : 0 < (ellipsePairs D rho).card)
     (hcap : R*S ≤ (ellipsePairs D rho).card*S)
-    (hCS : (ellipsePairs D rho).card ≤ 58*S)
+    (hCS : 2*(ellipsePairs D rho).card ≤ 115*S)
     (hdet : 0 < (integerRectangularTraceGram (ellipsePairs D rho) D S R S).det) :
-    (999997/1000000 : Real)*Real.log R-
-      (329107/100000+(134281/3000000)*(28000004/1000000))+
+    (9999999/10000000 : Real)*Real.log R-
+      (329102/100000+(134281/3000000)*(28000004/1000000))+
       9189/100000+22793/100000+Real.log 2/4+
-      1681/100000+1243/100000+8370/1000000 ≤
+      1681/100000+1254/100000+8370/1000000 ≤
       Real.log ((integerRectangularTraceGram (ellipsePairs D rho) D S R S).det : Real)/
         comparisonScale R S := by
   have hR : 0 < R := by omega
@@ -621,10 +621,10 @@ theorem original_source_lower (D rho R S : Nat)
   have hscale := comparisonScale_pos R S hR hS
   have hscaled := div_le_div_of_nonneg_right hmass hscale.le
   simp only [add_div, mul_div_cancel_right₀ _ hscale.ne'] at hscaled
-  have hraw := Phase460.rawPrimeMassLower_precise R S (28000004/1000000)
+  have hraw := Phase460.rawPrimeMassLower_large R S (28000004/1000000)
     (by omega) (by omega) (by norm_num) hK hlog
-  have h35 := recovered35_normalized_gain R S hSbig h28 hK
-  have hres := normalized_ramp_residual R S hSbig h28 hK
+  have h35 := recovered35_normalized_gain R S (by omega) h28 hK
+  have hres := normalized_ramp_residual R S (by omega) h28 hK
   have hbin := normalized_binary_quarter R S hR hS
   have hh := normalized_horizontal_lower R S hR hS hRbig hK
   have hcol := normalized_extraMass_lower R S _ hRbig hS hC hCS
@@ -675,6 +675,13 @@ theorem scalar_collision_37730 (u x : Real) (hu : 210764/10000 ≤ u)
     (hlower : (999997/1000000 : Real)*u-593066/100000+
       9189/100000+22793/100000+693147/4000000+
       1681/100000+1243/100000+8370/1000000 ≤ x) : False := by
+  linarith only [hu,hupper,hlower]
+
+theorem scalar_collision_37710 (u x : Real) (hu : 210753/10000 ≤ u)
+    (hupper : x ≤ (89/112 : Real)*u-104748/100000-2438/100000)
+    (hlower : (9999999/10000000 : Real)*u-593061/100000+
+      9189/100000+22793/100000+693147/4000000+
+      1681/100000+1254/100000+8370/1000000 ≤ x) : False := by
   linarith only [hu,hupper,hlower]
 
 end

@@ -196,6 +196,91 @@ theorem rawPrimeMassLower_precise (R S : Nat) (K : Real)
 
 
 
+/-- Use the available row dimension before rounding the logarithmic coefficient. -/
+theorem factorialLower_large (R : Nat) (hR : 100000000 ≤ R)
+    (hlog : 2 ≤ Real.log R) :
+    (R : Real)^2/2*((99999999/100000000 : Real)^2*Real.log R-1500004/1000000) ≤
+      factorialLower R := by
+  have hr : (100000000 : Real) ≤ R := by exact_mod_cast hR
+  have hlogp := log_predecessor_lower R (by linarith)
+  have hpred : (99999999/100000000 : Real)*R ≤ (R : Real)-1 := by linarith
+  have hsq : ((99999999/100000000 : Real)*R)^2 ≤ ((R : Real)-1)^2 := by
+    apply pow_le_pow_left₀ (by positivity) hpred
+  have hp : 0 ≤ Real.log R-2/1000000 := by linarith
+  have hm := mul_le_mul_of_nonneg_right hsq hp
+  have hl := mul_le_mul_of_nonneg_left hlogp (sq_nonneg ((R : Real)-1))
+  have hnorm : ((R : Real)-1)^2 ≤ (R : Real)^2 := by nlinarith
+  unfold factorialLower
+  rw [Nat.cast_sub (by omega : 1 ≤ R)]
+  simp only [Nat.cast_one]
+  nlinarith [sq_nonneg (R : Real)]
+
+theorem rawPrimeMassLower_large (R S : Nat) (K : Real)
+    (hR : 355000000 ≤ R) (hS : 10000000 ≤ S) (_hK : 0 ≤ K)
+    (hRS : (R : Real) ≤ K*S) (hlog : 2 ≤ Real.log R) :
+    (9999999/10000000 : Real)*Real.log R-(329102/100000+(134281/3000000)*K) ≤
+      rawPrimeMassLower R S FirstEnderInterval.tailBudget/comparisonScale R S := by
+  have hr : (355000000 : Real) ≤ R := by exact_mod_cast hR
+  have hs : (10000000 : Real) ≤ S := by exact_mod_cast hS
+  have hr0 : (0 : Real) ≤ R := Nat.cast_nonneg _
+  have hs0 : (0 : Real) ≤ S := Nat.cast_nonneg _
+  have ha : (19999999/20000000 : Real)*S ≤ (S : Real)-1/2 := by linarith
+  have hahi : (S : Real)-1/2 ≤ S := by linarith
+  have ha0 : 0 ≤ (S : Real)-1/2 := by linarith
+  have hf := factorialLower_large R (by omega) hlog
+  have hbase : 0 ≤ (R : Real)^2/2*
+      ((99999999/100000000 : Real)^2*Real.log R-1500004/1000000) := by
+    apply mul_nonneg (by positivity)
+    linarith
+  have hfa := mul_le_mul_of_nonneg_left hf (show 0 ≤ 2*((S : Real)-1/2) by linarith)
+  have hscale := mul_le_mul_of_nonneg_right ha hbase
+  have hmain : comparisonScale R S*
+      ((9999999/10000000 : Real)*Real.log R-150001/100000) ≤
+      2*((S : Real)-1/2)*factorialLower R := by
+    have hsl := mul_nonneg (show 0 ≤ Real.log R by linarith)
+      (show 0 ≤ (R : Real)^2*S by positivity)
+    unfold comparisonScale
+    nlinarith only [hfa, hscale, hsl]
+  have hv0 := triangularMass_nonneg R
+  have hv : triangularMass R ≤ (R : Real)^2/2 := by
+    unfold triangularMass
+    nlinarith
+  have hw : squareMass R ≤ (R : Real)^3/3 := by
+    unfold squareMass
+    nlinarith [sq_nonneg ((R : Real)-1)]
+  obtain ⟨hk0, _, _, he, hc0, _⟩ := fixed_constants_coarse
+  have hk : factorialConstantUpper + FirstEnderInterval.tailBudget -
+      linearConstantLower ≤ 1790954/1000000 := by
+    norm_num [factorialConstantUpper, FirstEnderInterval.tailBudget, linearConstantLower]
+  have hc : squareConstantUpper + FirstEnderInterval.tailBudget ≤ 134281/1000000 := by
+    norm_num [squareConstantUpper, FirstEnderInterval.tailBudget]
+  have hvprod := mul_le_mul hahi hv hv0 hs0
+  have hloss := mul_le_mul hvprod hk hk0 (by positivity : 0 ≤ (S : Real)*((R : Real)^2/2))
+  have hlinear := mul_le_mul_of_nonneg_left he
+    (by positivity : 0 ≤ 2*((S : Real)-1/2)*R)
+  have hlin : 2*((S : Real)-1/2)*R*errorConstantUpper ≤
+      comparisonScale R S*(56/1000000) := by
+    have hsr := mul_nonneg hs0 hr0
+    have hh := mul_le_mul_of_nonneg_left hahi (by positivity : (0 : Real) ≤ 19800*R)
+    have hrr := mul_le_mul_of_nonneg_left (show (19800 : Real) ≤ (R : Real)*(56/1000000) by linarith) hsr
+    unfold comparisonScale
+    nlinarith only [hlinear, hh, hrr]
+  have hwprod := mul_le_mul hw hc hc0 (by positivity : (0 : Real) ≤ (R : Real)^3/3)
+  have hdim := mul_le_mul_of_nonneg_right hRS (sq_nonneg (R : Real))
+  have hquad : squareMass R*(squareConstantUpper+FirstEnderInterval.tailBudget) ≤
+      comparisonScale R S*((134281/3000000)*K) := by
+    unfold comparisonScale
+    nlinarith only [hwprod, hdim]
+  apply (le_div_iff₀ (comparisonScale_pos R S (by omega) (by omega))).2
+  unfold rawPrimeMassLower
+  unfold comparisonScale at hmain hlin hquad ⊢
+  nlinarith only [hmain, hloss, hlin, hquad,
+    mul_nonneg (sq_nonneg (R : Real)) hs0]
+
+
+
+
+
 theorem rawPrimeMassLower_aspect_ratio_460 (R S : Nat) (K : Real)
     (hR : 198000000 ≤ R) (hS : 500000 ≤ S) (_hK : 0 ≤ K)
     (hRS : (R : Real) ≤ K*S) (hlog : 2 ≤ Real.log R) :
