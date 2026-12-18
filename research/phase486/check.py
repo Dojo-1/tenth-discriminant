@@ -1,28 +1,28 @@
-"""Rational controls for the Phase494 chart. Run without -O."""
+"""Rational controls for the Phase495 chart. Run without -O."""
 from fractions import Fraction as F
 import json
 if not __debug__: raise RuntimeError("Enable assertions")
-t=194  # conservative lower bound for the fourth root
-D=37636**2
-assert t**4 == D < 195**4
+t=F(1939,10)  # conservative lower bound for the fourth root
+D=37628**2
+assert t**4 <= D < 195**4
 R=D//4
 S=R//28
 a=F(40249,100000)
 b=F(402491,1000000)
-assert (D,R,S)==(1416468496,354117124,12647040)
+assert (D,R,S)==(1415866384,353966596,12641664)
 assert (b-a)*t**3>=1
 assert F(15*t,112)-64*b>=F(1,5)
-assert b/F(48499,1000)<=F(8302,10**6)
-assert F(8303,14)<=594
+assert b/F(48474,1000)<=F(8307,10**6)
+assert F(8308,14)<=594
 assert F(5,R)<=F(15,10**9)
 err=2*b*(F(1,t)+F(1,t**3))+F(3,t**4)
 from math import isqrt
 ends=[]
-for v in [37636,38025]:
+for v in [37628,38025]:
     w=sum(isqrt(40249**2*v-10000000000*y*y) for y in range(-78,79))
     ends.append(w)
     assert 2*F(w,100000)-F(508929,10**6)*v>F(157,v)
-assert ends==[957752718,967770661]
+assert ends==[957528396,967770661]
 # The local chart must not be extrapolated to 196^4.
 far=sum(isqrt(40249**2*38416-10000000000*y*y) for y in range(-78,79))
 assert 2*F(far,100000)<F(57,112)*38416
@@ -39,13 +39,13 @@ A,B,C,E=1-F(1,S),1-F(2,S),2-F(3,S),1-F(64,S)
 M,N,O=[F(i,10**12) for i in (1007750212450037,3115602970631,769316509196)]
 saving=(A*(F(1,64)-F(1,S))*M+A*B*E*N+A*B*C*E*O/6)/F(28000004,10**6)**2
 assert saving>=F(2438,100000)
-# The injected rows r=S-1-i, 0<=i<S//2, all lie below rho+S.
-m=S//2
-assert 2*15*S<=64*(S-m)
-credit=F(152,100)*S*m-F(62,100)*m*(m-1)/2
-assert credit>=F(86,100000)*R**2
-assert (F(152,100)-F(62,400))*F(499,1000)>=F(86,100000)*F(28000004,1000000)**2
-assert F(138,100)*(S-1-(S-1))+2*(S-1)-F(30,64)*S-F(2,1000)*S>=F(152,100)*S
+# The injected rows r=S-1-i, 0<=i<5*S//8, all lie below rho+S.
+m=5*S//8
+assert 8*15*S<=5*64*(S-m)
+credit=F(152,100)*S*m-F(112,100)*m*(m-1)/2
+assert credit>=F(92,100000)*R**2
+assert (F(152,100)-F(112*5,1600))*F(624,1000)>=F(92,100000)*F(28000004,1000000)**2
+assert F(88,100)*(S-1-(S-1))+2*(S-1)-F(30,64)*S-F(2,1000)*S>=F(152,100)*S
 def log_bounds(x):
     z=(x-1)/(x+1)
     lo=2*sum(z**(2*j+1)/(2*j+1) for j in range(24))
@@ -53,7 +53,7 @@ def log_bounds(x):
 l,u=log_bounds(1/b)
 assert F(91008,100000)<l<u<F(91010,100000)
 l,u=[30*x+y for x,y in zip(log_bounds(F(2)),log_bounds(F(D,2**30)))]
-assert F(210714,10000)<l<u<F(210716,10000)
+assert F(210710,10000)<l<u<F(210712,10000)
 tail=F(9210440367148,10**16)+F(99995001,10**12)
 assert F(8646130782816-6856198325360,10**12)+tail <= F(1790954,10**6)
 assert F(133259338177,10**12)+tail <= F(134281,10**6)
@@ -64,9 +64,9 @@ assert max(slots)==42
 cap=F(21078,10**8)
 assert F(42,210)*F(41,4*9726)<=cap
 assert F(9999,10000)*F(10332,1000)*(F(1021,10**6)-cap)>=F(8370,10**6)
-margin=(F(9999999,10**7)-F(89,112))*F(210714,10000)-F(593061,100000)+F(9189+22793+1681+1254+2524,100000)+F(693147,4000000)+F(8370,10**6)+F(104742,100000)
+margin=(F(9999999,10**7)-F(89,112))*F(210710,10000)-F(593061,100000)+F(9189+22793+1681+1254+2530,100000)+F(693147,4000000)+F(8370,10**6)+F(104742,100000)
 assert margin>0
 assert F(91008,100000)+F(386232,2800000)-F(597,10**6)>=F(104742,100000)
 assert margin-F(65,100000)<0
-assert sum(isqrt(40246**2*37636-10000000000*y*y) for y in range(-78,79))*2 < F(57,112)*37636*100000
+assert sum(isqrt(40246**2*37628-10000000000*y*y) for y in range(-78,79))*2 < F(57,112)*37628*100000
 print(json.dumps(dict(slots=slots,ends=ends,D=D,R=R,S=S,count_lower=str(low),count_upper=str(high),saving=str(saving),scalar_margin=str(margin)),indent=2))
