@@ -287,6 +287,7 @@ end TenthDiscriminant.Threshold195
 
 
 
+#print axioms TenthDiscriminant.Phase476.block_shifted
 #print axioms TenthDiscriminant.Phase486.thin_original_gram_upper_195
 #print axioms TenthDiscriminant.Phase486.original_source_corrected_lower_195
 #print axioms TenthDiscriminant.Threshold195.totallyComplex_degree_two_classNumber_one_discriminant_bound_37770
