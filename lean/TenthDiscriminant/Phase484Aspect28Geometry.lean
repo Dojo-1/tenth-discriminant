@@ -219,10 +219,10 @@ theorem invSq_sum_lower_462 (rho R S : Nat) (hS : 0 < S)
 
 
 
-theorem cast_floor_uniform_462 (S q : Nat) (hq : 0 < q) (hS : 12892857 ≤ S) :
-    ((1/(q : Real))-1/12892857)*(S : Real) ≤ ((S/q : Nat) : Real) := by
+theorem cast_floor_uniform_462 (S q : Nat) (hq : 0 < q) (hS : 12757500 ≤ S) :
+    ((1/(q : Real))-1/12757500)*(S : Real) ≤ ((S/q : Nat) : Real) := by
   have hqR : (0 : Real) < q := by exact_mod_cast hq
-  have hS0 : (12892857 : Real) ≤ S := by exact_mod_cast hS
+  have hS0 : (12757500 : Real) ≤ S := by exact_mod_cast hS
   have hn : S ≤ q*(S/q)+q := by
     have hdiv := Nat.mod_add_div S q
     have hmod := Nat.mod_lt S hq
@@ -231,14 +231,14 @@ theorem cast_floor_uniform_462 (S q : Nat) (hq : 0 < q) (hS : 12892857 ≤ S) :
   have hd : (S : Real)/(q : Real) ≤ ((S/q : Nat) : Real)+1 := by
     apply (div_le_iff₀ hqR).2
     nlinarith only [hc]
-  have he : ((1/(q : Real))-1/12892857)*(S : Real) =
-      (S : Real)/(q : Real)-(S : Real)/12892857 := by ring
+  have he : ((1/(q : Real))-1/12757500)*(S : Real) =
+      (S : Real)/(q : Real)-(S : Real)/12757500 := by ring
   rw [he]
   linarith only [hd,hS0]
 
 
 
-theorem normalized_penalty_lower (rho R S : Nat) (hS : 12892857 ≤ S)
+theorem normalized_penalty_lower (rho R S : Nat) (hS : 12757500 ≤ S)
     (hR : 28*S ≤ R) (hK : (R : Real) ≤ (28000004/1000000 : Real)*S)
     (hrho : 64*rho ≤ 15*S) :
     (2438/100000 : Real) ≤
@@ -249,15 +249,15 @@ theorem normalized_penalty_lower (rho R S : Nat) (hS : 12892857 ≤ S)
   have hrN : 0 < R := by omega
   have hs : (0 : Real) < S := by exact_mod_cast hsN
   have hr : (0 : Real) < R := by exact_mod_cast hrN
-  have hs0 : (12892857 : Real) ≤ S := by exact_mod_cast hS
-  let A : Real := 1-1/12892857
-  let B : Real := 1-2/12892857
-  let C : Real := 2-3/12892857
-  let E : Real := 1-64/12892857
+  have hs0 : (12757500 : Real) ≤ S := by exact_mod_cast hS
+  let A : Real := 1-1/12757500
+  let B : Real := 1-2/12757500
+  let C : Real := 2-3/12757500
+  let E : Real := 1-64/12757500
   let M0 : Real := 1007750212450037/1000000000000
   let M1 : Real := 3115602970631/1000000000000
   let M2 : Real := 769316509196/1000000000000
-  let c0 : Real := A*(1/64-1/12892857)*M0
+  let c0 : Real := A*(1/64-1/12757500)*M0
   let c1 : Real := A*B*E*M1
   let c2 : Real := A*B*C*E*M2/6
   have ha : A*(S : Real) ≤ (S : Real)-1 := by dsimp [A]; linarith
@@ -269,16 +269,16 @@ theorem normalized_penalty_lower (rho R S : Nat) (hS : 12892857 ≤ S)
     radial_sum_lower_462 R S hsN hR
   have hfirst := inv_sum_lower_462 rho R S hsN hR hrho
   have hsecond := invSq_sum_lower_462 rho R S hsN hR hrho
-  have hradsum : (1/64-1/12892857 : Real)*S*M0 ≤
+  have hradsum : (1/64-1/12757500 : Real)*S*M0 ≤
       ∑ r ∈ Finset.range R,radialLoss S r := by
     apply (mul_le_mul_of_nonneg_right h64 (by dsimp [M0]; norm_num)).trans
     exact hrad
   have h64a : E ≤ ((S/64 : Nat) : Real)*(64/(S : Real)) := by
     have hm := mul_le_mul_of_nonneg_right h64
       (by positivity : 0 ≤ 64/(S : Real))
-    change ((1/64-1/12892857 : Real)*(S : Real))*(64/(S : Real)) ≤
+    change ((1/64-1/12757500 : Real)*(S : Real))*(64/(S : Real)) ≤
       ((S/64 : Nat) : Real)*(64/(S : Real)) at hm
-    have he : ((1/64-1/12892857 : Real)*(S : Real))*(64/(S : Real))=E := by
+    have he : ((1/64-1/12757500 : Real)*(S : Real))*(64/(S : Real))=E := by
       dsimp [E]
       field_simp [hs.ne'] <;> ring
     rw [he] at hm
@@ -297,7 +297,7 @@ theorem normalized_penalty_lower (rho R S : Nat) (hS : 12892857 ≤ S)
   have h0 : c0*(S : Real)^2 ≤ ((S : Real)-1)*
       (∑ r ∈ Finset.range R,radialLoss S r) := by
     have hm := mul_le_mul ha hradsum
-      (mul_nonneg (mul_nonneg (by norm_num : (0 : Real) ≤ 1/64-1/12892857)
+      (mul_nonneg (mul_nonneg (by norm_num : (0 : Real) ≤ 1/64-1/12757500)
         hs.le) (by dsimp [M0]; norm_num))
       (by linarith : 0 ≤ (S : Real)-1)
     convert hm using 1 <;> dsimp [c0] <;> ring
@@ -353,7 +353,7 @@ theorem normalized_penalty_lower (rho R S : Nat) (hS : 12892857 ≤ S)
 /-- Ordinary derivative envelope on every row; no short-sector
 optimization is needed and the radius guard is not used here. -/
 theorem derivative_square_le (rho S r j : Nat) (hrho : 0 < rho)
-    (hS : 12892857 ≤ S) (_hrhoS : 64*rho ≤ 15*S)
+    (hS : 12757500 ≤ S) (_hrhoS : 64*rho ≤ 15*S)
     (hj : j < S) (hjr : j ≤ r) :
     ((r.descFactorial j : Real)/(rho : Real)^j)^2 ≤ Phase434.derivativeFactor rho S r := by
   unfold Phase434.derivativeFactor
@@ -379,7 +379,7 @@ theorem rowSquareBound_pos (rho S r s : Nat) (hrho : 0 < rho)
 same squared jet, so there is no addition of overlapping divisors or
 assumption that separate maxima occur at the same column. -/
 theorem actual_jet_square (rho S r s j : Nat) (hrho : 1000 ≤ rho)
-    (hS : 12892857 ≤ S) (hrhoS : 64*rho ≤ 15*S) (hs : s < S) (hj : j < S)
+    (hS : 12757500 ≤ S) (hrhoS : 64*rho ≤ 15*S) (hs : s < S) (hj : j < S)
     (z : Complex) (hz : ‖z‖ ≤ rho) :
     ‖RadialJetMajorant.jet (rho^2/2 : Nat) r s j z‖^2 ≤
       rowSquareBound rho S r s := by
@@ -404,7 +404,7 @@ theorem actual_jet_square (rho S r s j : Nat) (hrho : 1000 ≤ rho)
     simpa using (rowSquareBound_pos rho S r s hp (by omega)).le
 
 theorem actual_diagonal (Q : Finset (Int × Int)) (D R S rho : Nat)
-    (hrho : 1000 ≤ rho) (hS : 12892857 ≤ S) (hrhoS : 64*rho ≤ 15*S)
+    (hrho : 1000 ≤ rho) (hS : 12757500 ≤ S) (hrhoS : 64*rho ≤ 15*S)
     (hbound : ∀ q ∈ Q, ‖pairEval D q‖ ≤ rho) (i : Fin (R*S)) :
     ((RadialOperator.gram Q D S R S (rho^2/2 : Nat)).map (Int.castRingHom Real)) i i ≤
       2*(Q.card : Real)*S*rowSquareBound rho S (i.val/S) (i.val%S) := by
@@ -427,7 +427,7 @@ theorem actual_diagonal (Q : Finset (Int × Int)) (D R S rho : Nat)
 /-- Full original determinant transport, before replacing the finite
 log sum by uniform integral and rational bounds. -/
 theorem integer_log_upper (Q : Finset (Int × Int)) (D R S rho : Nat) (n : Real)
-    (hD : 0 < D) (hR : 1 ≤ R) (hS : 12892857 ≤ S) (hrho : 1000 ≤ rho)
+    (hD : 0 < D) (hR : 1 ≤ R) (hS : 12757500 ≤ S) (hrho : 1000 ≤ rho)
     (hrhoS : 64*rho ≤ 15*S)
     (hcard : 2*(R-1)+(S-1) < Q.card) (hnpos : 0 < n)
     (hn : (Q.card : Real) ≤ n) (hbound : ∀ q ∈ Q, ‖pairEval D q‖ ≤ rho) :
@@ -483,7 +483,7 @@ theorem row_log_le (rho S r s : Nat) (n : Real)
 /-- Exact row aggregation on the original Gram. Only generic geometric
 guards are required; this theorem does not assume a discriminant bound. -/
 theorem normalized_original_gram_upper (Q : Finset (Int × Int)) (D R S rho : Nat) (n : Real)
-    (hD : 0 < D) (hS : 12892857 ≤ S) (hR : 28*S ≤ R)
+    (hD : 0 < D) (hS : 12757500 ≤ S) (hR : 28*S ≤ R)
     (hK : (R : Real) ≤ (28000004/1000000 : Real)*S)
     (hrho : 1000 ≤ rho) (hrhoS : 64*rho ≤ 15*S) (hrhoR : rho < R)
     (hcard : 2*(R-1)+(S-1) < Q.card) (hnpos : 0 < n)

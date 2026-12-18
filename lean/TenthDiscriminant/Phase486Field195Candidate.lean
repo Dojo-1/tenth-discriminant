@@ -4,7 +4,7 @@ import TenthDiscriminant.Phase484Aspect28Geometry
 import TenthDiscriminant.Phase485Aspect28Domain195
 
 /-! Phase486: compose the independently staged arithmetic and geometry
-on one and the same aspect-28 Gram observable. Phase487 strengthens the same comparison to 38000². -/
+on one and the same aspect-28 Gram observable. Phase488 strengthens the same comparison to 37800². -/
 namespace TenthDiscriminant.Phase486
 open TenthDiscriminant FirstCertificate
 open scoped BigOperators Classical
@@ -19,7 +19,7 @@ def originalSourceValue (D : Nat) : Real :=
     (Phase485.S28 D) (Tuned.R D) (Phase485.S28 D)).det : Real) /
       comparisonScale (Tuned.R D) (Phase485.S28 D)
 
-theorem thin_original_gram_upper_195 (D : Nat) (hD : 1444000000 ≤ D) (hmax : D < 196^4) :
+theorem thin_original_gram_upper_195 (D : Nat) (hD : 1428840000 ≤ D) (hmax : D < 196^4) :
     originalSourceValue D ≤
       (89/112 : Real)*Real.log D-104722/100000-2438/100000 := by
   unfold originalSourceValue
@@ -46,10 +46,10 @@ theorem thin_original_gram_upper_195 (D : Nat) (hD : 1444000000 ≤ D) (hmax : D
   linarith only [hupper,Phase485.normalized_upper_195 D hD]
 
 theorem original_source_corrected_lower_195
-    (D : Nat) (hD : 1444000000 ≤ D) (hmax : D < 196^4)
+    (D : Nat) (hD : 1428840000 ≤ D) (hmax : D < 196^4)
     [Fact ((D : Int)%4=3)] (hsq : Squarefree D)
     (hc : NumberField.classNumber (QuadraticField (((D : Int)+1)/4)) = 1) :
-    (999997/1000000 : Real)*Real.log D-5933/1000+
+    (999997/1000000 : Real)*Real.log D-593066/100000+
       9189/100000+22793/100000+693147/4000000+
       1681/100000+1243/100000+8075/1000000 ≤ originalSourceValue D := by
   unfold originalSourceValue
@@ -77,8 +77,8 @@ open scoped BigOperators Classical
 set_option autoImplicit false
 noncomputable section
 
-theorem odd_large_classNumber_ne_one_38000
-    (D : Nat) (hD : 1444000000 ≤ D)
+theorem odd_large_classNumber_ne_one_37800
+    (D : Nat) (hD : 1428840000 ≤ D)
     [Fact ((D : Int)%4=3)] (hsq : Squarefree D) :
     NumberField.classNumber
       (QuadraticField (((D : Int)+1)/4)) ≠ 1 := by
@@ -87,33 +87,33 @@ theorem odd_large_classNumber_ne_one_38000
   intro hc
   have hupper := Phase486.thin_original_gram_upper_195 D hD hmax
   have hlower := Phase486.original_source_corrected_lower_195 D hD hmax hsq hc
-  exact Phase483.scalar_collision_38000 (Real.log D) (Phase486.originalSourceValue D)
+  exact Phase483.scalar_collision_37800 (Real.log D) (Phase486.originalSourceValue D)
     (Phase485.log_floor_from_195 D hD) hupper hlower
 
 /-- Preserve the original odd/even maximal-order chart split. -/
-theorem imaginaryQuadratic_large_classNumber_ne_one_38000
+theorem imaginaryQuadratic_large_classNumber_ne_one_37800
     (d : Nat) [Fact (0 < d)] (hsq : Squarefree d)
-    (hd : 1444000000 ≤ d) :
+    (hd : 1428840000 ≤ d) :
     NumberField.classNumber (ImaginaryQuadraticField d) ≠ 1 := by
   rcases squarefree_mod_four_cases d hsq with ho | he
   · letI : Fact ((d : Int)%4=3) := ⟨ho⟩
     intro hc
     have hh := classNumber_one_of_field_equiv _ _
       (quadraticChartEquiv d) hc
-    exact odd_large_classNumber_ne_one_38000 d hd hsq hh
+    exact odd_large_classNumber_ne_one_37800 d hd hsq hh
   · letI : Fact ((d : Int)%4=1 ∨ (d : Int)%4=2) := ⟨he⟩
     exact even_classNumber_ne_one d hsq (by omega)
 
 /-- Bound on the ACTUAL absolute field discriminant, not on a
 source-parameter or determinant substituted for that field invariant. -/
-theorem imaginaryQuadratic_classNumber_one_discriminant_bound_38000
+theorem imaginaryQuadratic_classNumber_one_discriminant_bound_37800
     (d : Nat) [Fact (0 < d)] (hsq : Squarefree d)
     (hc : NumberField.classNumber (ImaginaryQuadraticField d)=1) :
     (NumberField.discr (ImaginaryQuadraticField d)).natAbs <
-      1444000000 := by
-  have hrad : d < 1444000000 := by
+      1428840000 := by
+  have hrad : d < 1428840000 := by
     by_contra h
-    exact imaginaryQuadratic_large_classNumber_ne_one_38000 d hsq
+    exact imaginaryQuadratic_large_classNumber_ne_one_37800 d hsq
       (by omega) hc
   rw [imaginaryQuadratic_discr_natAbs d hsq]
   rcases squarefree_mod_four_cases d hsq with ho | he
@@ -127,12 +127,12 @@ theorem imaginaryQuadratic_classNumber_one_discriminant_bound_38000
 /-- Research-target actual-field statement; depends solely on the source
 comparison and the existing maximal-order equivalence transport,
 not on the classification of nine Heegner discriminants. -/
-theorem totallyComplex_degree_two_classNumber_one_discriminant_bound_38000
+theorem totallyComplex_degree_two_classNumber_one_discriminant_bound_37800
     (K : Type*) [Field K] [NumberField K]
     [NumberField.IsTotallyComplex K]
     (hdegree : Module.finrank Rat K = 2)
     (hc : NumberField.classNumber K = 1) :
-    (NumberField.discr K).natAbs < 1444000000 := by
+    (NumberField.discr K).natAbs < 1428840000 := by
   obtain ⟨d,hd,hsq,a,ha⟩ :=
     exists_squarefree_root_of_totallyComplex_degree_two K hdegree
   letI : Fact (0<d) := ⟨hd⟩
@@ -140,28 +140,56 @@ theorem totallyComplex_degree_two_classNumber_one_discriminant_bound_38000
   have hcan := classNumber_one_of_field_equiv K
     (ImaginaryQuadraticField d) e.symm hc
   rw [NumberField.discr_eq_discr_of_algEquiv K e.symm]
-  exact imaginaryQuadratic_classNumber_one_discriminant_bound_38000
+  exact imaginaryQuadratic_classNumber_one_discriminant_bound_37800
     d hsq hcan
+
+theorem odd_large_classNumber_ne_one_38000
+    (D : Nat) (hD : 1444000000 ≤ D)
+    [Fact ((D : Int)%4=3)] (hsq : Squarefree D) :
+    NumberField.classNumber
+      (QuadraticField (((D : Int)+1)/4)) ≠ 1 := by
+  exact odd_large_classNumber_ne_one_37800 D (by omega) hsq
+
+theorem imaginaryQuadratic_large_classNumber_ne_one_38000
+    (d : Nat) [Fact (0 < d)] (hsq : Squarefree d)
+    (hd : 1444000000 ≤ d) :
+    NumberField.classNumber (ImaginaryQuadraticField d) ≠ 1 := by
+  exact imaginaryQuadratic_large_classNumber_ne_one_37800 d hsq (by omega)
+
+theorem imaginaryQuadratic_classNumber_one_discriminant_bound_38000
+    (d : Nat) [Fact (0 < d)] (hsq : Squarefree d)
+    (hc : NumberField.classNumber (ImaginaryQuadraticField d)=1) :
+    (NumberField.discr (ImaginaryQuadraticField d)).natAbs <
+      1444000000 := by
+  exact lt_trans (imaginaryQuadratic_classNumber_one_discriminant_bound_37800 d hsq hc) (by norm_num)
+
+theorem totallyComplex_degree_two_classNumber_one_discriminant_bound_38000
+    (K : Type*) [Field K] [NumberField K]
+    [NumberField.IsTotallyComplex K]
+    (hdegree : Module.finrank Rat K = 2)
+    (hc : NumberField.classNumber K = 1) :
+    (NumberField.discr K).natAbs < 1444000000 := by
+  exact lt_trans (totallyComplex_degree_two_classNumber_one_discriminant_bound_37800 K hdegree hc) (by norm_num)
 
 theorem odd_large_classNumber_ne_one_195
     (D : Nat) (hD : (195 : Nat)^4 ≤ D)
     [Fact ((D : Int)%4=3)] (hsq : Squarefree D) :
     NumberField.classNumber
       (QuadraticField (((D : Int)+1)/4)) ≠ 1 := by
-  exact odd_large_classNumber_ne_one_38000 D (by omega) hsq
+  exact odd_large_classNumber_ne_one_37800 D (by omega) hsq
 
 theorem imaginaryQuadratic_large_classNumber_ne_one_195
     (d : Nat) [Fact (0 < d)] (hsq : Squarefree d)
     (hd : (195 : Nat)^4 ≤ d) :
     NumberField.classNumber (ImaginaryQuadraticField d) ≠ 1 := by
-  exact imaginaryQuadratic_large_classNumber_ne_one_38000 d hsq (by omega)
+  exact imaginaryQuadratic_large_classNumber_ne_one_37800 d hsq (by omega)
 
 theorem imaginaryQuadratic_classNumber_one_discriminant_bound_195
     (d : Nat) [Fact (0 < d)] (hsq : Squarefree d)
     (hc : NumberField.classNumber (ImaginaryQuadraticField d)=1) :
     (NumberField.discr (ImaginaryQuadraticField d)).natAbs <
       (195 : Nat)^4 := by
-  exact lt_trans (imaginaryQuadratic_classNumber_one_discriminant_bound_38000 d hsq hc) (by norm_num)
+  exact lt_trans (imaginaryQuadratic_classNumber_one_discriminant_bound_37800 d hsq hc) (by norm_num)
 
 theorem totallyComplex_degree_two_classNumber_one_discriminant_bound_195
     (K : Type*) [Field K] [NumberField K]
@@ -169,7 +197,7 @@ theorem totallyComplex_degree_two_classNumber_one_discriminant_bound_195
     (hdegree : Module.finrank Rat K = 2)
     (hc : NumberField.classNumber K = 1) :
     (NumberField.discr K).natAbs < (195 : Nat)^4 := by
-  exact lt_trans (totallyComplex_degree_two_classNumber_one_discriminant_bound_38000 K hdegree hc) (by norm_num)
+  exact lt_trans (totallyComplex_degree_two_classNumber_one_discriminant_bound_37800 K hdegree hc) (by norm_num)
 
 /-- Exact rational fourth-power regression. -/
 theorem fourth_power_195_control :
@@ -233,6 +261,7 @@ end TenthDiscriminant.Threshold195
 
 #print axioms TenthDiscriminant.Phase486.thin_original_gram_upper_195
 #print axioms TenthDiscriminant.Phase486.original_source_corrected_lower_195
+#print axioms TenthDiscriminant.Threshold195.totallyComplex_degree_two_classNumber_one_discriminant_bound_37800
 #print axioms TenthDiscriminant.Threshold195.totallyComplex_degree_two_classNumber_one_discriminant_bound_38000
 #print axioms TenthDiscriminant.Threshold195.totallyComplex_degree_two_classNumber_one_discriminant_bound_195
 #print axioms TenthDiscriminant.Threshold195.field_discriminant_abs_le_163_via_195

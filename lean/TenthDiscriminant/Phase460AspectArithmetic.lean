@@ -129,10 +129,11 @@ theorem residual_point_lower (R S p k : Nat) (K : Real)
   rw [he]
   linarith only [h]
 
-theorem rawPrimeMassLower_aspect_ratio_460 (R S : Nat) (K : Real)
+/-- Phase488 keeps six decimal places before the square term is scaled by K/3. -/
+theorem rawPrimeMassLower_precise (R S : Nat) (K : Real)
     (hR : 198000000 ≤ R) (hS : 500000 ≤ S) (_hK : 0 ≤ K)
     (hRS : (R : Real) ≤ K*S) (hlog : 2 ≤ Real.log R) :
-    (999997/1000000 : Real)*Real.log R-(32923/10000+(56/1250)*K) ≤
+    (999997/1000000 : Real)*Real.log R-(329107/100000+(134281/3000000)*K) ≤
       rawPrimeMassLower R S FirstEnderInterval.tailBudget/comparisonScale R S := by
   have hr : (198000000 : Real) ≤ R := by exact_mod_cast hR
   have hs : (500000 : Real) ≤ S := by exact_mod_cast hS
@@ -162,7 +163,12 @@ theorem rawPrimeMassLower_aspect_ratio_460 (R S : Nat) (K : Real)
   have hw : squareMass R ≤ (R : Real)^3/3 := by
     unfold squareMass
     nlinarith [sq_nonneg ((R : Real)-1)]
-  obtain ⟨hk0, hk, he0, he, hc0, hc⟩ := fixed_constants_coarse
+  obtain ⟨hk0, _, _, he, hc0, _⟩ := fixed_constants_coarse
+  have hk : factorialConstantUpper + FirstEnderInterval.tailBudget -
+      linearConstantLower ≤ 1790954/1000000 := by
+    norm_num [factorialConstantUpper, FirstEnderInterval.tailBudget, linearConstantLower]
+  have hc : squareConstantUpper + FirstEnderInterval.tailBudget ≤ 134281/1000000 := by
+    norm_num [squareConstantUpper, FirstEnderInterval.tailBudget]
   have hvprod := mul_le_mul hahi hv hv0 hs0
   have hloss := mul_le_mul hvprod hk hk0 (by positivity : 0 ≤ (S : Real)*((R : Real)^2/2))
   have hlinear := mul_le_mul_of_nonneg_left he
@@ -177,7 +183,7 @@ theorem rawPrimeMassLower_aspect_ratio_460 (R S : Nat) (K : Real)
   have hwprod := mul_le_mul hw hc hc0 (by positivity : (0 : Real) ≤ (R : Real)^3/3)
   have hdim := mul_le_mul_of_nonneg_right hRS (sq_nonneg (R : Real))
   have hquad : squareMass R*(squareConstantUpper+FirstEnderInterval.tailBudget) ≤
-      comparisonScale R S*((56/1250)*K) := by
+      comparisonScale R S*((134281/3000000)*K) := by
     unfold comparisonScale
     nlinarith only [hwprod, hdim]
   apply (le_div_iff₀ (comparisonScale_pos R S (by omega) (by omega))).2
@@ -189,6 +195,13 @@ theorem rawPrimeMassLower_aspect_ratio_460 (R S : Nat) (K : Real)
 
 
 
+
+theorem rawPrimeMassLower_aspect_ratio_460 (R S : Nat) (K : Real)
+    (hR : 198000000 ≤ R) (hS : 500000 ≤ S) (_hK : 0 ≤ K)
+    (hRS : (R : Real) ≤ K*S) (hlog : 2 ≤ Real.log R) :
+    (999997/1000000 : Real)*Real.log R-(32923/10000+(56/1250)*K) ≤
+      rawPrimeMassLower R S FirstEnderInterval.tailBudget/comparisonScale R S := by
+  linarith only [_hK, rawPrimeMassLower_precise R S K hR hS _hK hRS hlog]
 
 end
 end TenthDiscriminant.Phase460
