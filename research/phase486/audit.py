@@ -1,10 +1,11 @@
-"""Require all eight Lean endpoints and exactly the allowed axioms, including wrapped output."""
+"""Require all nine Lean endpoints and exactly the allowed axioms, including wrapped output."""
 import re
 import sys
 from pathlib import Path
 
 def check(log):
-    for name in ("totallyComplex_degree_two_classNumber_one_discriminant_bound_37710",
+    for name in ("totallyComplex_degree_two_classNumber_one_discriminant_bound_37692",
+                 "totallyComplex_degree_two_classNumber_one_discriminant_bound_37710",
                  "totallyComplex_degree_two_classNumber_one_discriminant_bound_37730",
                  "totallyComplex_degree_two_classNumber_one_discriminant_bound_37744",
                  "totallyComplex_degree_two_classNumber_one_discriminant_bound_37770",

@@ -2,7 +2,7 @@ import TenthDiscriminant.Phase453RelaxedGeometry
 
 /-! Phase484: aspect-28 geometric transport. Extend the radial mask
 from 1600 to 1792 and the block-sum transport to arbitrary aspect.
-No short-sector credit and no field theorem in this module. -/
+Phase493 caps the derivative order by the row degree on short rows. -/
 namespace TenthDiscriminant.Phase484
 open FirstCertificate Phase435 Phase436 Phase443
 open scoped BigOperators Classical ComplexConjugate
@@ -219,10 +219,10 @@ theorem invSq_sum_lower_462 (rho R S : Nat) (hS : 0 < S)
 
 
 
-theorem cast_floor_uniform_462 (S q : Nat) (hq : 0 < q) (hS : 12696822 ≤ S) :
-    ((1/(q : Real))-1/12696822)*(S : Real) ≤ ((S/q : Nat) : Real) := by
+theorem cast_floor_uniform_462 (S q : Nat) (hq : 0 < q) (hS : 12684704 ≤ S) :
+    ((1/(q : Real))-1/12684704)*(S : Real) ≤ ((S/q : Nat) : Real) := by
   have hqR : (0 : Real) < q := by exact_mod_cast hq
-  have hS0 : (12696822 : Real) ≤ S := by exact_mod_cast hS
+  have hS0 : (12684704 : Real) ≤ S := by exact_mod_cast hS
   have hn : S ≤ q*(S/q)+q := by
     have hdiv := Nat.mod_add_div S q
     have hmod := Nat.mod_lt S hq
@@ -231,14 +231,14 @@ theorem cast_floor_uniform_462 (S q : Nat) (hq : 0 < q) (hS : 12696822 ≤ S) :
   have hd : (S : Real)/(q : Real) ≤ ((S/q : Nat) : Real)+1 := by
     apply (div_le_iff₀ hqR).2
     nlinarith only [hc]
-  have he : ((1/(q : Real))-1/12696822)*(S : Real) =
-      (S : Real)/(q : Real)-(S : Real)/12696822 := by ring
+  have he : ((1/(q : Real))-1/12684704)*(S : Real) =
+      (S : Real)/(q : Real)-(S : Real)/12684704 := by ring
   rw [he]
   linarith only [hd,hS0]
 
 
 
-theorem normalized_penalty_lower (rho R S : Nat) (hS : 12696822 ≤ S)
+theorem normalized_penalty_lower (rho R S : Nat) (hS : 12684704 ≤ S)
     (hR : 28*S ≤ R) (hK : (R : Real) ≤ (28000004/1000000 : Real)*S)
     (hrho : 64*rho ≤ 15*S) :
     (2438/100000 : Real) ≤
@@ -249,15 +249,15 @@ theorem normalized_penalty_lower (rho R S : Nat) (hS : 12696822 ≤ S)
   have hrN : 0 < R := by omega
   have hs : (0 : Real) < S := by exact_mod_cast hsN
   have hr : (0 : Real) < R := by exact_mod_cast hrN
-  have hs0 : (12696822 : Real) ≤ S := by exact_mod_cast hS
-  let A : Real := 1-1/12696822
-  let B : Real := 1-2/12696822
-  let C : Real := 2-3/12696822
-  let E : Real := 1-64/12696822
+  have hs0 : (12684704 : Real) ≤ S := by exact_mod_cast hS
+  let A : Real := 1-1/12684704
+  let B : Real := 1-2/12684704
+  let C : Real := 2-3/12684704
+  let E : Real := 1-64/12684704
   let M0 : Real := 1007750212450037/1000000000000
   let M1 : Real := 3115602970631/1000000000000
   let M2 : Real := 769316509196/1000000000000
-  let c0 : Real := A*(1/64-1/12696822)*M0
+  let c0 : Real := A*(1/64-1/12684704)*M0
   let c1 : Real := A*B*E*M1
   let c2 : Real := A*B*C*E*M2/6
   have ha : A*(S : Real) ≤ (S : Real)-1 := by dsimp [A]; linarith
@@ -269,16 +269,16 @@ theorem normalized_penalty_lower (rho R S : Nat) (hS : 12696822 ≤ S)
     radial_sum_lower_462 R S hsN hR
   have hfirst := inv_sum_lower_462 rho R S hsN hR hrho
   have hsecond := invSq_sum_lower_462 rho R S hsN hR hrho
-  have hradsum : (1/64-1/12696822 : Real)*S*M0 ≤
+  have hradsum : (1/64-1/12684704 : Real)*S*M0 ≤
       ∑ r ∈ Finset.range R,radialLoss S r := by
     apply (mul_le_mul_of_nonneg_right h64 (by dsimp [M0]; norm_num)).trans
     exact hrad
   have h64a : E ≤ ((S/64 : Nat) : Real)*(64/(S : Real)) := by
     have hm := mul_le_mul_of_nonneg_right h64
       (by positivity : 0 ≤ 64/(S : Real))
-    change ((1/64-1/12696822 : Real)*(S : Real))*(64/(S : Real)) ≤
+    change ((1/64-1/12684704 : Real)*(S : Real))*(64/(S : Real)) ≤
       ((S/64 : Nat) : Real)*(64/(S : Real)) at hm
-    have he : ((1/64-1/12696822 : Real)*(S : Real))*(64/(S : Real))=E := by
+    have he : ((1/64-1/12684704 : Real)*(S : Real))*(64/(S : Real))=E := by
       dsimp [E]
       field_simp [hs.ne'] <;> ring
     rw [he] at hm
@@ -297,7 +297,7 @@ theorem normalized_penalty_lower (rho R S : Nat) (hS : 12696822 ≤ S)
   have h0 : c0*(S : Real)^2 ≤ ((S : Real)-1)*
       (∑ r ∈ Finset.range R,radialLoss S r) := by
     have hm := mul_le_mul ha hradsum
-      (mul_nonneg (mul_nonneg (by norm_num : (0 : Real) ≤ 1/64-1/12696822)
+      (mul_nonneg (mul_nonneg (by norm_num : (0 : Real) ≤ 1/64-1/12684704)
         hs.le) (by dsimp [M0]; norm_num))
       (by linarith : 0 ≤ (S : Real)-1)
     convert hm using 1 <;> dsimp [c0] <;> ring
@@ -352,8 +352,28 @@ theorem normalized_penalty_lower (rho R S : Nat) (hS : 12696822 ≤ S)
 
 /-- Ordinary derivative envelope on every row; no short-sector
 optimization is needed and the radius guard is not used here. -/
-theorem derivative_square_le (rho S r j : Nat) (hrho : 0 < rho)
-    (hS : 12696822 ≤ S) (_hrhoS : 64*rho ≤ 15*S)
+/-- On short rows, jets of order greater than r vanish. This band
+is disjoint from the long-row factorial correction (rho + S ≤ r). -/
+def shortBand (rho S r : ℕ) : Prop := S/2 ≤ r ∧ r < S ∧ 2*rho ≤ r
+
+def cappedFactor (rho S r : ℕ) : ℝ :=
+  if shortBand rho S r then ((r : ℝ)/rho)^(2*r)
+  else Phase434.derivativeFactor rho S r
+
+def shortCredit (rho S r : ℕ) : ℝ :=
+  if shortBand rho S r then (138/100 : ℝ)*((S : ℝ)-1-r) else 0
+
+theorem cappedFactor_pos (rho S r : ℕ) (hp : 0 < rho) (hs : 1 ≤ S) :
+    0 < cappedFactor rho S r := by
+  unfold cappedFactor
+  split_ifs with h
+  · unfold shortBand at h
+    have hr : 0 < r := by omega
+    positivity
+  · exact Phase434.derivativeFactor_pos rho S r hp hs
+
+theorem original_derivative_square_le (rho S r j : Nat) (hrho : 0 < rho)
+    (hS : 12684704 ≤ S) (_hrhoS : 64*rho ≤ 15*S)
     (hj : j < S) (hjr : j ≤ r) :
     ((r.descFactorial j : Real)/(rho : Real)^j)^2 ≤ Phase434.derivativeFactor rho S r := by
   unfold Phase434.derivativeFactor
@@ -365,21 +385,88 @@ theorem derivative_square_le (rho S r j : Nat) (hrho : 0 < rho)
     have hp : (0 : Real) < rho := by exact_mod_cast hrho
     exact (mul_le_mul_left (pow_pos hp (2*(r+0)))).1 h
 
+theorem derivative_square_le (rho S r j : Nat) (hrho : 0 < rho)
+    (hS : 12684704 ≤ S) (_hrhoS : 64*rho ≤ 15*S)
+    (hj : j < S) (hjr : j ≤ r) :
+    ((r.descFactorial j : Real)/(rho : Real)^j)^2 ≤ cappedFactor rho S r := by
+  unfold cappedFactor
+  split_ifs with h
+  · unfold shortBand at h
+    have hp : (0 : ℝ) < rho := by exact_mod_cast hrho
+    have hb : (1 : ℝ) ≤ (r : ℝ)/rho := by
+      apply (le_div_iff₀ hp).mpr
+      rw [one_mul]
+      exact_mod_cast (show rho ≤ r by omega)
+    have hdesc : (r.descFactorial j : ℝ) ≤ (r : ℝ)^j := by
+      exact_mod_cast Nat.descFactorial_le_pow r j
+    have hm : (r.descFactorial j : ℝ)/(rho : ℝ)^j ≤ ((r : ℝ)/rho)^r := by
+      apply le_trans _ (pow_le_pow_right₀ hb hjr)
+      rw [div_pow]
+      exact div_le_div_of_nonneg_right hdesc (by positivity)
+    rw [Nat.mul_comm 2 r, pow_mul]
+    exact pow_le_pow_left₀ (by positivity) hm 2
+  · exact original_derivative_square_le rho S r j hrho hS _hrhoS hj hjr
+
+theorem shortCredit_sum (rho R S : ℕ) (hS : 12684704 ≤ S)
+    (hR : 28*S ≤ R) (hK : (R : ℝ) ≤ (28000004/1000000 : ℝ)*S)
+    (hg : 64*rho ≤ 15*S) :
+    (21/100000 : ℝ)*(R : ℝ)^2 ≤ ∑ r ∈ Finset.range R, shortCredit rho S r := by
+  let f := fun i : ℕ => S-1-i
+  have hi : Set.InjOn f (↑(Finset.range (S/2)) : Set ℕ) := by
+    intro i hi j hj he
+    simp only [Finset.mem_coe, Finset.mem_range, f] at hi hj he
+    omega
+  have hsub : (Finset.range (S/2)).image f ⊆ Finset.range R := by
+    apply Finset.image_subset_iff.mpr
+    intro i _
+    simp only [Finset.mem_range, f]
+    omega
+  have hsum : (∑ r ∈ (Finset.range (S/2)).image f, shortCredit rho S r) =
+      (138/100 : ℝ)*(∑ i ∈ Finset.range (S/2), (i : ℝ)) := by
+    rw [Finset.sum_image hi, Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i h
+    have hl := Finset.mem_range.mp h
+    have hb : shortBand rho S (f i) := by unfold shortBand f; omega
+    rw [shortCredit, if_pos hb]
+    have he : (f i : ℝ) + 1 + i = S := by
+      exact_mod_cast (show f i + 1 + i = S by unfold f; omega)
+    linarith
+  have hle : (∑ r ∈ (Finset.range (S/2)).image f, shortCredit rho S r) ≤
+      ∑ r ∈ Finset.range R, shortCredit rho S r := by
+      apply Finset.sum_le_sum_of_subset_of_nonneg hsub
+      intro r _ _
+      unfold shortCredit
+      split_ifs with h
+      · have hr : (r : ℝ)+1 ≤ S := by exact_mod_cast (show r+1 ≤ S from h.2.1)
+        linarith
+      · exact le_rfl
+  apply le_trans _ hle
+  rw [hsum, sum_linear_real]
+  have h1 : (499/1000 : ℝ)*S ≤ ((S/2 : ℕ) : ℝ)-1 := by
+    have h : 499*S+1000 ≤ 1000*(S/2) := by omega
+    have hh : (499 : ℝ)*S+1000 ≤ 1000*((S/2 : ℕ) : ℝ) := by exact_mod_cast h
+    linarith
+  have h2 := pow_le_pow_left₀ (Nat.cast_nonneg R : (0 : ℝ) ≤ R) hK 2
+  have h3 := pow_le_pow_left₀ (by positivity : (0 : ℝ) ≤ 499/1000*S) h1 2
+  have h4 : (1 : ℝ) ≤ ((S/2 : ℕ) : ℝ) := by exact_mod_cast (show 1 ≤ S/2 by omega)
+  nlinarith only [h2,h3,h4,sq_nonneg (S : ℝ)]
+
 def rowSquareBound (rho S r s : Nat) : Real :=
   radialBase S r^(2*s)*
-    ((rho : Real)^(2*(r+s))*Phase434.derivativeFactor rho S r)
+    ((rho : Real)^(2*(r+s))*cappedFactor rho S r)
 
 theorem rowSquareBound_pos (rho S r s : Nat) (hrho : 0 < rho)
     (hS : 1 ≤ S) : 0 < rowSquareBound rho S r s := by
   have hr : (0 : Real) < rho := by exact_mod_cast hrho
   exact mul_pos (pow_pos (radialBase_pos S r) _)
-    (mul_pos (pow_pos hr _) (Phase434.derivativeFactor_pos rho S r hrho hS))
+    (mul_pos (pow_pos hr _) (cappedFactor_pos rho S r hrho hS))
 
 /-- The radial and factorial factors coexist in one inequality on the
 same squared jet, so there is no addition of overlapping divisors or
 assumption that separate maxima occur at the same column. -/
 theorem actual_jet_square (rho S r s j : Nat) (hrho : 1000 ≤ rho)
-    (hS : 12696822 ≤ S) (hrhoS : 64*rho ≤ 15*S) (hs : s < S) (hj : j < S)
+    (hS : 12684704 ≤ S) (hrhoS : 64*rho ≤ 15*S) (hs : s < S) (hj : j < S)
     (z : Complex) (hz : ‖z‖ ≤ rho) :
     ‖RadialJetMajorant.jet (rho^2/2 : Nat) r s j z‖^2 ≤
       rowSquareBound rho S r s := by
@@ -404,7 +491,7 @@ theorem actual_jet_square (rho S r s j : Nat) (hrho : 1000 ≤ rho)
     simpa using (rowSquareBound_pos rho S r s hp (by omega)).le
 
 theorem actual_diagonal (Q : Finset (Int × Int)) (D R S rho : Nat)
-    (hrho : 1000 ≤ rho) (hS : 12696822 ≤ S) (hrhoS : 64*rho ≤ 15*S)
+    (hrho : 1000 ≤ rho) (hS : 12684704 ≤ S) (hrhoS : 64*rho ≤ 15*S)
     (hbound : ∀ q ∈ Q, ‖pairEval D q‖ ≤ rho) (i : Fin (R*S)) :
     ((RadialOperator.gram Q D S R S (rho^2/2 : Nat)).map (Int.castRingHom Real)) i i ≤
       2*(Q.card : Real)*S*rowSquareBound rho S (i.val/S) (i.val%S) := by
@@ -427,7 +514,7 @@ theorem actual_diagonal (Q : Finset (Int × Int)) (D R S rho : Nat)
 /-- Full original determinant transport, before replacing the finite
 log sum by uniform integral and rational bounds. -/
 theorem integer_log_upper (Q : Finset (Int × Int)) (D R S rho : Nat) (n : Real)
-    (hD : 0 < D) (hR : 1 ≤ R) (hS : 12696822 ≤ S) (hrho : 1000 ≤ rho)
+    (hD : 0 < D) (hR : 1 ≤ R) (hS : 12684704 ≤ S) (hrho : 1000 ≤ rho)
     (hrhoS : 64*rho ≤ 15*S)
     (hcard : 2*(R-1)+(S-1) < Q.card) (hnpos : 0 < n)
     (hn : (Q.card : Real) ≤ n) (hbound : ∀ q ∈ Q, ‖pairEval D q‖ ≤ rho) :
@@ -466,11 +553,11 @@ theorem row_log_le (rho S r s : Nat) (n : Real)
     Real.log (2*n*S*rowSquareBound rho S r s) ≤
       SharpRadialDetBound.rowLog S rho n r s -
       (2*s : Nat)*radialLoss S r -
-      factLinear S*invActive rho S r - factQuadratic S*invSqActive rho S r := by
+      factLinear S*invActive rho S r - factQuadratic S*invSqActive rho S r - shortCredit rho S r := by
   have hr : (0 : Real) < rho := by exact_mod_cast hrho
   have hs : (0 : Real) < S := by exact_mod_cast (show 0 < S by omega)
   have hb := radialBase_pos S r
-  have hf := Phase434.derivativeFactor_pos rho S r hrho (by omega)
+  have hf := cappedFactor_pos rho S r hrho (by omega)
   have hd := Phase436.derivative_log_le rho S r hrho hS
   have hB := rowSquareBound_pos rho S r s hrho (by omega)
   rw [Real.log_mul (show (2*n*(S : Real)) ≠ 0 by positivity) hB.ne']
@@ -478,18 +565,34 @@ theorem row_log_le (rho S r s : Nat) (n : Real)
   have hp := pow_ne_zero (2*(r+s)) hr.ne'
   rw [Real.log_mul (pow_ne_zero (2*s) hb.ne') (mul_ne_zero hp hf.ne'),
     Real.log_mul hp hf.ne',Real.log_pow,Real.log_pow]
-  linarith only [hd]
+  by_cases h : shortBand rho S r
+  · have hnot : ¬ rho + S ≤ r := by unfold shortBand at h; omega
+    have hg : (2 : ℝ) ≤ (r : ℝ)/rho := by
+      apply (le_div_iff₀ hr).mpr
+      exact_mod_cast (show 2*rho ≤ r from h.2.2)
+    have hl : (69/100 : ℝ) ≤ Real.log ((r : ℝ)/rho) := by
+      have hh := Real.log_le_log (by norm_num : (0 : ℝ) < 2) hg
+      linarith [TenthDiscriminant.log_two_rational_control.1]
+    have hm : (r : ℝ)+1 ≤ S := by exact_mod_cast (show r+1 ≤ S from h.2.1)
+    have hprod := mul_le_mul_of_nonneg_left hl
+      (show 0 ≤ (S : ℝ)-1-r by linarith)
+    simp only [cappedFactor, shortCredit, if_pos h, invActive, invSqActive, if_neg hnot,
+      Real.log_pow, max_eq_right (show 0 ≤ Real.log ((r : ℝ)/rho) by linarith)]
+    push_cast [Nat.cast_sub (show 1 ≤ S by omega)]
+    linarith only [hprod]
+  · simp only [cappedFactor, shortCredit, if_neg h]
+    linarith only [hd]
 
 /-- Exact row aggregation on the original Gram. Only generic geometric
 guards are required; this theorem does not assume a discriminant bound. -/
 theorem normalized_original_gram_upper (Q : Finset (Int × Int)) (D R S rho : Nat) (n : Real)
-    (hD : 0 < D) (hS : 12696822 ≤ S) (hR : 28*S ≤ R)
+    (hD : 0 < D) (hS : 12684704 ≤ S) (hR : 28*S ≤ R)
     (hK : (R : Real) ≤ (28000004/1000000 : Real)*S)
     (hrho : 1000 ≤ rho) (hrhoS : 64*rho ≤ 15*S) (hrhoR : rho < R)
     (hcard : 2*(R-1)+(S-1) < Q.card) (hnpos : 0 < n)
     (hn : (Q.card : Real) ≤ n) (hbound : ∀ q ∈ Q, ‖pairEval D q‖ ≤ rho) :
     Real.log ((integerRectangularTraceGram Q D S R S).det : Real)/
-      comparisonScale R S ≤ enderUpperB R S S rho n/comparisonScale R S-2438/100000 := by
+      comparisonScale R S ≤ enderUpperB R S S rho n/comparisonScale R S-2459/100000 := by
   have hSn : 0 < S := by omega
   have hRn : 0 < R := by omega
   have hs : (0 : Real) < S := by exact_mod_cast hSn
@@ -500,11 +603,16 @@ theorem normalized_original_gram_upper (Q : Finset (Int × Int)) (D R S rho : Na
   have hrow :
     (∑ r ∈ Finset.range R, ∑ s ∈ Finset.range S,
       Real.log (2*n*S*rowSquareBound rho S r s)) ≤
-      ∑ r ∈ Finset.range R, ∑ s ∈ Finset.range S,
+      (∑ r ∈ Finset.range R, ∑ s ∈ Finset.range S,
       (SharpRadialDetBound.rowLog S rho n r s - (2*s : Nat)*radialLoss S r -
-        factLinear S*invActive rho S r-factQuadratic S*invSqActive rho S r) := by
+        factLinear S*invActive rho S r-factQuadratic S*invSqActive rho S r)) -
+        (S : ℝ)*(∑ r ∈ Finset.range R, shortCredit rho S r) := by
+    rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
     apply Finset.sum_le_sum
     intro r _
+    have he : (S : ℝ)*shortCredit rho S r = ∑ _s ∈ Finset.range S, shortCredit rho S r := by
+      simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+    rw [he, ← Finset.sum_sub_distrib]
     apply Finset.sum_le_sum
     intro s _
     exact row_log_le rho S r s n (by omega) (by omega) hnpos
@@ -551,9 +659,11 @@ theorem normalized_original_gram_upper (Q : Finset (Int × Int)) (D R S rho : Na
        factQuadratic S*(∑ r ∈ Finset.range R,invSqActive rho S r)) := by
     unfold comparisonScale
     nlinarith only [hscaled]
+  have hshort := mul_le_mul_of_nonneg_left (shortCredit_sum rho R S hS hR hK hrhoS) hs.le
   have hlog : Real.log ((integerRectangularTraceGram Q D S R S).det : Real) ≤
-      enderUpperB R S S rho n-(2438/100000 : Real)*comparisonScale R S := by
-    linarith only [hu,hrow,hbase,hpen']
+      enderUpperB R S S rho n-(2459/100000 : Real)*comparisonScale R S := by
+    unfold comparisonScale at hpen' ⊢
+    linarith only [hu,hrow,hbase,hpen',hshort]
   have hh := div_le_div_of_nonneg_right hlog hscale.le
   rw [sub_div,mul_div_assoc,div_self hscale.ne',mul_one] at hh
   exact hh

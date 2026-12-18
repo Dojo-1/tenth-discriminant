@@ -44,7 +44,7 @@ def S28 (D : Nat) : Nat := R D/28
 /-- The selected radius is shared by both source envelopes. -/
 def radius195 (D : Nat) : Nat := ⌈(40257/100000 : Real)*fourthRoot D^3⌉₊
 
-theorem dimensions_195 (D : Nat) (hD : 1422044100 ≤ D) :
+theorem dimensions_195 (D : Nat) (hD : 1420686864 ≤ D) :
     100000000 ≤ R D ∧ 500000 ≤ S28 D ∧ 10*R D ≤ 281*S28 D ∧
     R D ≤ 10000*S28 D ∧ (D : Real)/5 ≤ R D ∧
     (R D : Real) ≤ (D : Real)/4 ∧ (S28 D : Real) ≤ (R D : Real)/28 := by
@@ -64,7 +64,7 @@ theorem dimensions_195 (D : Nat) (hD : 1422044100 ≤ D) :
     linarith
 
 
-theorem log_R_bounds_sharp_195 (D : Nat) (hD : 1422044100 ≤ D) :
+theorem log_R_bounds_sharp_195 (D : Nat) (hD : 1420686864 ≤ D) :
     Real.log D-13863/10000 ≤ Real.log (R D) ∧
     Real.log (R D) ≤ Real.log D-13862/10000 := by
   have hd := dimensions_195 D (by omega)
@@ -90,7 +90,7 @@ theorem log_R_bounds_sharp_195 (D : Nat) (hD : 1422044100 ≤ D) :
     rw [Real.log_div hp.ne' (by norm_num : (4 : Real) ≠ 0), h4] at hh
     linarith only [hh, TenthDiscriminant.log_two_rational_control.1]
 
-theorem fourthRoot_ge_194 (D : Nat) (hD : 1422044100 ≤ D) :
+theorem fourthRoot_ge_194 (D : Nat) (hD : 1420686864 ≤ D) :
     (194 : Real) ≤ fourthRoot D := by
   unfold fourthRoot
   apply Real.le_sqrt_of_sq_le
@@ -107,7 +107,7 @@ theorem radius_upper_195 (D : Nat) (hD : 1426572900 ≤ D) :
     exact Nat.ceil_lt_add_one (by positivity)
   nlinarith only [hc,hceil]
 
-theorem R_ge_48499_cubes_195 (D : Nat) (hD : 1422044100 ≤ D) :
+theorem R_ge_48499_cubes_195 (D : Nat) (hD : 1420686864 ≤ D) :
     (48499/1000 : Real)*fourthRoot D^3 ≤ R D := by
   have hi := fourthRoot_identities D
   have ht := fourthRoot_ge_194 D (by omega)
@@ -153,7 +153,7 @@ theorem log_radius_upper_195 (D : Nat) (hD : 1426572900 ≤ D) :
   norm_num only [Nat.cast_ofNat] at h
   linarith [log_radius195_factor]
 
-theorem log_over_R_sharp_195 (D : Nat) (hD : 1422044100 ≤ D) :
+theorem log_over_R_sharp_195 (D : Nat) (hD : 1420686864 ≤ D) :
     Real.log D/(R D : Real) ≤ 1/1000000 := by
   have hi := fourthRoot_identities D
   have ht := fourthRoot_ge_194 D (by omega)
@@ -186,11 +186,11 @@ theorem log_over_R_sharp_195 (D : Nat) (hD : 1422044100 ≤ D) :
 
 
 theorem stronger_dimensions_195 (D : Nat) (hD : 1426572900 ≤ D) :
-    12696822 ≤ S28 D ∧ 355511025 ≤ R D ∧
+    12684704 ≤ S28 D ∧ 355171716 ≤ R D ∧
     28*S28 D ≤ R D ∧ (R D : Real) ≤ (28000004/1000000 : Real)*S28 D ∧
     1000 ≤ radius195 D ∧ 64*radius195 D ≤ 15*S28 D := by
-  have hs : 12696822 ≤ S28 D := by unfold S28 R envelopeR; omega
-  have hr : 355511025 ≤ R D := by unfold R envelopeR; omega
+  have hs : 12684704 ≤ S28 D := by unfold S28 R envelopeR; omega
+  have hr : 355171716 ≤ R D := by unfold R envelopeR; omega
   have h25 : 28*S28 D ≤ R D := by unfold S28; omega
   have hf : R D ≤ 28*S28 D+27 := by unfold S28; omega
   have hn : 1000000*R D ≤ 28000004*S28 D := by omega
@@ -291,7 +291,7 @@ theorem log_ratio_bounds_195 (D : Nat) (hD : 1426572900 ≤ D) :
   rw [Real.log_div hRp.ne' hp.ne']
   linarith
 
-theorem count_log_error_195 (D : Nat) (hD : 1422044100 ≤ D) :
+theorem count_log_error_195 (D : Nat) (hD : 1420686864 ≤ D) :
     Real.log (2*(4*(D : Real))*S28 D)/(R D : Real) ≤ 3/1000000 := by
   have hd := dimensions_195 D (by omega)
   have hr : (0 : Real) < R D := by
@@ -539,7 +539,7 @@ theorem count_capacity_195 (D : Nat) (hD : 1426572900 ≤ D) (hmax : D < 196^4) 
   have hfloor : D ≤ 112*S28 D+111 := by unfold S28 R envelopeR; omega
   have hf : (D : Real) ≤ 112*(S28 D : Real)+111 := by exact_mod_cast hfloor
   have hS0 := (stronger_dimensions_195 D (by omega)).1
-  have hS : (12696822 : Real) ≤ S28 D := by exact_mod_cast hS0
+  have hS : (12684704 : Real) ≤ S28 D := by exact_mod_cast hS0
   have hlt : (2 : Real)*(R D : Real)+(S28 D : Real) < (C : Real) := by
     dsimp [C]
     linarith only [hlo,hr,hs,hDp]
