@@ -4,7 +4,7 @@ import TenthDiscriminant.Phase484Aspect28Geometry
 import TenthDiscriminant.Phase485Aspect28Domain195
 
 /-! Phase486: compose the independently staged arithmetic and geometry
-on one and the same aspect-28 Gram observable. Phase489 strengthens the same comparison to 37770². -/
+on one and the same aspect-28 Gram observable. Phase489 uses the eleven block sieves and strengthens the same comparison to 37770². -/
 namespace TenthDiscriminant.Phase486
 open TenthDiscriminant FirstCertificate
 open scoped BigOperators Classical
