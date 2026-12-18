@@ -161,13 +161,12 @@ def transfer (z : ℕ × ℕ) : ℕ × ℕ :=
   (9791 + 210*((z.1-10001)/210) + z.2, (z.1-10001)%210)
 
 set_option maxHeartbeats 4000000 in
-theorem block_shifted_of_slots (R : ℕ) (W : ℕ → Finset ℕ)
+theorem block_shifted_of_slots (R : ℕ) (I : Finset ℕ) (hI : I = Ico 9791 (R+1)) (W : ℕ → Finset ℕ)
     (hsize : ∀ k ∈ range 11, (W k).card ≤ 45)
     (hadm : ∀ p : ℕ, p.Prime → 10000 < p →
       (p-10001)%210 ∈ W (((p-10001)/210)%11)) :
     largeReciprocalTail R 10000 * 210 ≤ 45 * tailPotential 9790 := by
   let A := largeFactorialPrimes R 10000 ×ˢ range 210
-  let I := Ico 9791 (R+1)
   let F := fun n : ℕ => ({n} : Finset ℕ) ×ˢ W (((n-9791)/210)%11)
   let B := I.biUnion F
   have facts : ∀ z ∈ A, 10000 < z.1 ∧ z.1 < R ∧ Nat.Prime z.1 ∧ z.2 < 210 := by
@@ -183,13 +182,12 @@ theorem block_shifted_of_slots (R : ℕ) (W : ℕ → Finset ℕ)
     simp only [transfer, Prod.mk.injEq] at he
     apply Prod.ext <;> omega
   have hsub : A.image transfer ⊆ B := by
-    intro z hz
-    rw [mem_image] at hz
-    obtain ⟨w, hw, rfl⟩ := hz
+    apply Finset.image_subset_iff.mpr
+    intro w hw
     obtain ⟨hb, hr, hp, hi⟩ := facts w hw
     simp only [B, mem_biUnion, F, mem_product, mem_singleton]
     refine ⟨(transfer w).1, ?_, rfl, ?_⟩
-    · simp only [I, mem_Ico, transfer]
+    · simp only [hI, mem_Ico, transfer]
       omega
     have he : ((transfer w).1-9791)/210 = (w.1-10001)/210 := by
       simp only [transfer]
@@ -204,6 +202,7 @@ theorem block_shifted_of_slots (R : ℕ) (W : ℕ → Finset ℕ)
     simp only [F, mem_product, mem_singleton] at hz hw
     exact hij (hz.1.symm.trans hw.1)
   have hpos (n : ℕ) (hn : n ∈ I) : 0 ≤ wt n := by
+    rw [hI] at hn
     have h : (9791 : ℝ) ≤ n := by exact_mod_cast (mem_Ico.mp hn).1
     unfold wt
     exact div_nonneg (Real.log_nonneg (by linarith))
@@ -236,13 +235,14 @@ theorem block_shifted_of_slots (R : ℕ) (W : ℕ → Finset ℕ)
       apply mul_le_mul_of_nonneg_right _ (hpos n hn)
       exact_mod_cast hsize (((n-9791)/210)%11) (mem_range.mpr (Nat.mod_lt _ (by decide : 0 < 11)))
     _ ≤ _ := by
+      rw [hI]
       have h := integer_reciprocal_tail_le 9790 R (by decide)
       norm_num only [Nat.cast_ofNat] at h
       exact mul_le_mul_of_nonneg_left h (by norm_num)
 
 theorem block_shifted (R : ℕ) :
     largeReciprocalTail R 10000 * 210 ≤ 45 * tailPotential 9790 :=
-  block_shifted_of_slots R slots slots_bound admissible
+  block_shifted_of_slots R _ rfl slots slots_bound admissible
 
 theorem prime_tail_489 (R : ℕ) : largeReciprocalTail R 10000 ≤ 22436/100000000 := by
   linarith only [block_shifted R, potential]
