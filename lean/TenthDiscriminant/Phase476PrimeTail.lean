@@ -160,6 +160,8 @@ The second coordinate retains the original offset for injectivity. -/
 def transfer (z : ℕ × ℕ) : ℕ × ℕ :=
   (9791 + 210*((z.1-10001)/210) + z.2, (z.1-10001)%210)
 
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 4000000 in
 theorem block_shifted (R : ℕ) :
     largeReciprocalTail R 10000 * 210 ≤ 45 * tailPotential 9790 := by
   let A := largeFactorialPrimes R 10000 ×ˢ range 210
@@ -182,8 +184,10 @@ theorem block_shifted (R : ℕ) :
     intro z hz
     obtain ⟨w, hw, rfl⟩ := mem_image.mp hz
     obtain ⟨hb, hr, hp, hi⟩ := facts w hw
-    refine mem_biUnion.mpr ⟨(transfer w).1, mem_Ico.mpr (by simp only [transfer]; omega),
-      mem_product.mpr ⟨mem_singleton_self _, ?_⟩⟩
+    simp only [B, mem_biUnion, F, mem_product, mem_singleton]
+    refine ⟨(transfer w).1, ?_, rfl, ?_⟩
+    · simp only [I, mem_Ico, transfer]
+      omega
     have he : ((transfer w).1-9791)/210 = (w.1-10001)/210 := by
       simp only [transfer]
       omega
@@ -194,8 +198,8 @@ theorem block_shifted (R : ℕ) :
     intro i _ j _ hij
     apply disjoint_left.mpr
     intro z hz hw
-    exact hij ((mem_singleton.mp (mem_product.mp hz).1).symm.trans
-      (mem_singleton.mp (mem_product.mp hw).1))
+    simp only [F, mem_product, mem_singleton] at hz hw
+    exact hij (hz.1.symm.trans hw.1)
   have hpos (n : ℕ) (hn : n ∈ I) : 0 ≤ wt n := by
     have h : (9791 : ℝ) ≤ n := by exact_mod_cast (mem_Ico.mp hn).1
     unfold wt
@@ -216,8 +220,9 @@ theorem block_shifted (R : ℕ) :
     _ ≤ ∑ z ∈ B, wt z.1 := by
       apply sum_le_sum_of_subset_of_nonneg hsub
       intro z hz _
-      obtain ⟨n, hn, hm⟩ := mem_biUnion.mp hz
-      rw [mem_singleton.mp (mem_product.mp hm).1]
+      simp only [B, mem_biUnion, F, mem_product, mem_singleton] at hz
+      obtain ⟨n, hn, he, _⟩ := hz
+      rw [he]
       exact hpos n hn
     _ ≤ 45 * ∑ n ∈ I, wt n := by
       unfold B
