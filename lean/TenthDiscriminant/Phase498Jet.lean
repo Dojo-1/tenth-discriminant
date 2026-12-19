@@ -173,7 +173,7 @@ theorem polynomial_action (i : Fin (R*S)) (ha : active i) (w : ℂ) :
   have := Finset.mem_range.mp ht
   have ht' : t ≤ min (i.val/S) (i.val%S) := by omega
   have he (h : Fin (R*S)) : h.val=target S (i.val/S) (i.val%S) t ↔ h=targetFin R S i t := by
-    rw [← Fin.ext_iff]
+    rw [Fin.ext_iff]
     simp only [targetFin, min_eq_left ht']
   obtain ⟨hr,hs⟩ := targetFin_labels R S i t ht'
   rw [Finset.sum_eq_single (targetFin R S i t)]

@@ -73,8 +73,9 @@ theorem jet_descent (P : ℂ[X]) (z : ℂ) (p m : ℕ) (A : ℝ)
     have hb := segment_step ((derivative^[j]) P) z (p+h)
       (A * ‖z‖^h / (((p+1).ascFactorial h : ℕ) : ℝ)) u hu.1 (hz j hj) (by
         intro t ht'
-        rw [← Function.iterate_succ_apply', he]
-        exact ih (by omega) t ⟨ht'.1, ht'.2.trans hu.2⟩)
+        have hprev := ih (by omega) t ⟨ht'.1, ht'.2.trans hu.2⟩
+        rw [← he, Function.iterate_succ_apply'] at hprev
+        exact hprev)
     apply hb.trans
     rw [Nat.ascFactorial_succ, Nat.cast_mul, pow_succ ‖z‖, ← Nat.add_assoc p h 1]
     push_cast
