@@ -2,7 +2,7 @@ import TenthDiscriminant.Phase483Aspect28Lower
 import TenthDiscriminant.Phase484Aspect28Geometry
 import TenthDiscriminant.Phase485Aspect28Domain195
 
-/-! Phase490. The narrower radius is used only on 37620² ≤ D < 195⁴.
+/-! Phase490. The narrower radius is used only on 37616² ≤ D < 195⁴.
 The two endpoint tables certify a chord on that interval. The old
 radius remains in use for larger D. Both charts share the same R and S. -/
 namespace TenthDiscriminant.Phase490
@@ -12,55 +12,55 @@ set_option autoImplicit false
 noncomputable section
 
 theorem log_radius195_factor :
-    Real.log (402491/1000000 : Real) ≤ -91008/100000 := by
-  have hc : checkPositiveLogBounds 8 (1000000/402491) 1
-      (91008/100000) (91010/100000) = true := by
+    Real.log (402493/1000000 : Real) ≤ -91007/100000 := by
+  have hc : checkPositiveLogBounds 8 (1000000/402493) 1
+      (91007/100000) (91010/100000) = true := by
     norm_num [checkPositiveLogBounds, binaryLogLowerRat,
       binaryLogUpperRat, oddLogPrefixRat, oddLogRemainderRat, Finset.sum_range_succ]
-  have h := checkPositiveLogBounds_sound 8 (1000000/402491) 1
-      (91008/100000) (91010/100000) hc
+  have h := checkPositiveLogBounds_sound 8 (1000000/402493) 1
+      (91007/100000) (91010/100000) hc
   push_cast at h
-  have he : (402491/1000000 : Real) = (1000000/402491 : Real)⁻¹ := by norm_num
+  have he : (402493/1000000 : Real) = (1000000/402493 : Real)⁻¹ := by norm_num
   rw [he, Real.log_inv]
   linarith [h.1]
 
-theorem log_floor_from_195 (D : Nat) (hD : 1415264400 ≤ D) :
-    (210705/10000 : Real) ≤ Real.log (D : Real) := by
-  have hc : checkPositiveLogBounds 8 (1415264400 : Rat) 30
-      (210705/10000) (210707/10000) = true := by
+theorem log_floor_from_195 (D : Nat) (hD : 1414963456 ≤ D) :
+    (210703/10000 : Real) ≤ Real.log (D : Real) := by
+  have hc : checkPositiveLogBounds 8 (1414963456 : Rat) 30
+      (210703/10000) (210705/10000) = true := by
     norm_num [checkPositiveLogBounds,binaryLogLowerRat,binaryLogUpperRat,
       oddLogPrefixRat,oddLogRemainderRat,Finset.sum_range_succ]
-  have h := checkPositiveLogBounds_sound 8 (1415264400 : Rat) 30
-    (210705/10000) (210707/10000) hc
+  have h := checkPositiveLogBounds_sound 8 (1414963456 : Rat) 30
+    (210703/10000) (210705/10000) hc
   norm_num at h
-  have hn : (1415264400 : Nat) ≤ D := by omega
-  have hR : (1415264400 : Real) ≤ D := by exact_mod_cast hn
+  have hn : (1414963456 : Nat) ≤ D := by omega
+  have hR : (1414963456 : Real) ≤ D := by exact_mod_cast hn
   have hh := h.1.trans (Real.log_le_log (by norm_num) hR)
   linarith only [hh]
 
 
-def radius195 (D : Nat) : Nat := ⌈(40249/100000 : Real)*fourthRoot D^3⌉₊
+def radius195 (D : Nat) : Nat := ⌈(402492/1000000 : Real)*fourthRoot D^3⌉₊
 
 
 
 
-theorem radius_upper_195 (D : Nat) (hD : 1415264400 ≤ D) :
-    (radius195 D : Real) ≤ (402491/1000000 : Real)*fourthRoot D^3 := by
+theorem radius_upper_195 (D : Nat) (hD : 1414963456 ≤ D) :
+    (radius195 D : Real) ≤ (402493/1000000 : Real)*fourthRoot D^3 := by
   have ht := Phase485.fourthRoot_ge_1939 D hD
   have hc : (1939/10 : Real)^3 ≤ fourthRoot D^3 :=
     pow_le_pow_left₀ (by norm_num) ht 3
-  have hceil : (radius195 D : Real) < (40249/100000 : Real)*fourthRoot D^3+1 := by
+  have hceil : (radius195 D : Real) < (402492/1000000 : Real)*fourthRoot D^3+1 := by
     unfold radius195
     exact Nat.ceil_lt_add_one (by positivity)
   nlinarith only [hc,hceil]
 
 
-theorem radius_guards_195 (D : Nat) (hD : 1415264400 ≤ D) :
+theorem radius_guards_195 (D : Nat) (hD : 1414963456 ≤ D) :
     10 ≤ radius195 D ∧ radius195 D < R D := by
   have ht := Phase485.fourthRoot_ge_1939 D hD
   have hc : (1939/10 : Real)^3 ≤ fourthRoot D^3 :=
     pow_le_pow_left₀ (by norm_num) ht 3
-  have hlo : (40249/100000 : Real)*fourthRoot D^3 ≤ (radius195 D : Real) := by
+  have hlo : (402492/1000000 : Real)*fourthRoot D^3 ≤ (radius195 D : Real) := by
     unfold radius195
     exact Nat.le_ceil _
   have hu := radius_upper_195 D hD
@@ -69,8 +69,8 @@ theorem radius_guards_195 (D : Nat) (hD : 1415264400 ≤ D) :
   have hlt : (radius195 D : Real) < R D := by nlinarith only [hu,hR,hc]
   exact ⟨by exact_mod_cast h10, by exact_mod_cast hlt⟩
 
-theorem log_radius_upper_195 (D : Nat) (hD : 1415264400 ≤ D) :
-    Real.log (radius195 D) ≤ (3/4 : Real)*Real.log D-91008/100000 := by
+theorem log_radius_upper_195 (D : Nat) (hD : 1414963456 ≤ D) :
+    Real.log (radius195 D) ≤ (3/4 : Real)*Real.log D-91007/100000 := by
   have hi := fourthRoot_identities D
   have ht := Phase485.fourthRoot_ge_1939 D hD
   have htpos : 0 < fourthRoot D := by linarith
@@ -79,7 +79,7 @@ theorem log_radius_upper_195 (D : Nat) (hD : 1415264400 ≤ D) :
       have h := (radius_guards_195 D hD).1
       omega)
   have h := Real.log_le_log hthin (radius_upper_195 D hD)
-  rw [Real.log_mul (by norm_num : (402491/1000000 : Real) ≠ 0)
+  rw [Real.log_mul (by norm_num : (402493/1000000 : Real) ≠ 0)
       (pow_ne_zero _ htpos.ne'),Real.log_pow] at h
   have hroot : 4*Real.log (fourthRoot D) = Real.log D := by
     have hh := congrArg Real.log hi.2.2
@@ -89,12 +89,12 @@ theorem log_radius_upper_195 (D : Nat) (hD : 1415264400 ≤ D) :
   linarith [log_radius195_factor]
 
 
-theorem stronger_dimensions_195 (D : Nat) (hD : 1415264400 ≤ D) :
-    12636289 ≤ Phase485.S28 D ∧ 353816100 ≤ R D ∧
+theorem stronger_dimensions_195 (D : Nat) (hD : 1414963456 ≤ D) :
+    12633602 ≤ Phase485.S28 D ∧ 353740864 ≤ R D ∧
     28*Phase485.S28 D ≤ R D ∧ (R D : Real) ≤ (28000004/1000000 : Real)*Phase485.S28 D ∧
     1000 ≤ radius195 D ∧ 64*radius195 D ≤ 15*Phase485.S28 D := by
-  have hs : 12636289 ≤ Phase485.S28 D := by unfold Phase485.S28 R envelopeR; omega
-  have hr : 353816100 ≤ R D := by unfold R envelopeR; omega
+  have hs : 12633602 ≤ Phase485.S28 D := by unfold Phase485.S28 R envelopeR; omega
+  have hr : 353740864 ≤ R D := by unfold R envelopeR; omega
   have h25 : 28*Phase485.S28 D ≤ R D := by unfold Phase485.S28; omega
   have hf : R D ≤ 28*Phase485.S28 D+27 := by unfold Phase485.S28; omega
   have hn : 1000000*R D ≤ 28000004*Phase485.S28 D := by omega
@@ -104,15 +104,15 @@ theorem stronger_dimensions_195 (D : Nat) (hD : 1415264400 ≤ D) :
   have hi := fourthRoot_identities D
   have ht : (1939/10 : Real) ≤ t := Phase485.fourthRoot_ge_1939 D hD
   have ht3 : (1939/10 : Real)^3 ≤ t^3 := pow_le_pow_left₀ (by norm_num) ht 3
-  have hlo : (40249/100000 : Real)*t^3 ≤ (radius195 D : Real) := by
+  have hlo : (402492/1000000 : Real)*t^3 ≤ (radius195 D : Real) := by
     unfold radius195
     exact Nat.le_ceil _
   have h1000 : (1000 : Real) ≤ radius195 D := by nlinarith only [hlo,ht3]
-  have hceil : (radius195 D : Real) ≤ (402491/1000000 : Real)*t^3 :=
+  have hceil : (radius195 D : Real) ≤ (402493/1000000 : Real)*t^3 :=
     radius_upper_195 D hD
   have hfloor : D ≤ 112*Phase485.S28 D+111 := by unfold Phase485.S28 R envelopeR; omega
   have hfloorR : (D : Real) ≤ 112*(Phase485.S28 D : Real)+111 := by exact_mod_cast hfloor
-  have hgap : (1/5 : Real) ≤ 15*t/112-64*(402491/1000000 : Real) := by
+  have hgap : (1/5 : Real) ≤ 15*t/112-64*(402493/1000000 : Real) := by
     linarith only [ht]
   have hm := mul_le_mul_of_nonneg_right hgap (pow_nonneg (show 0 ≤ t by linarith) 3)
   have he : t^4 = (D : Real) := hi.2.2
@@ -122,11 +122,11 @@ theorem stronger_dimensions_195 (D : Nat) (hD : 1415264400 ≤ D) :
   exact ⟨hs,hr,h25,hK,by exact_mod_cast h1000,by exact_mod_cast hrad⟩
 
 
-theorem count_le_sharp_195 (D : Nat) (hD : 1415264400 ≤ D) :
+theorem count_le_sharp_195 (D : Nat) (hD : 1414963456 ≤ D) :
     ellipsePaddedUpperCount D (radius195 D) (ellipseVerticalBound D (radius195 D)) ≤
       (513300/1000000 : Real)*(D : Real) := by
   let t := fourthRoot D
-  let a : Real := 402491/1000000
+  let a : Real := 402493/1000000
   have hi := fourthRoot_identities D
   have ht : (1939/10 : Real) ≤ t := Phase485.fourthRoot_ge_1939 D hD
   have htpos : 0 < t := by linarith
@@ -168,14 +168,14 @@ theorem count_le_sharp_195 (D : Nat) (hD : 1415264400 ≤ D) :
   dsimp only [a] at hu hpi2 haxis
   nlinarith only [hp,hpi2,hy2,hu,haxis,hsmall1,hsmall3,hsmall4]
 
-theorem count_le_195 (D : Nat) (hD : 1415264400 ≤ D) :
+theorem count_le_195 (D : Nat) (hD : 1414963456 ≤ D) :
     ellipsePaddedUpperCount D (radius195 D) (ellipseVerticalBound D (radius195 D)) ≤
       4*(D : Real) := by
   have h := count_le_sharp_195 D hD
   have hD0 : (0 : Real) ≤ D := by exact_mod_cast Nat.zero_le D
   linarith only [h,hD0]
 
-theorem log_ratio_bounds_195 (D : Nat) (hD : 1415264400 ≤ D) :
+theorem log_ratio_bounds_195 (D : Nat) (hD : 1414963456 ≤ D) :
     0 ≤ Real.log ((R D : Real)/radius195 D) ∧
     Real.log ((R D : Real)/radius195 D) ≤ Real.log D := by
   have hthin : 0 < radius195 D := by
@@ -196,7 +196,7 @@ theorem log_ratio_bounds_195 (D : Nat) (hD : 1415264400 ≤ D) :
   linarith
 
 
-theorem endpoint_error_195 (D : Nat) (hD : 1415264400 ≤ D) :
+theorem endpoint_error_195 (D : Nat) (hD : 1414963456 ≤ D) :
     2*((Phase485.S28 D : Real)-1)/(R D : Real)^2*
       (radius195 D+Real.log ((R D : Real)/radius195 D)) ≤ 594/1000000 := by
   have hd := Phase485.dimensions_195 D hD
@@ -228,10 +228,10 @@ theorem endpoint_error_195 (D : Nat) (hD : 1415264400 ≤ D) :
   convert hdiv using 1
   ring
 
-theorem normalized_upper_195 (D : Nat) (hD : 1415264400 ≤ D) :
+theorem normalized_upper_195 (D : Nat) (hD : 1414963456 ≤ D) :
     enderUpperB (R D) (Phase485.S28 D) (Phase485.S28 D) (radius195 D)
       (4*(D : Real))/comparisonScale (R D) (Phase485.S28 D) ≤
-      (89/112 : Real)*Real.log D-104742/100000 := by
+      (89/112 : Real)*Real.log D-104741/100000 := by
   have hd := Phase485.dimensions_195 D hD
   have hRn : 0 < R D := by omega
   have hSn : 1 ≤ Phase485.S28 D := by omega
@@ -267,7 +267,7 @@ theorem normalized_upper_195 (D : Nat) (hD : 1415264400 ≤ D) :
     ring
   have hmain := mul_le_mul_of_nonneg_right hx
       /- Direct thin-radius logarithm, rather than a padded radius saving. -/
-    (show 0 ≤ (5/4 : Real)*Real.log D-386232/100000 by linarith)
+    (show 0 ≤ (5/4 : Real)*Real.log D-386233/100000 by linarith)
   nlinarith only [hfirst,hend,hrad,hRlog,hdrop,hmain]
 
 
@@ -277,28 +277,28 @@ set_option maxHeartbeats 3000000
 set_option maxRecDepth 10000
 
 def table0 : List ℕ := [
-  322060, 1285971, 1784298, 2166500, 2486709, 2766536, 3017237, 3245569, 3455969, 3651537, 3834543, 4006709, 4169379, 4323623, 4470315, 4610176, 4743808, 4871726, 4994369, 5112115, 5225296, 5334203, 5439092, 5540191, 5637705, 5731816, 5822690, 5910475, 5995308, 6077312, 6156599, 6233275, 6307433, 6379163, 6448544, 6515652, 6580556, 6643321, 6704007, 6762671, 6819363, 6874134, 6927028, 6978088, 7027355, 7074865, 7120654, 7164755, 7207199, 7248015, 7287230, 7324870, 7360959, 7395520, 7428574, 7460142, 7490241, 7518891, 7546106, 7571903, 7596296, 7619299, 7640924, 7661182, 7680086, 7697643, 7713865, 7728759, 7742333, 7754593, 7765547, 7775199, 7783554, 7790617, 7796391, 7800879, 7804083, 7806005, 7806646, 7806005, 7804083, 7800879, 7796391, 7790617, 7783554, 7775199, 7765547, 7754593, 7742333, 7728759, 7713865, 7697643, 7680086, 7661182, 7640924, 7619299, 7596296, 7571903, 7546106, 7518891, 7490241, 7460142, 7428574, 7395520, 7360959, 7324870, 7287230, 7248015, 7207199, 7164755, 7120654, 7074865, 7027355, 6978088, 6927028, 6874134, 6819363, 6762671, 6704007, 6643321, 6580556, 6515652, 6448544, 6379163, 6307433, 6233275, 6156599, 6077312, 5995308, 5910475, 5822690, 5731816, 5637705, 5540191, 5439092, 5334203, 5225296, 5112115, 4994369, 4871726, 4743808, 4610176, 4470315, 4323623, 4169379, 4006709, 3834543, 3651537, 3455969, 3245569, 3017237, 2766536, 2486709, 2166500, 1784298, 1285971, 322060]
+  3128075, 12836855, 17826521, 21651440, 24855278, 27654743, 30162640, 32446646, 34551191, 36507326, 38337773, 40059766, 41686746, 43229444, 44696586, 46095388, 47431897, 48711239, 49937809, 51115407, 52247343, 53336524, 54385520, 55396614, 56371844, 57313042, 58221858, 59099787, 59948184, 60768288, 61561228, 62328042, 63069682, 63787027, 64480887, 65152013, 65801100, 66428795, 67035698, 67622369, 68189330, 68737070, 69266044, 69776678, 70269373, 70744504, 71202421, 71643456, 72067918, 72476098, 72868270, 73244691, 73605603, 73951232, 74281793, 74597485, 74898497, 75185004, 75457172, 75715156, 75959099, 76189138, 76405398, 76607994, 76797036, 76972624, 77134848, 77283794, 77419537, 77542148, 77651689, 77748214, 77831772, 77902405, 77960149, 78005030, 78037073, 78056292, 78062698, 78056292, 78037073, 78005030, 77960149, 77902405, 77831772, 77748214, 77651689, 77542148, 77419537, 77283794, 77134848, 76972624, 76797036, 76607994, 76405398, 76189138, 75959099, 75715156, 75457172, 75185004, 74898497, 74597485, 74281793, 73951232, 73605603, 73244691, 72868270, 72476098, 72067918, 71643456, 71202421, 70744504, 70269373, 69776678, 69266044, 68737070, 68189330, 67622369, 67035698, 66428795, 65801100, 65152013, 64480887, 63787027, 63069682, 62328042, 61561228, 60768288, 59948184, 59099787, 58221858, 57313042, 56371844, 55396614, 54385520, 53336524, 52247343, 51115407, 49937809, 48711239, 47431897, 46095388, 44696586, 43229444, 41686746, 40059766, 38337773, 36507326, 34551191, 32446646, 30162640, 27654743, 24855278, 21651440, 17826521, 12836855, 3128075]
 
 def table1 : List ℕ := [
-  871674, 1519807, 1959544, 2312966, 2615304, 2882675, 3124070, 3345118, 3549621, 3740296, 3919160, 4087764, 4247330, 4398842, 4543106, 4680792, 4812464, 4938604, 5059626, 5175887, 5287704, 5395351, 5499074, 5599090, 5695596, 5788766, 5878759, 5965720, 6049778, 6131053, 6209655, 6285683, 6359230, 6430382, 6499216, 6565806, 6630219, 6692519, 6752763, 6811006, 6867300, 6921691, 6974225, 7024942, 7073882, 7121082, 7166576, 7210396, 7252573, 7293134, 7332108, 7369519, 7405390, 7439745, 7472604, 7503986, 7533911, 7562394, 7589454, 7615104, 7639359, 7662233, 7683737, 7703883, 7722681, 7740143, 7756275, 7771088, 7784588, 7796782, 7807676, 7817276, 7825587, 7832612, 7838355, 7842819, 7846006, 7847917, 7848555, 7847917, 7846006, 7842819, 7838355, 7832612, 7825587, 7817276, 7807676, 7796782, 7784588, 7771088, 7756275, 7740143, 7722681, 7703883, 7683737, 7662233, 7639359, 7615104, 7589454, 7562394, 7533911, 7503986, 7472604, 7439745, 7405390, 7369519, 7332108, 7293134, 7252573, 7210396, 7166576, 7121082, 7073882, 7024942, 6974225, 6921691, 6867300, 6811006, 6752763, 6692519, 6630219, 6565806, 6499216, 6430382, 6359230, 6285683, 6209655, 6131053, 6049778, 5965720, 5878759, 5788766, 5695596, 5599090, 5499074, 5395351, 5287704, 5175887, 5059626, 4938604, 4812464, 4680792, 4543106, 4398842, 4247330, 4087764, 3919160, 3740296, 3549621, 3345118, 3124070, 2882675, 2615304, 2312966, 1959544, 1519807, 871674]
+  8720251, 15200091, 19597009, 23130991, 26154211, 28827812, 31241683, 33452096, 35497081, 37403780, 39192381, 40878390, 42474024, 43989121, 45431737, 46808575, 48125282, 49386665, 50596865, 51759470, 52877620, 53954080, 54991297, 55991452, 56956498, 57888192, 58788117, 59657713, 60498287, 61311033, 62097043, 62857320, 63592788, 64304298, 64992636, 65658531, 66302660, 66925651, 67528088, 68110518, 68673450, 69217358, 69742689, 70249859, 70739259, 71211254, 71666189, 72104388, 72526152, 72931767, 73321502, 73695608, 74054323, 74397868, 74726452, 75040274, 75339516, 75624353, 75894945, 76151446, 76393997, 76622730, 76837769, 77039228, 77227215, 77401826, 77563153, 77711278, 77846276, 77968216, 78077159, 78173158, 78256263, 78326513, 78383944, 78428583, 78460453, 78479569, 78485940, 78479569, 78460453, 78428583, 78383944, 78326513, 78256263, 78173158, 78077159, 77968216, 77846276, 77711278, 77563153, 77401826, 77227215, 77039228, 76837769, 76622730, 76393997, 76151446, 75894945, 75624353, 75339516, 75040274, 74726452, 74397868, 74054323, 73695608, 73321502, 72931767, 72526152, 72104388, 71666189, 71211254, 70739259, 70249859, 69742689, 69217358, 68673450, 68110518, 67528088, 66925651, 66302660, 65658531, 64992636, 64304298, 63592788, 62857320, 62097043, 61311033, 60498287, 59657713, 58788117, 57888192, 56956498, 55991452, 54991297, 53954080, 52877620, 51759470, 50596865, 49386665, 48125282, 46808575, 45431737, 43989121, 42474024, 40878390, 39192381, 37403780, 35497081, 33452096, 31241683, 28827812, 26154211, 23130991, 19597009, 15200091, 8720251]
 
 def width (v i : ℕ) : ℕ :=
-  if v = 37620 then table0[i]?.getD 0 else table1[i]?.getD 0
+  if v = 37616 then table0[i]?.getD 0 else table1[i]?.getD 0
 
-theorem endpoints : (∑ i ∈ range 157, width 37620 i) = 957301856 ∧
-    (∑ i ∈ range 157, width 38025 i) = 967770661 := by decide +kernel
+theorem endpoints : (∑ i ∈ range 157, width 37616 i) = 9571983998 ∧
+    (∑ i ∈ range 157, width 38025 i) = 9677800578 := by decide +kernel
 
 theorem pointCheck : ∀ i ∈ range 157,
-    ((width 37620 i : ℤ)^2 + 10000000000*((i : ℤ)-78)^2 ≤ 40249^2*37620) ∧
-    ((width 38025 i : ℤ)^2 + 10000000000*((i : ℤ)-78)^2 ≤ 40249^2*38025) := by
+    ((width 37616 i : ℤ)^2 + 1000000000000*((i : ℤ)-78)^2 ≤ 402492^2*37616) ∧
+    ((width 38025 i : ℤ)^2 + 1000000000000*((i : ℤ)-78)^2 ≤ 402492^2*38025) := by
   decide +kernel
 
 def chord (v : ℝ) (i : ℕ) : ℝ :=
-  ((38025-v)*width 37620 i+(v-37620)*width 38025 i)/40500000
+  ((38025-v)*width 37616 i+(v-37616)*width 38025 i)/409000000
 
-theorem chord_bound (v : ℝ) (hl : 37620 ≤ v) (hu : v ≤ 38025)
+theorem chord_bound (v : ℝ) (hl : 37616 ≤ v) (hu : v ≤ 38025)
     (i : ℕ) (hi : i ∈ range 157) :
-    (chord v i)^2 + ((i : ℝ)-78)^2 ≤ (40249/100000 : ℝ)^2*v := by
+    (chord v i)^2 + ((i : ℝ)-78)^2 ≤ (402492/1000000 : ℝ)^2*v := by
   obtain ⟨ha,hb⟩ := pointCheck i hi
   have ha' := (Int.cast_le (R := ℝ)).mpr ha
   have hb' := (Int.cast_le (R := ℝ)).mpr hb
@@ -306,21 +306,21 @@ theorem chord_bound (v : ℝ) (hl : 37620 ≤ v) (hu : v ≤ 38025)
   have h1 := mul_le_mul_of_nonneg_left ha' (sub_nonneg.mpr hu)
   have h2 := mul_le_mul_of_nonneg_left hb' (sub_nonneg.mpr hl)
   have h3 := mul_nonneg (mul_nonneg (sub_nonneg.mpr hu) (sub_nonneg.mpr hl))
-    (sq_nonneg ((width 37620 i : ℝ)-width 38025 i))
+    (sq_nonneg ((width 37616 i : ℝ)-width 38025 i))
   unfold chord
   ring_nf at h1 h2 h3 ⊢
   linarith only [h1,h2,h3]
 
-theorem chord_total (v : ℝ) (hl : 37620 ≤ v) (hu : v ≤ 38025) :
+theorem chord_total (v : ℝ) (hl : 37616 ≤ v) (hu : v ≤ 38025) :
     (508929/1000000 : ℝ)*v^2 ≤ ∑ i ∈ range 157, (2*(v*chord v i)-1) := by
-  have ha : (∑ i ∈ range 157, (width 37620 i : ℝ)) = 957301856 := by
+  have ha : (∑ i ∈ range 157, (width 37616 i : ℝ)) = 9571983998 := by
     exact_mod_cast endpoints.1
-  have hb : (∑ i ∈ range 157, (width 38025 i : ℝ)) = 967770661 := by
+  have hb : (∑ i ∈ range 157, (width 38025 i : ℝ)) = 9677800578 := by
     exact_mod_cast endpoints.2
   simp only [chord, sum_sub_distrib, sum_const, card_range, nsmul_eq_mul,
     ← Finset.mul_sum, ← Finset.sum_div, sum_add_distrib, ha, hb]
   push_cast
-  nlinarith only [hl, hu, sq_nonneg (v-37620), mul_nonneg (sub_nonneg.mpr hl) (sub_nonneg.mpr hu)]
+  nlinarith only [hl, hu, sq_nonneg (v-37616), mul_nonneg (sub_nonneg.mpr hl) (sub_nonneg.mpr hu)]
 
 def strip (v : ℝ) (i : ℕ) : Finset (ℤ × ℤ) :=
   let m : ℤ := ⌊v*chord v i⌋
@@ -335,7 +335,7 @@ theorem strip_card (v : ℝ) (i : ℕ) :
   push_cast at hh
   linarith
 
-theorem count_lower_195 (D : Nat) (hD : 1415264400 ≤ D) (hmax : D < 195^4) :
+theorem count_lower_195 (D : Nat) (hD : 1414963456 ≤ D) (hmax : D < 195^4) :
     (508929/1000000 : Real)*(D : Real) ≤ ((ellipsePairs D (radius195 D)).card : Real) := by
   let t := fourthRoot D
   let v := t^2
@@ -344,20 +344,20 @@ theorem count_lower_195 (D : Nat) (hD : 1415264400 ≤ D) (hmax : D < 195^4) :
     change (fourthRoot D ^ 2)^2 = _
     rw [← pow_mul]
     exact (fourthRoot_identities D).2.2
-  have hl : 37620 ≤ v := by
-    have hh : (1415264400 : ℝ) ≤ D := by exact_mod_cast hD
+  have hl : 37616 ≤ v := by
+    have hh : (1414963456 : ℝ) ≤ D := by exact_mod_cast hD
     have hv : 0 ≤ v := sq_nonneg t
     by_contra! h
-    have hp := mul_pos (sub_pos.mpr h) (show 0 < 37620 + v by linarith)
+    have hp := mul_pos (sub_pos.mpr h) (show 0 < 37616 + v by linarith)
     nlinarith only [hh,hd,hp]
   have hu : v ≤ 38025 := by
     have hh : (D : ℝ) < 1445900625 := by exact_mod_cast (show D < 1445900625 by omega)
     nlinarith
-  have hr : (40249/100000 : ℝ)*t^3 ≤ radius195 D := by
+  have hr : (402492/1000000 : ℝ)*t^3 ≤ radius195 D := by
     unfold radius195
-    change (40249/100000 : ℝ)*fourthRoot D^3 ≤ _
-    exact Nat.le_ceil ((40249/100000 : ℝ)*fourthRoot D^3)
-  have hr2 := pow_le_pow_left₀ (show 0 ≤ (40249/100000 : ℝ)*t^3 by
+    change (402492/1000000 : ℝ)*fourthRoot D^3 ≤ _
+    exact Nat.le_ceil ((402492/1000000 : ℝ)*fourthRoot D^3)
+  have hr2 := pow_le_pow_left₀ (show 0 ≤ (402492/1000000 : ℝ)*t^3 by
     have : 0 ≤ t := by linarith
     positivity) hr 2
   have hsub : (range 157).biUnion (strip v) ⊆ ellipsePairs D (radius195 D) := by
@@ -377,7 +377,7 @@ theorem count_lower_195 (D : Nat) (hD : 1415264400 ≤ D) (hmax : D < 195^4) :
     push_cast
     rw [← hd]
     have hc := mul_le_mul_of_nonneg_left (chord_bound v hl hu i hi) (sq_nonneg v)
-    have hrv : (40249/100000 : ℝ)^2*v^3 ≤ (radius195 D : ℝ)^2 := by
+    have hrv : (402492/1000000 : ℝ)^2*v^3 ≤ (radius195 D : ℝ)^2 := by
       unfold v
       ring_nf at hr2 ⊢
       exact hr2
@@ -399,7 +399,7 @@ theorem count_lower_195 (D : Nat) (hD : 1415264400 ≤ D) (hmax : D < 195^4) :
 
 /-- Both genuine source-count obligations, with a stricter lower than
 the interpolation theorem requires. The padded upper remains sufficient. -/
-theorem count_capacity_195 (D : Nat) (hD : 1415264400 ≤ D) (hmax : D < 195^4) :
+theorem count_capacity_195 (D : Nat) (hD : 1414963456 ≤ D) (hmax : D < 195^4) :
     2*R D+Phase485.S28 D < (ellipsePairs D (radius195 D)).card ∧
     2*(ellipsePairs D (radius195 D)).card ≤ 115*Phase485.S28 D := by
   let C := (ellipsePairs D (radius195 D)).card
@@ -416,7 +416,7 @@ theorem count_capacity_195 (D : Nat) (hD : 1415264400 ≤ D) (hmax : D < 195^4) 
   have hfloor : D ≤ 112*Phase485.S28 D+111 := by unfold Phase485.S28 R envelopeR; omega
   have hf : (D : Real) ≤ 112*(Phase485.S28 D : Real)+111 := by exact_mod_cast hfloor
   have hS0 := (stronger_dimensions_195 D hD).1
-  have hS : (12636289 : Real) ≤ Phase485.S28 D := by exact_mod_cast hS0
+  have hS : (12633602 : Real) ≤ Phase485.S28 D := by exact_mod_cast hS0
   have hlt : (2 : Real)*(R D : Real)+(Phase485.S28 D : Real) < (C : Real) := by
     dsimp [C]
     linarith only [hlo,hr,hs,hDp]
@@ -427,7 +427,7 @@ theorem count_capacity_195 (D : Nat) (hD : 1415264400 ≤ D) (hmax : D < 195^4) 
 
 /-- The actual aspect-28 integer trace Gram is positive on the wider
 geometry domain, with no class-number-one assumption. -/
-theorem gram_pos_195 (D : Nat) (hD : 1415264400 ≤ D) (hmax : D < 195^4) :
+theorem gram_pos_195 (D : Nat) (hD : 1414963456 ≤ D) (hmax : D < 195^4) :
     0 < (integerRectangularTraceGram
       (ellipsePairs D (radius195 D)) D (Phase485.S28 D) (R D) (Phase485.S28 D)).det := by
   have hc := (count_capacity_195 D hD hmax).1
@@ -451,16 +451,16 @@ set_option autoImplicit false
 noncomputable section
 
 /-- One actual source chart: R=floor(D/4), S=floor(R/28),
-rho=ceil(.40249*D^(3/4)). No old aspect-25 observable is substituted. -/
+rho=ceil(.402492*D^(3/4)). No old aspect-25 observable is substituted. -/
 def originalSourceValue (D : Nat) : Real :=
   Real.log ((integerRectangularTraceGram
     (ellipsePairs D (Phase490.radius195 D)) D
     (Phase485.S28 D) (Tuned.R D) (Phase485.S28 D)).det : Real) /
       comparisonScale (Tuned.R D) (Phase485.S28 D)
 
-theorem thin_original_gram_upper_195 (D : Nat) (hD : 1415264400 ≤ D) (hmax : D < 195^4) :
+theorem thin_original_gram_upper_195 (D : Nat) (hD : 1414963456 ≤ D) (hmax : D < 195^4) :
     originalSourceValue D ≤
-      (89/112 : Real)*Real.log D-104742/100000-2540/100000 := by
+      (89/112 : Real)*Real.log D-104741/100000-25449/1000000 := by
   unfold originalSourceValue
   obtain ⟨hs,hr,h28,hK,hrho,hrhoS⟩ := Phase490.stronger_dimensions_195 D hD
   have hD0 : 0 < D := by omega
@@ -485,7 +485,7 @@ theorem thin_original_gram_upper_195 (D : Nat) (hD : 1415264400 ≤ D) (hmax : D
   linarith only [hupper,Phase490.normalized_upper_195 D hD]
 
 theorem original_source_corrected_lower_195
-    (D : Nat) (hD : 1415264400 ≤ D) (hmax : D < 195^4)
+    (D : Nat) (hD : 1414963456 ≤ D) (hmax : D < 195^4)
     [Fact ((D : Int)%4=3)] (hsq : Squarefree D)
     (hc : NumberField.classNumber (QuadraticField (((D : Int)+1)/4)) = 1) :
     (9999999/10000000 : Real)*Real.log D-593061/100000+

@@ -216,11 +216,11 @@ theorem factorialLower_large (R : Nat) (hR : 100000000 ≤ R)
   nlinarith [sq_nonneg (R : Real)]
 
 theorem rawPrimeMassLower_large (R S : Nat) (K : Real)
-    (hR : 353800000 ≤ R) (hS : 10000000 ≤ S) (_hK : 0 ≤ K)
+    (hR : 353700000 ≤ R) (hS : 10000000 ≤ S) (_hK : 0 ≤ K)
     (hRS : (R : Real) ≤ K*S) (hlog : 2 ≤ Real.log R) :
     (9999999/10000000 : Real)*Real.log R-(329102/100000+(134281/3000000)*K) ≤
       rawPrimeMassLower R S FirstEnderInterval.tailBudget/comparisonScale R S := by
-  have hr : (353800000 : Real) ≤ R := by exact_mod_cast hR
+  have hr : (353700000 : Real) ≤ R := by exact_mod_cast hR
   have hs : (10000000 : Real) ≤ S := by exact_mod_cast hS
   have hr0 : (0 : Real) ≤ R := Nat.cast_nonneg _
   have hs0 : (0 : Real) ≤ S := Nat.cast_nonneg _
