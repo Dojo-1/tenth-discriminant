@@ -50,9 +50,9 @@ theorem section_max (b : ℕ) (hb : 0 < b) {x v : ℝ} (hx : 0 ≤ x) (hv : 0 �
   rw [he,mul_pow, pow_succ ((b : ℝ)/(b+1))] at h
   apply le_of_not_gt
   intro hbad
-  apply (mul_lt_mul_of_pos_left hbad hp).not_ge
+  apply not_le_of_gt (mul_lt_mul_of_pos_left hbad hp)
   unfold sectionConstant
-  convert h using 1 <;> simp only [div_eq_mul_inv] <;> ring
+  convert h using 1 <;> ring
 
 /-- Split off the path parameter before applying the sectional maximum.
 This leaves the decay needed for the lower derivatives. -/
@@ -131,6 +131,46 @@ theorem sectional_descent (b S m r s rho : ℕ) (hb : 0 < b) (hs : s ≤ S)
   have hmul := mul_le_mul_of_nonneg_left hsc (Nat.cast_nonneg (α := ℝ) (r.descFactorial m))
   exact hmul.trans_eq (by ring)
 
+theorem power_le_rising (p h : ℕ) : (p+1)^h ≤ (p+1).ascFactorial h := by
+  induction h with
+  | zero => simp
+  | succ h ih =>
+    rw [pow_succ', Nat.ascFactorial_succ]
+    exact Nat.mul_le_mul (by omega) ih
+
+/-- Uniform in every derivative column, without any exponential penalty. -/
+theorem uniform_jet (b S m r s rho : ℕ) (hb : 0 < b) (hs : s ≤ S)
+    (hr : m+s+2*(b*S) ≤ r) (z : ℂ) (hz : ‖z‖ ≤ (rho : ℝ))
+    (hsmall : 64*rho ≤ 15*S) (j : ℕ) (hj : j ≤ m) :
+    ‖((derivative^[j]) (row ((rho : ℤ)^2) m r s (conj z))).eval z‖ ≤
+      (r.descFactorial m : ℝ) * (rho : ℝ)^(r-m-s+2*s) * (sectionConstant b)^s := by
+  have hd := sectional_descent b S m r s rho hb hs hr z hz (m-j) (by omega)
+  rw [show m-(m-j) = j by omega] at hd
+  apply hd.trans
+  have hpos : (0 : ℝ) < ((b*S+1).ascFactorial (m-j) : ℝ) := by
+    exact_mod_cast Nat.ascFactorial_pos (b*S) (m-j)
+  apply (div_le_iff₀ hpos).mpr
+  have hc : 0 ≤ sectionConstant b := by unfold sectionConstant; positivity
+  apply mul_le_mul_of_nonneg_left _ (by positivity)
+  have hbs : S ≤ b*S := by simpa using Nat.mul_le_mul_right S hb
+  have hnat : rho^(m-j) ≤ (b*S+1).ascFactorial (m-j) :=
+    (Nat.pow_le_pow_left (show rho ≤ b*S+1 by omega) _).trans (power_le_rising _ _)
+  exact (pow_le_pow_left₀ (norm_nonneg z) hz (m-j)).trans (by exact_mod_cast hnat)
+
+/-- The bound on a transformed row, written as a real change of basis
+acting on the original rectangular ordinary jets. -/
+theorem matrix_jet_bound (R S m b rho : ℕ) (active : Fin (R*S) → Prop)
+    [DecidablePred active] (valid : ∀ i, active i → m+i.val%S ≤ i.val/S)
+    (i : Fin (R*S)) (ha : active i) (hb : 0 < b) (hS : 0 < S)
+    (hr : m+i.val%S+2*(b*S) ≤ i.val/S) (z : ℂ) (hz : ‖z‖ ≤ (rho : ℝ))
+    (hsmall : 64*rho ≤ 15*S) (j : ℕ) (hj : j ≤ m) :
+    ‖∑ h : Fin (R*S), (matrix R S m ((rho : ℤ)^2) active i h : ℂ) *
+      ((derivative^[j]) (X^(h.val/S)*C (conj z)^(h.val%S))).eval z‖ ≤
+      ((i.val/S).descFactorial m : ℝ) *
+        (rho : ℝ)^(i.val/S-m-i.val%S+2*(i.val%S)) * (sectionConstant b)^(i.val%S) := by
+  rw [jet_action R S m ((rho : ℤ)^2) active valid i ha (conj z) z j]
+  exact uniform_jet b S m _ _ rho hb (Nat.mod_lt i.val hS).le hr z hz hsmall j hj
+
 end
 end TenthDiscriminant.Phase498
 
@@ -148,3 +188,5 @@ end TenthDiscriminant.Phase498
 #print axioms TenthDiscriminant.Phase498.section_max
 #print axioms TenthDiscriminant.Phase498.radial_scalar
 #print axioms TenthDiscriminant.Phase498.sectional_descent
+#print axioms TenthDiscriminant.Phase498.uniform_jet
+#print axioms TenthDiscriminant.Phase498.matrix_jet_bound
