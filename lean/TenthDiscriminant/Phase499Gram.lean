@@ -184,8 +184,7 @@ theorem section_valid (S r s : ℕ) (hS : 0 < S) (h : selected S r s) :
 theorem twelve_sections (R S rho : ℕ) (Q : Finset (ℤ × ℤ)) (D : ℕ) (hD : 0 < D)
     (hR : 1 ≤ R) (hS : 12633602 ≤ S) (hrho : 1000 ≤ rho)
     (hs : 64*rho ≤ 15*S) (hcard : 2*(R-1)+(S-1) < Q.card)
-    (hbound : ∀ q ∈ Q, ‖pairEval D q‖ ≤ rho)
- :
+    (hbound : ∀ q ∈ Q, ‖pairEval D q‖ ≤ rho) :
     Real.log ((integerRectangularTraceGram Q D S R S).det : ℝ) ≤
       ∑ i : Fin (R*S), Real.log (2*(Q.card : ℝ)*S*
         (if selected S (i.val/S) (i.val%S) then (envelope rho S (indexOfRow S (i.val/S) (i.val%S)) (i.val/S) (i.val%S))^2
@@ -196,6 +195,77 @@ theorem twelve_sections (R S rho : ℕ) (Q : Finset (ℤ × ℤ)) (D : ℕ) (hD 
     (fun i h => by have := hv i h; omega) Q D hD hR hS hrho hs hcard hbound
     (fun i => indexOfRow S (i.val/S) (i.val%S)) (fun _ h => h.1) hv
 
+
+/-- The selected jet pays the same trace and point-count prefactor as
+the radial estimate. Only the squared envelope needs comparison. -/
+theorem relative_square (rho S b r s : ℕ) (hp : 0 < rho)
+    (hS : 12633602 ≤ S) (hs : 64*rho ≤ 15*S) (hr : S-1+s ≤ r) :
+    (envelope rho S b r s)^2 ≤
+      Phase484.rowSquareBound rho S r s * (2*Phase498.sectionConstant b)^(2*s) := by
+  have hb : (1:ℝ) ≤ Phase484.radialBase S r * 2 := by
+    unfold Phase484.radialBase
+    split
+    · unfold Phase442.radialBand
+      have hh : (0:ℝ) ≤ 64 / (Phase443.rowIndex S r : ℝ) := by positivity
+      linarith
+    · norm_num
+  have hc : 0 ≤ Phase498.sectionConstant b := by
+    unfold Phase498.sectionConstant
+    positivity
+  have hd := Phase484.derivative_square_le rho S r (S-1) hp hS hs (by omega) (by omega)
+  have hw : Phase498.sectionConstant b ^ (2*s) ≤
+      (Phase484.radialBase S r * (2*Phase498.sectionConstant b))^(2*s) := by
+    apply pow_le_pow_left₀ hc
+    rw [← mul_assoc]
+    exact le_mul_of_one_le_left hc hb
+  have he : envelope rho S b r s ^ 2 =
+      Phase498.sectionConstant b ^ (2*s) * ((r.descFactorial (S-1) : ℝ)^2 *
+        (rho : ℝ)^(2*(r+s-(S-1)))) := by
+    have e : r-(S-1)-s+2*s = r+s-(S-1) := by omega
+    unfold envelope
+    rw [e]
+    simp only [mul_pow, ← pow_mul, Nat.mul_comm s 2, Nat.mul_comm (r+s-(S-1)) 2]
+    ring
+  rw [he, Phase434.factorial_term_identity rho r s (S-1) hp (by omega)]
+  calc
+    _ ≤ (Phase484.radialBase S r * (2*Phase498.sectionConstant b))^(2*s) *
+        ((rho:ℝ)^(2*(r+s)) * Phase484.cappedFactor rho S r) := by
+      exact mul_le_mul hw (mul_le_mul_of_nonneg_left hd (by positivity))
+        (by positivity) (le_trans (by positivity) hw)
+    _ = _ := by
+      unfold Phase484.rowSquareBound
+      rw [mul_pow (Phase484.radialBase S r)]
+      ring
+
+/-- Multiplicative correction to each former diagonal bound. -/
+theorem corrected_sum (R S rho : ℕ) (Q : Finset (ℤ × ℤ)) (D : ℕ) (hD : 0 < D)
+    (hR : 1 ≤ R) (hS : 12633602 ≤ S) (hrho : 1000 ≤ rho)
+    (hs : 64*rho ≤ 15*S) (hcard : 2*(R-1)+(S-1) < Q.card)
+    (hbound : ∀ q ∈ Q, ‖pairEval D q‖ ≤ rho) :
+    Real.log ((integerRectangularTraceGram Q D S R S).det : ℝ) ≤
+      ∑ i : Fin (R*S), Real.log (2*(Q.card : ℝ)*S*
+        Phase484.rowSquareBound rho S (i.val/S) (i.val%S) *
+        (if selected S (i.val/S) (i.val%S)
+         then (2*Phase498.sectionConstant (indexOfRow S (i.val/S) (i.val%S)))^(2*(i.val%S))
+         else 1)) := by
+  refine (twelve_sections R S rho Q D hD hR hS hrho hs hcard hbound).trans ?_
+  apply Finset.sum_le_sum
+  intro i _
+  by_cases h : selected S (i.val/S) (i.val%S)
+  · rw [if_pos h, if_pos h, mul_assoc (2*(Q.card : ℝ)*S)]
+    have hv := section_valid _ _ _ (by omega) h
+    have hc : 0 < Q.card := by omega
+    have hb : 0 < indexOfRow S (i.val/S) (i.val%S) := h.1
+    have hf : 0 < (i.val/S).descFactorial (S-1) := by
+      exact Nat.pos_of_ne_zero (mt Nat.descFactorial_eq_zero_iff_lt.mp (by omega))
+    have hp : 0 < rho := by omega
+    apply Real.log_le_log
+    · unfold envelope Phase498.sectionConstant
+      positivity
+    apply mul_le_mul_of_nonneg_left _ (by positivity)
+    exact relative_square rho S _ _ _ hp hS hs (by omega)
+  · rw [if_neg h, if_neg h, mul_one]
+
 end
 end TenthDiscriminant.Phase499
 #print axioms TenthDiscriminant.Phase499.diagonal
@@ -205,3 +275,6 @@ end TenthDiscriminant.Phase499
 #print axioms TenthDiscriminant.Phase499.integer_log_upper
 #print axioms TenthDiscriminant.Phase499.section_valid
 #print axioms TenthDiscriminant.Phase499.twelve_sections
+
+#print axioms TenthDiscriminant.Phase499.relative_square
+#print axioms TenthDiscriminant.Phase499.corrected_sum
