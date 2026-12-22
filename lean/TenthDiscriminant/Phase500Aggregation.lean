@@ -177,7 +177,7 @@ theorem normalized_gram_upper (Q : Finset (Int × Int)) (D R S rho : Nat) (n : R
     (∑ r ∈ Finset.range R, ∑ s ∈ Finset.range S,
       Real.log (2*n*S*rowSquareBound rho S r s)) ≤
       (∑ r ∈ Finset.range R, ∑ s ∈ Finset.range S,
-      (SharpRadialDetBound.rowLog S rho n r s - (2*s : Nat)*radialLoss S r -
+      (SharpRadialDetBound.rowLog S rho n r s - (2*s : Nat)*Phase484.radialLoss S r -
         factLinear S*invActive rho S r-factQuadratic S*invSqActive rho S r)) -
         (S : ℝ)*(∑ r ∈ Finset.range R, shortCredit rho S r) := by
     rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
@@ -190,22 +190,22 @@ theorem normalized_gram_upper (Q : Finset (Int × Int)) (D R S rho : Nat) (n : R
     intro s _
     exact row_log_le rho S r s n (by omega) (by omega) hnpos hrho hrhoS hS
   have hinner (r : Nat) :
-    (∑ s ∈ Finset.range S, (2*s : Nat)*radialLoss S r) =
-      (S : Real)*((S : Real)-1)*radialLoss S r := by
+    (∑ s ∈ Finset.range S, (2*s : Nat)*Phase484.radialLoss S r) =
+      (S : Real)*((S : Real)-1)*Phase484.radialLoss S r := by
     push_cast
     rw [← Finset.sum_mul,← Finset.mul_sum,sum_linear_real]
     ring
   have hsum :
       (∑ r ∈ Finset.range R, ∑ s ∈ Finset.range S,
-        (SharpRadialDetBound.rowLog S rho n r s - (2*s : Nat)*radialLoss S r -
+        (SharpRadialDetBound.rowLog S rho n r s - (2*s : Nat)*Phase484.radialLoss S r -
           factLinear S*invActive rho S r-factQuadratic S*invSqActive rho S r)) =
       (∑ r ∈ Finset.range R, ∑ s ∈ Finset.range S,SharpRadialDetBound.rowLog S rho n r s) -
-      (S : Real)*(((S : Real)-1)*(∑ r ∈ Finset.range R,radialLoss S r) +
+      (S : Real)*(((S : Real)-1)*(∑ r ∈ Finset.range R,Phase484.radialLoss S r) +
        factLinear S*(∑ r ∈ Finset.range R,invActive rho S r) +
        factQuadratic S*(∑ r ∈ Finset.range R,invSqActive rho S r)) := by
     simp only [Finset.sum_sub_distrib,hinner,Finset.sum_const,Finset.card_range,nsmul_eq_mul]
-    have e0 : (∑ r ∈ Finset.range R, (S : Real)*((S : Real)-1)*radialLoss S r) =
-        (S : Real)*((S : Real)-1)*(∑ r ∈ Finset.range R,radialLoss S r) := by
+    have e0 : (∑ r ∈ Finset.range R, (S : Real)*((S : Real)-1)*Phase484.radialLoss S r) =
+        (S : Real)*((S : Real)-1)*(∑ r ∈ Finset.range R,Phase484.radialLoss S r) := by
       rw [Finset.mul_sum]
     have e1 : (∑ r ∈ Finset.range R, (S : Real)*(factLinear S*invActive rho S r)) =
         (S : Real)*factLinear S*(∑ r ∈ Finset.range R,invActive rho S r) := by
@@ -227,7 +227,7 @@ theorem normalized_gram_upper (Q : Finset (Int × Int)) (D R S rho : Nat) (n : R
   have hp := (le_div_iff₀ (sq_pos_of_pos hr)).1 hpen
   have hscaled := mul_le_mul_of_nonneg_left hp hs.le
   have hpen' : (2438/100000 : Real)*comparisonScale R S ≤
-      (S : Real)*(((S : Real)-1)*(∑ r ∈ Finset.range R,radialLoss S r) +
+      (S : Real)*(((S : Real)-1)*(∑ r ∈ Finset.range R,Phase484.radialLoss S r) +
        factLinear S*(∑ r ∈ Finset.range R,invActive rho S r) +
        factQuadratic S*(∑ r ∈ Finset.range R,invSqActive rho S r)) := by
     unfold comparisonScale
