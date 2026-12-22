@@ -60,7 +60,7 @@ theorem original_source_corrected_lower_193
   have hlog : 2 ≤ Real.log (Tuned.R D) := by linarith only [hlogR,hlogD]
   have hsource := Phase501.original_source_lower D (Phase501.radius193 D)
     (Tuned.R D) (Phase485.S28 D) hsq hc (by omega)
-    (Tuned.strict_inertness D) hr (by omega) h28 hK hlog hC hselect hpositive
+    (Tuned.strict_inertness D) (by omega) (by omega) h28 hK hlog hC hselect hpositive
   have htwo := Phase408.log_two_sharp.1
   linarith only [hsource,hlogR,htwo]
 

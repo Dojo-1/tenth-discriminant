@@ -144,7 +144,7 @@ theorem normalized_gram_upper (Q : Finset (Int × Int)) (D R S rho : Nat) (n : R
   have hs : (0 : Real) < S := by exact_mod_cast hSn
   have hr : (0 : Real) < R := by exact_mod_cast hRn
   have hscale := comparisonScale_pos R S hRn hSn
-  have hu := corrected_sum R S rho Q D hD (by omega) hS hrho hrhoS hcard hbound
+  have hu := corrected_sum R S rho Q D hD (by omega) hS hrho (by omega) hcard hbound
   have hc : 0 < Q.card := by omega
   have hcomp : Real.log ((integerRectangularTraceGram Q D S R S).det : Real) ≤
       (∑ i : Fin (R*S), Real.log (2*n*S*rowSquareBound rho S (i.val/S) (i.val%S))) -

@@ -434,7 +434,7 @@ theorem cappedFactor_pos (rho S r : ℕ) (hp : 0 < rho) (hs : 1 ≤ S) :
   · exact Phase434.derivativeFactor_pos rho S r hp hs
 
 theorem original_derivative_square_le (rho S r j : Nat) (hrho : 0 < rho)
-    (hS : 12000000 ≤ S) (_hrhoS : 64*rho ≤ 15*S)
+    (hS : 12000000 ≤ S) (_hrhoS : rho ≤ S)
     (hj : j < S) (hjr : j ≤ r) :
     ((r.descFactorial j : Real)/(rho : Real)^j)^2 ≤ Phase434.derivativeFactor rho S r := by
   unfold Phase434.derivativeFactor
@@ -447,7 +447,7 @@ theorem original_derivative_square_le (rho S r j : Nat) (hrho : 0 < rho)
     exact (mul_le_mul_left (pow_pos hp (2*(r+0)))).1 h
 
 theorem derivative_square_le (rho S r j : Nat) (hrho : 0 < rho)
-    (hS : 12000000 ≤ S) (_hrhoS : 64*rho ≤ 15*S)
+    (hS : 12000000 ≤ S) (_hrhoS : rho ≤ S)
     (hj : j < S) (hjr : j ≤ r) :
     ((r.descFactorial j : Real)/(rho : Real)^j)^2 ≤ cappedFactor rho S r := by
   unfold cappedFactor
@@ -637,7 +637,7 @@ theorem rowSquareBound_pos (rho S r s : Nat) (hrho : 0 < rho)
 same squared jet, so there is no addition of overlapping divisors or
 assumption that separate maxima occur at the same column. -/
 theorem actual_jet_square (rho S r s j : Nat) (hrho : 1000 ≤ rho)
-    (hS : 12000000 ≤ S) (hrhoS : 64*rho ≤ 15*S) (hs : s < S) (hj : j < S)
+    (hS : 12000000 ≤ S) (hrhoS : rho ≤ S) (hs : s < S) (hj : j < S)
     (z : Complex) (hz : ‖z‖ ≤ rho) :
     ‖RadialJetMajorant.jet (rho^2/2 : Nat) r s j z‖^2 ≤
       rowSquareBound rho S r s := by
@@ -662,7 +662,7 @@ theorem actual_jet_square (rho S r s j : Nat) (hrho : 1000 ≤ rho)
     simpa using (rowSquareBound_pos rho S r s hp (by omega)).le
 
 theorem actual_diagonal (Q : Finset (Int × Int)) (D R S rho : Nat)
-    (hrho : 1000 ≤ rho) (hS : 12000000 ≤ S) (hrhoS : 64*rho ≤ 15*S)
+    (hrho : 1000 ≤ rho) (hS : 12000000 ≤ S) (hrhoS : rho ≤ S)
     (hbound : ∀ q ∈ Q, ‖pairEval D q‖ ≤ rho) (i : Fin (R*S)) :
     ((RadialOperator.gram Q D S R S (rho^2/2 : Nat)).map (Int.castRingHom Real)) i i ≤
       2*(Q.card : Real)*S*rowSquareBound rho S (i.val/S) (i.val%S) := by
@@ -703,7 +703,7 @@ theorem integer_log_upper (Q : Finset (Int × Int)) (D R S rho : Nat) (n : Real)
     apply Finset.sum_le_sum
     intro i hi
     apply Real.log_le_log (hd i)
-    have hb := actual_diagonal Q D R S rho hrho hS hrhoS hbound i
+    have hb := actual_diagonal Q D R S rho hrho hS (by omega) hbound i
     have hbpos := rowSquareBound_pos rho S (i.val/S) (i.val%S) (by omega) (by omega)
     dsimp only [H]
     apply hb.trans

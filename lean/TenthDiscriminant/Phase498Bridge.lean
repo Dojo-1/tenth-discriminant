@@ -141,7 +141,7 @@ theorem power_le_rising (p h : ℕ) : (p+1)^h ≤ (p+1).ascFactorial h := by
 /-- Uniform in every derivative column, without any exponential penalty. -/
 theorem uniform_jet (b S m r s rho : ℕ) (hb : 0 < b) (hs : s ≤ S)
     (hr : m+s+2*(b*S) ≤ r) (z : ℂ) (hz : ‖z‖ ≤ (rho : ℝ))
-    (hsmall : 64*rho ≤ 15*S) (j : ℕ) (hj : j ≤ m) :
+    (hsmall : rho ≤ S) (j : ℕ) (hj : j ≤ m) :
     ‖((derivative^[j]) (row ((rho : ℤ)^2) m r s (conj z))).eval z‖ ≤
       (r.descFactorial m : ℝ) * (rho : ℝ)^(r-m-s+2*s) * (sectionConstant b)^s := by
   have hd := sectional_descent b S m r s rho hb hs hr z hz (m-j) (by omega)
@@ -163,7 +163,7 @@ theorem matrix_jet_bound (R S m b rho : ℕ) (active : Fin (R*S) → Prop)
     [DecidablePred active] (valid : ∀ i, active i → m+i.val%S ≤ i.val/S)
     (i : Fin (R*S)) (ha : active i) (hb : 0 < b) (hS : 0 < S)
     (hr : m+i.val%S+2*(b*S) ≤ i.val/S) (z : ℂ) (hz : ‖z‖ ≤ (rho : ℝ))
-    (hsmall : 64*rho ≤ 15*S) (j : ℕ) (hj : j ≤ m) :
+    (hsmall : rho ≤ S) (j : ℕ) (hj : j ≤ m) :
     ‖∑ h : Fin (R*S), (matrix R S m ((rho : ℤ)^2) active i h : ℂ) *
       ((derivative^[j]) (X^(h.val/S)*C (conj z)^(h.val%S))).eval z‖ ≤
       ((i.val/S).descFactorial m : ℝ) *

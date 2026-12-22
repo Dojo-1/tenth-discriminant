@@ -83,7 +83,7 @@ def envelope (rho S b r s : ℕ) : ℝ :=
     Phase498.sectionConstant b ^ s
 
 theorem active_diagonal (P : Finset ℂ) (hP : ∀ z ∈ P, ‖z‖ ≤ (rho : ℝ))
-    (hS : 0 < S) (hs : 64*rho ≤ 15*S) (i : Fin (R*S)) (ha : active i)
+    (hS : 0 < S) (hs : rho ≤ S) (i : Fin (R*S)) (ha : active i)
     (b : ℕ) (hb : 0 < b) (hr : S-1+i.val%S+2*(b*S) ≤ i.val/S) :
     let A := mixed R S rho active
     (A * rectangularTraceGram P S R S * A.transpose) i i ≤
@@ -119,7 +119,7 @@ theorem inactive_diagonal (Q : Finset (ℤ × ℤ)) (D : ℕ) (hD : 0 < D)
 the earlier radial and derivative estimate on the same integer determinant. -/
 theorem integer_log_upper (Q : Finset (ℤ × ℤ)) (D : ℕ) (hD : 0 < D)
     (hR : 1 ≤ R) (hS : 12000000 ≤ S) (hrho : 1000 ≤ rho)
-    (hs : 64*rho ≤ 15*S) (hcard : 2*(R-1)+(S-1) < Q.card)
+    (hs : rho ≤ S) (hcard : 2*(R-1)+(S-1) < Q.card)
     (hbound : ∀ q ∈ Q, ‖pairEval D q‖ ≤ rho)
     (band : Fin (R*S) → ℕ) (hb : ∀ i, active i → 0 < band i)
     (hr : ∀ i, active i → S-1+i.val%S+2*(band i*S) ≤ i.val/S) :
@@ -183,7 +183,7 @@ theorem section_valid (S r s : ℕ) (hS : 0 < S) (h : selected S r s) :
 
 theorem twelve_sections (R S rho : ℕ) (Q : Finset (ℤ × ℤ)) (D : ℕ) (hD : 0 < D)
     (hR : 1 ≤ R) (hS : 12000000 ≤ S) (hrho : 1000 ≤ rho)
-    (hs : 64*rho ≤ 15*S) (hcard : 2*(R-1)+(S-1) < Q.card)
+    (hs : rho ≤ S) (hcard : 2*(R-1)+(S-1) < Q.card)
     (hbound : ∀ q ∈ Q, ‖pairEval D q‖ ≤ rho) :
     Real.log ((integerRectangularTraceGram Q D S R S).det : ℝ) ≤
       ∑ i : Fin (R*S), Real.log (2*(Q.card : ℝ)*S*
@@ -199,7 +199,7 @@ theorem twelve_sections (R S rho : ℕ) (Q : Finset (ℤ × ℤ)) (D : ℕ) (hD 
 /-- The selected jet pays the same trace and point-count prefactor as
 the radial estimate. Only the squared envelope needs comparison. -/
 theorem relative_square (rho S b r s : ℕ) (hp : 0 < rho)
-    (hS : 12000000 ≤ S) (hs : 64*rho ≤ 15*S) (hr : S-1+s ≤ r) :
+    (hS : 12000000 ≤ S) (hs : rho ≤ S) (hr : S-1+s ≤ r) :
     (envelope rho S b r s)^2 ≤
       Phase484.rowSquareBound rho S r s * (2*Phase498.sectionConstant b)^(2*s) := by
   have hb : (1:ℝ) ≤ Phase484.radialBase S r * 2 := by
@@ -240,7 +240,7 @@ theorem relative_square (rho S b r s : ℕ) (hp : 0 < rho)
 /-- Multiplicative correction to each former diagonal bound. -/
 theorem corrected_sum (R S rho : ℕ) (Q : Finset (ℤ × ℤ)) (D : ℕ) (hD : 0 < D)
     (hR : 1 ≤ R) (hS : 12000000 ≤ S) (hrho : 1000 ≤ rho)
-    (hs : 64*rho ≤ 15*S) (hcard : 2*(R-1)+(S-1) < Q.card)
+    (hs : rho ≤ S) (hcard : 2*(R-1)+(S-1) < Q.card)
     (hbound : ∀ q ∈ Q, ‖pairEval D q‖ ≤ rho) :
     Real.log ((integerRectangularTraceGram Q D S R S).det : ℝ) ≤
       ∑ i : Fin (R*S), Real.log (2*(Q.card : ℝ)*S*
