@@ -13,11 +13,11 @@ private theorem log_nat (p : ℕ) : 0 ≤ Real.log (p : ℝ) := by
   · simp [hp]
   exact Real.log_nonneg (by exact_mod_cast (show 1 ≤ p by omega))
 
-theorem original_source_lower (D rho R S : Nat)
+theorem original_source_lower_of_aspect (D rho R S : Nat)
     [Fact ((D : Int)%4=3)] (hsq : Squarefree D)
     (hc : NumberField.classNumber (QuadraticField (((D : Int)+1)/4))=1)
     (hD : 0 < D) (hRcut : (R : Int) < ((D : Int)+1)/4)
-    (hRbig : 330000000 ≤ R) (hSbig : 10000000 ≤ S)
+    (hSbig : 10000000 ≤ S)
     (h28 : 28*S ≤ R) (hK : (R : Real) ≤ (28000004/1000000 : Real)*S)
     (hlog : 2 ≤ Real.log R)
     (hC : 0 < (ellipsePairs D rho).card)
@@ -29,6 +29,7 @@ theorem original_source_lower (D rho R S : Nat)
       8370/1000000 ≤
       Real.log ((integerRectangularTraceGram (ellipsePairs D rho) D S R S).det : Real)/
         comparisonScale R S := by
+  have hRbig : 198000000 ≤ R := by omega
   have hR : 0 < R := by omega
   have hS : 0 < S := by omega
   have hs : (0 : Real) ≤ S := Nat.cast_nonneg _
@@ -66,6 +67,25 @@ theorem original_source_lower (D rho R S : Nat)
   simp only [add_div] at hscaled
   linarith only [hscaled,hraw,h35,hres,hbin,hh,hcol]
 
+
+/-- Retain the earlier interface for existing callers. -/
+theorem original_source_lower (D rho R S : Nat)
+    [Fact ((D : Int)%4=3)] (hsq : Squarefree D)
+    (hc : NumberField.classNumber (QuadraticField (((D : Int)+1)/4))=1)
+    (hD : 0 < D) (hRcut : (R : Int) < ((D : Int)+1)/4)
+    (_hRbig : 330000000 ≤ R) (hSbig : 10000000 ≤ S)
+    (h28 : 28*S ≤ R) (hK : (R : Real) ≤ (28000004/1000000 : Real)*S)
+    (hlog : 2 ≤ Real.log R)
+    (hC : 0 < (ellipsePairs D rho).card)
+    (hcap : R*S ≤ (ellipsePairs D rho).card*S)
+    (hdet : 0 < (integerRectangularTraceGram (ellipsePairs D rho) D S R S).det) :
+    (999997/1000000 : Real)*Real.log R-
+      (329107/100000+(134281/3000000)*(28000004/1000000))+
+      9189/100000+22793/100000+Real.log 2/4+
+      8370/1000000 ≤
+      Real.log ((integerRectangularTraceGram (ellipsePairs D rho) D S R S).det : Real)/
+        comparisonScale R S := by
+  exact original_source_lower_of_aspect D rho R S hsq hc hD hRcut hSbig h28 hK hlog hC hcap hdet
 
 end
 end TenthDiscriminant.Phase501
