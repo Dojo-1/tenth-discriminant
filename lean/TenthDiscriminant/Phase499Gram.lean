@@ -118,7 +118,7 @@ theorem inactive_diagonal (Q : Finset (ℤ × ℤ)) (D : ℕ) (hD : 0 < D)
 /-- Every active row may use its own section. The remaining rows retain
 the earlier radial and derivative estimate on the same integer determinant. -/
 theorem integer_log_upper (Q : Finset (ℤ × ℤ)) (D : ℕ) (hD : 0 < D)
-    (hR : 1 ≤ R) (hS : 12000000 ≤ S) (hrho : 1000 ≤ rho)
+    (hR : 1 ≤ R) (hS : 10000000 ≤ S) (hrho : 1000 ≤ rho)
     (hs : rho ≤ S) (hcard : 2*(R-1)+(S-1) < Q.card)
     (hbound : ∀ q ∈ Q, ‖pairEval D q‖ ≤ rho)
     (band : Fin (R*S) → ℕ) (hb : ∀ i, active i → 0 < band i)
@@ -182,7 +182,7 @@ theorem section_valid (S r s : ℕ) (hS : 0 < S) (h : selected S r s) :
   omega
 
 theorem twelve_sections (R S rho : ℕ) (Q : Finset (ℤ × ℤ)) (D : ℕ) (hD : 0 < D)
-    (hR : 1 ≤ R) (hS : 12000000 ≤ S) (hrho : 1000 ≤ rho)
+    (hR : 1 ≤ R) (hS : 10000000 ≤ S) (hrho : 1000 ≤ rho)
     (hs : rho ≤ S) (hcard : 2*(R-1)+(S-1) < Q.card)
     (hbound : ∀ q ∈ Q, ‖pairEval D q‖ ≤ rho) :
     Real.log ((integerRectangularTraceGram Q D S R S).det : ℝ) ≤
@@ -199,7 +199,7 @@ theorem twelve_sections (R S rho : ℕ) (Q : Finset (ℤ × ℤ)) (D : ℕ) (hD 
 /-- The selected jet pays the same trace and point-count prefactor as
 the radial estimate. Only the squared envelope needs comparison. -/
 theorem relative_square (rho S b r s : ℕ) (hp : 0 < rho)
-    (hS : 12000000 ≤ S) (hs : rho ≤ S) (hr : S-1+s ≤ r) :
+    (hS : 10000000 ≤ S) (hs : rho ≤ S) (hr : S-1+s ≤ r) :
     (envelope rho S b r s)^2 ≤
       Phase484.rowSquareBound rho S r s * (2*Phase498.sectionConstant b)^(2*s) := by
   have hb : (1:ℝ) ≤ Phase484.radialBase S r * 2 := by
@@ -239,7 +239,7 @@ theorem relative_square (rho S b r s : ℕ) (hp : 0 < rho)
 
 /-- Multiplicative correction to each former diagonal bound. -/
 theorem corrected_sum (R S rho : ℕ) (Q : Finset (ℤ × ℤ)) (D : ℕ) (hD : 0 < D)
-    (hR : 1 ≤ R) (hS : 12000000 ≤ S) (hrho : 1000 ≤ rho)
+    (hR : 1 ≤ R) (hS : 10000000 ≤ S) (hrho : 1000 ≤ rho)
     (hs : rho ≤ S) (hcard : 2*(R-1)+(S-1) < Q.card)
     (hbound : ∀ q ∈ Q, ‖pairEval D q‖ ≤ rho) :
     Real.log ((integerRectangularTraceGram Q D S R S).det : ℝ) ≤

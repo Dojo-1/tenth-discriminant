@@ -39,7 +39,7 @@ theorem thin_original_gram_upper_192 (D : Nat) (hD : 1358954496 ≤ D) (hmax : D
   have hupper := Phase502.normalized_gram_upper
     (ellipsePairs D (Phase502.radius192 D)) D (Tuned.R D) (Phase485.S28 D)
     (Phase502.radius192 D) (4*(D : Real))
-    hD0 hs h28 hK hrho hrhoS hRrho hcard hnpos hn' hbound
+    hD0 (by omega) h28 hK hrho hrhoS hRrho hcard hnpos hn' hbound
   linarith only [hupper,Phase502.normalized_upper_192 D hD]
 
 theorem original_source_corrected_lower_192

@@ -114,12 +114,12 @@ private theorem log_thirteen_lower : (2564949/1000000 : Real) ≤ Real.log 13 :=
   norm_num at h
   linarith only [h.1]
 
-theorem gain_lower (R S : ℕ) (hS : 12000000 ≤ S) (hR : 28*S ≤ R)
+theorem gain_lower (R S : ℕ) (hS : 10000000 ≤ S) (hR : 28*S ≤ R)
     (hK : (R : ℝ) ≤ (28000004/1000000 : ℝ)*S) :
     (63843/1000000 : ℝ)*comparisonScale R S ≤
       ∑ i : Fin (R*S), credit S (i.val/S) (i.val%S) := by
   rw [exact_credit R S (by omega) hR]
-  have hs : (12000000:ℝ) ≤ S := by exact_mod_cast hS
+  have hs : (10000000:ℝ) ≤ S := by exact_mod_cast hS
   have hp : (0:ℝ) < S := by linarith
   have hsq := pow_le_pow_left₀ (Nat.cast_nonneg R) hK 2
   have hl : (25026561/1000000:ℝ) ≤ 13*Real.log 13 - 12*Real.log 2 := by
@@ -144,7 +144,7 @@ theorem normalized_gram_upper (Q : Finset (Int × Int)) (D R S rho : Nat) (n : R
   have hs : (0 : Real) < S := by exact_mod_cast hSn
   have hr : (0 : Real) < R := by exact_mod_cast hRn
   have hscale := comparisonScale_pos R S hRn hSn
-  have hu := corrected_sum R S rho Q D hD (by omega) hS hrho (by omega) hcard hbound
+  have hu := corrected_sum R S rho Q D hD (by omega) (by omega) hrho (by omega) hcard hbound
   have hc : 0 < Q.card := by omega
   have hcomp : Real.log ((integerRectangularTraceGram Q D S R S).det : Real) ≤
       (∑ i : Fin (R*S), Real.log (2*n*S*rowSquareBound rho S (i.val/S) (i.val%S))) -
@@ -172,7 +172,7 @@ theorem normalized_gram_upper (Q : Finset (Int × Int)) (D R S rho : Nat) (n : R
     · rw [if_neg h, if_neg h, mul_one, sub_zero]
       exact hm
   rw [rectangular_row_sum R S (fun r s => Real.log (2*n*S*rowSquareBound rho S r s))] at hcomp
-  have gain := gain_lower R S hS hR hK
+  have gain := gain_lower R S (by omega) hR hK
   have hrow :
     (∑ r ∈ Finset.range R, ∑ s ∈ Finset.range S,
       Real.log (2*n*S*rowSquareBound rho S r s)) ≤

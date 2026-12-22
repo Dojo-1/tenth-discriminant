@@ -57,12 +57,15 @@ theorem radial_row (rho S r s : Nat) (n : Real)
     linarith only [hd, mul_nonneg hf1 (invActive_nonneg rho S r),
       mul_nonneg hf2 (invSqActive_nonneg rho S r)]
 
-theorem radial_gain (R S : ℕ) (hS : 12000000 ≤ S) (hR : 28*S ≤ R)
+theorem radial_gain (R S : ℕ) (hS : 10000000 ≤ S) (hR : 28*S ≤ R)
     (hK : (R:ℝ) ≤ (28000004/1000000:ℝ)*S) :
     (20000/1000000:ℝ)*(R:ℝ)^2 ≤
       ((S:ℝ)-1)*(∑ r ∈ Finset.range R, radialLoss S r) := by
-  have hs : (12000000:ℝ) ≤ S := by exact_mod_cast hS
-  have h0 := cast_floor_uniform_462 S 64 (by decide) hS
+  have hs : (10000000:ℝ) ≤ S := by exact_mod_cast hS
+  have hfloor : S ≤ 64*(S/64)+63 := by omega
+  have hf : (S:ℝ) ≤ 64*((S/64 : ℕ):ℝ)+63 := by exact_mod_cast hfloor
+  have h0 : (1/64-1/10000000:ℝ)*(S:ℝ) ≤ ((S/64 : ℕ):ℝ) := by
+    linarith only [hf,hs]
   have h1 := radial_sum_lower_462 R S (by omega) hR
   have h2 := mul_le_mul_of_nonneg_right h0
     (by norm_num : (0:ℝ) ≤ 1007750212450037/1000000000000)
@@ -73,7 +76,7 @@ theorem radial_gain (R S : ℕ) (hS : 12000000 ≤ S) (hR : 28*S ≤ R)
   nlinarith only [h3,h4,h5,sq_nonneg (S:ℝ)]
 
 theorem normalized_gram_upper (Q : Finset (Int × Int)) (D R S rho : Nat) (n : Real)
-    (hD : 0 < D) (hS : 12000000 ≤ S) (hR : 28*S ≤ R)
+    (hD : 0 < D) (hS : 10000000 ≤ S) (hR : 28*S ≤ R)
     (hK : (R : Real) ≤ (28000004/1000000 : Real)*S)
     (hrho : 1000 ≤ rho) (hrhoS : rho ≤ S) (hrhoR : rho < R)
     (hcard : 2*(R-1)+(S-1) < Q.card) (hnpos : 0 < n)
