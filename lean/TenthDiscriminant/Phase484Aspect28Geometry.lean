@@ -219,10 +219,10 @@ theorem invSq_sum_lower_462 (rho R S : Nat) (hS : 0 < S)
 
 
 
-theorem cast_floor_uniform_462 (S q : Nat) (hq : 0 < q) (hS : 12633602 ≤ S) :
-    ((1/(q : Real))-1/12633602)*(S : Real) ≤ ((S/q : Nat) : Real) := by
+theorem cast_floor_uniform_462 (S q : Nat) (hq : 0 < q) (hS : 12000000 ≤ S) :
+    ((1/(q : Real))-1/12000000)*(S : Real) ≤ ((S/q : Nat) : Real) := by
   have hqR : (0 : Real) < q := by exact_mod_cast hq
-  have hS0 : (12633602 : Real) ≤ S := by exact_mod_cast hS
+  have hS0 : (12000000 : Real) ≤ S := by exact_mod_cast hS
   have hn : S ≤ q*(S/q)+q := by
     have hdiv := Nat.mod_add_div S q
     have hmod := Nat.mod_lt S hq
@@ -231,14 +231,14 @@ theorem cast_floor_uniform_462 (S q : Nat) (hq : 0 < q) (hS : 12633602 ≤ S) :
   have hd : (S : Real)/(q : Real) ≤ ((S/q : Nat) : Real)+1 := by
     apply (div_le_iff₀ hqR).2
     nlinarith only [hc]
-  have he : ((1/(q : Real))-1/12633602)*(S : Real) =
-      (S : Real)/(q : Real)-(S : Real)/12633602 := by ring
+  have he : ((1/(q : Real))-1/12000000)*(S : Real) =
+      (S : Real)/(q : Real)-(S : Real)/12000000 := by ring
   rw [he]
   linarith only [hd,hS0]
 
 
 
-theorem normalized_penalty_lower (rho R S : Nat) (hS : 12633602 ≤ S)
+theorem normalized_penalty_lower (rho R S : Nat) (hS : 12000000 ≤ S)
     (hR : 28*S ≤ R) (hK : (R : Real) ≤ (28000004/1000000 : Real)*S)
     (hrho : 64*rho ≤ 15*S) :
     (2438/100000 : Real) ≤
@@ -249,15 +249,15 @@ theorem normalized_penalty_lower (rho R S : Nat) (hS : 12633602 ≤ S)
   have hrN : 0 < R := by omega
   have hs : (0 : Real) < S := by exact_mod_cast hsN
   have hr : (0 : Real) < R := by exact_mod_cast hrN
-  have hs0 : (12633602 : Real) ≤ S := by exact_mod_cast hS
-  let A : Real := 1-1/12633602
-  let B : Real := 1-2/12633602
-  let C : Real := 2-3/12633602
-  let E : Real := 1-64/12633602
+  have hs0 : (12000000 : Real) ≤ S := by exact_mod_cast hS
+  let A : Real := 1-1/12000000
+  let B : Real := 1-2/12000000
+  let C : Real := 2-3/12000000
+  let E : Real := 1-64/12000000
   let M0 : Real := 1007750212450037/1000000000000
   let M1 : Real := 3115602970631/1000000000000
   let M2 : Real := 769316509196/1000000000000
-  let c0 : Real := A*(1/64-1/12633602)*M0
+  let c0 : Real := A*(1/64-1/12000000)*M0
   let c1 : Real := A*B*E*M1
   let c2 : Real := A*B*C*E*M2/6
   have ha : A*(S : Real) ≤ (S : Real)-1 := by dsimp [A]; linarith
@@ -269,16 +269,16 @@ theorem normalized_penalty_lower (rho R S : Nat) (hS : 12633602 ≤ S)
     radial_sum_lower_462 R S hsN hR
   have hfirst := inv_sum_lower_462 rho R S hsN hR hrho
   have hsecond := invSq_sum_lower_462 rho R S hsN hR hrho
-  have hradsum : (1/64-1/12633602 : Real)*S*M0 ≤
+  have hradsum : (1/64-1/12000000 : Real)*S*M0 ≤
       ∑ r ∈ Finset.range R,radialLoss S r := by
     apply (mul_le_mul_of_nonneg_right h64 (by dsimp [M0]; norm_num)).trans
     exact hrad
   have h64a : E ≤ ((S/64 : Nat) : Real)*(64/(S : Real)) := by
     have hm := mul_le_mul_of_nonneg_right h64
       (by positivity : 0 ≤ 64/(S : Real))
-    change ((1/64-1/12633602 : Real)*(S : Real))*(64/(S : Real)) ≤
+    change ((1/64-1/12000000 : Real)*(S : Real))*(64/(S : Real)) ≤
       ((S/64 : Nat) : Real)*(64/(S : Real)) at hm
-    have he : ((1/64-1/12633602 : Real)*(S : Real))*(64/(S : Real))=E := by
+    have he : ((1/64-1/12000000 : Real)*(S : Real))*(64/(S : Real))=E := by
       dsimp [E]
       field_simp [hs.ne'] <;> ring
     rw [he] at hm
@@ -297,7 +297,7 @@ theorem normalized_penalty_lower (rho R S : Nat) (hS : 12633602 ≤ S)
   have h0 : c0*(S : Real)^2 ≤ ((S : Real)-1)*
       (∑ r ∈ Finset.range R,radialLoss S r) := by
     have hm := mul_le_mul ha hradsum
-      (mul_nonneg (mul_nonneg (by norm_num : (0 : Real) ≤ 1/64-1/12633602)
+      (mul_nonneg (mul_nonneg (by norm_num : (0 : Real) ≤ 1/64-1/12000000)
         hs.le) (by dsimp [M0]; norm_num))
       (by linarith : 0 ≤ (S : Real)-1)
     convert hm using 1 <;> dsimp [c0] <;> ring
@@ -434,7 +434,7 @@ theorem cappedFactor_pos (rho S r : ℕ) (hp : 0 < rho) (hs : 1 ≤ S) :
   · exact Phase434.derivativeFactor_pos rho S r hp hs
 
 theorem original_derivative_square_le (rho S r j : Nat) (hrho : 0 < rho)
-    (hS : 12633602 ≤ S) (_hrhoS : 64*rho ≤ 15*S)
+    (hS : 12000000 ≤ S) (_hrhoS : 64*rho ≤ 15*S)
     (hj : j < S) (hjr : j ≤ r) :
     ((r.descFactorial j : Real)/(rho : Real)^j)^2 ≤ Phase434.derivativeFactor rho S r := by
   unfold Phase434.derivativeFactor
@@ -447,7 +447,7 @@ theorem original_derivative_square_le (rho S r j : Nat) (hrho : 0 < rho)
     exact (mul_le_mul_left (pow_pos hp (2*(r+0)))).1 h
 
 theorem derivative_square_le (rho S r j : Nat) (hrho : 0 < rho)
-    (hS : 12633602 ≤ S) (_hrhoS : 64*rho ≤ 15*S)
+    (hS : 12000000 ≤ S) (_hrhoS : 64*rho ≤ 15*S)
     (hj : j < S) (hjr : j ≤ r) :
     ((r.descFactorial j : Real)/(rho : Real)^j)^2 ≤ cappedFactor rho S r := by
   unfold cappedFactor
@@ -456,7 +456,7 @@ theorem derivative_square_le (rho S r j : Nat) (hrho : 0 < rho)
     exact pow_le_pow_left₀ (by positivity) (falling_exp rho r j hrho hjr) 2
   · exact original_derivative_square_le rho S r j hrho hS _hrhoS hj hjr
 
-theorem baseCredit_sum (rho R S : ℕ) (hS : 12633602 ≤ S)
+theorem baseCredit_sum (rho R S : ℕ) (hS : 12000000 ≤ S)
     (hR : 28*S ≤ R) (hK : (R : ℝ) ≤ (28000004/1000000 : ℝ)*S)
     (hg : 64*rho ≤ 15*S) :
     (938/1000000 : ℝ)*(R : ℝ)^2 ≤ ∑ r ∈ Finset.range R, baseCredit rho S r := by
@@ -520,7 +520,7 @@ def upperCredit (rho S r : ℕ) : ℝ :=
 
 def shortCredit (rho S r : ℕ) : ℝ := baseCredit rho S r + innerCredit rho S r + upperCredit rho S r
 
-theorem innerCredit_sum (rho R S : ℕ) (hS : 12633602 ≤ S)
+theorem innerCredit_sum (rho R S : ℕ) (hS : 12000000 ≤ S)
     (hR : 28*S ≤ R) (hK : (R : ℝ) ≤ (28000004/1000000 : ℝ)*S)
     (hg : 64*rho ≤ 15*S) :
     (98/1000000 : ℝ)*(R : ℝ)^2 ≤ ∑ r ∈ Finset.range R, innerCredit rho S r := by
@@ -567,7 +567,7 @@ theorem innerCredit_sum (rho R S : ℕ) (hS : 12633602 ≤ S)
     (by positivity) (show 0 ≤ ((S/2 : ℕ) : ℝ)-1 by linarith [Nat.cast_nonneg (α := ℝ) S])
   nlinarith only [h2,h3,sq_nonneg (S : ℝ)]
 
-theorem upperCredit_sum (rho R S : ℕ) (hS : 12633602 ≤ S)
+theorem upperCredit_sum (rho R S : ℕ) (hS : 12000000 ≤ S)
     (hR : 28*S ≤ R) (hK : (R : ℝ) ≤ (28000004/1000000 : ℝ)*S)
     (hg : 64*rho ≤ 15*S) :
     (33/1000000 : ℝ)*(R : ℝ)^2 ≤ ∑ r ∈ Finset.range R, upperCredit rho S r := by
@@ -614,7 +614,7 @@ theorem upperCredit_sum (rho R S : ℕ) (hS : 12633602 ≤ S)
     (by positivity) (show 0 ≤ ((3*S/8 : ℕ) : ℝ)-1 by linarith [Nat.cast_nonneg (α := ℝ) S])
   nlinarith only [h2,h3,sq_nonneg (S : ℝ)]
 
-theorem shortCredit_sum (rho R S : ℕ) (hS : 12633602 ≤ S)
+theorem shortCredit_sum (rho R S : ℕ) (hS : 12000000 ≤ S)
     (hR : 28*S ≤ R) (hK : (R : ℝ) ≤ (28000004/1000000 : ℝ)*S)
     (hg : 64*rho ≤ 15*S) :
     (1069/1000000 : ℝ)*(R : ℝ)^2 ≤ ∑ r ∈ Finset.range R, shortCredit rho S r := by
@@ -637,7 +637,7 @@ theorem rowSquareBound_pos (rho S r s : Nat) (hrho : 0 < rho)
 same squared jet, so there is no addition of overlapping divisors or
 assumption that separate maxima occur at the same column. -/
 theorem actual_jet_square (rho S r s j : Nat) (hrho : 1000 ≤ rho)
-    (hS : 12633602 ≤ S) (hrhoS : 64*rho ≤ 15*S) (hs : s < S) (hj : j < S)
+    (hS : 12000000 ≤ S) (hrhoS : 64*rho ≤ 15*S) (hs : s < S) (hj : j < S)
     (z : Complex) (hz : ‖z‖ ≤ rho) :
     ‖RadialJetMajorant.jet (rho^2/2 : Nat) r s j z‖^2 ≤
       rowSquareBound rho S r s := by
@@ -662,7 +662,7 @@ theorem actual_jet_square (rho S r s j : Nat) (hrho : 1000 ≤ rho)
     simpa using (rowSquareBound_pos rho S r s hp (by omega)).le
 
 theorem actual_diagonal (Q : Finset (Int × Int)) (D R S rho : Nat)
-    (hrho : 1000 ≤ rho) (hS : 12633602 ≤ S) (hrhoS : 64*rho ≤ 15*S)
+    (hrho : 1000 ≤ rho) (hS : 12000000 ≤ S) (hrhoS : 64*rho ≤ 15*S)
     (hbound : ∀ q ∈ Q, ‖pairEval D q‖ ≤ rho) (i : Fin (R*S)) :
     ((RadialOperator.gram Q D S R S (rho^2/2 : Nat)).map (Int.castRingHom Real)) i i ≤
       2*(Q.card : Real)*S*rowSquareBound rho S (i.val/S) (i.val%S) := by
@@ -685,7 +685,7 @@ theorem actual_diagonal (Q : Finset (Int × Int)) (D R S rho : Nat)
 /-- Full original determinant transport, before replacing the finite
 log sum by uniform integral and rational bounds. -/
 theorem integer_log_upper (Q : Finset (Int × Int)) (D R S rho : Nat) (n : Real)
-    (hD : 0 < D) (hR : 1 ≤ R) (hS : 12633602 ≤ S) (hrho : 1000 ≤ rho)
+    (hD : 0 < D) (hR : 1 ≤ R) (hS : 12000000 ≤ S) (hrho : 1000 ≤ rho)
     (hrhoS : 64*rho ≤ 15*S)
     (hcard : 2*(R-1)+(S-1) < Q.card) (hnpos : 0 < n)
     (hn : (Q.card : Real) ≤ n) (hbound : ∀ q ∈ Q, ‖pairEval D q‖ ≤ rho) :
@@ -721,7 +721,7 @@ theorem integer_log_upper (Q : Finset (Int × Int)) (D R S rho : Nat) (n : Real)
 
 theorem row_log_le (rho S r s : Nat) (n : Real)
     (hrho : 0 < rho) (hS : 3 ≤ S) (hn : 0 < n)
-    (hp1000 : 1000 ≤ rho) (hgS : 64*rho ≤ 15*S) (hbig : 12633602 ≤ S) :
+    (hp1000 : 1000 ≤ rho) (hgS : 64*rho ≤ 15*S) (hbig : 12000000 ≤ S) :
     Real.log (2*n*S*rowSquareBound rho S r s) ≤
       SharpRadialDetBound.rowLog S rho n r s -
       (2*s : Nat)*radialLoss S r -
@@ -753,7 +753,7 @@ theorem row_log_le (rho S r s : Nat) (n : Real)
       (show 0 ≤ (S : ℝ)-1-r by linarith)
     have hu := potential_upper rho r hp1000 (by unfold shortBand at h; omega)
     have hcap : 64*(rho : ℝ) ≤ 15*S := by exact_mod_cast hgS
-    have hlarge : (12633602 : ℝ) ≤ S := by exact_mod_cast hbig
+    have hlarge : (12000000 : ℝ) ≤ S := by exact_mod_cast hbig
     simp only [cappedFactor, shortCredit, baseCredit, innerCredit, upperCredit, Real.log_exp, if_pos h, invActive, invSqActive, if_neg hnot,
       Real.log_pow, max_eq_right (show 0 ≤ Real.log ((r : ℝ)/rho) by linarith)]
     push_cast [Nat.cast_sub (show 1 ≤ S by omega)]
@@ -800,6 +800,7 @@ theorem normalized_original_gram_upper (Q : Finset (Int × Int)) (D R S rho : Na
     (hn : (Q.card : Real) ≤ n) (hbound : ∀ q ∈ Q, ‖pairEval D q‖ ≤ rho) :
     Real.log ((integerRectangularTraceGram Q D S R S).det : Real)/
       comparisonScale R S ≤ enderUpperB R S S rho n/comparisonScale R S-25449/1000000 := by
+  have hS : 12000000 ≤ S := by omega
   have hSn : 0 < S := by omega
   have hRn : 0 < R := by omega
   have hs : (0 : Real) < S := by exact_mod_cast hSn

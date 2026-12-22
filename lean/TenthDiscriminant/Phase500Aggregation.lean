@@ -114,12 +114,12 @@ private theorem log_thirteen_lower : (2564949/1000000 : Real) ≤ Real.log 13 :=
   norm_num at h
   linarith only [h.1]
 
-theorem gain_lower (R S : ℕ) (hS : 12633602 ≤ S) (hR : 28*S ≤ R)
+theorem gain_lower (R S : ℕ) (hS : 12000000 ≤ S) (hR : 28*S ≤ R)
     (hK : (R : ℝ) ≤ (28000004/1000000 : ℝ)*S) :
     (63843/1000000 : ℝ)*comparisonScale R S ≤
       ∑ i : Fin (R*S), credit S (i.val/S) (i.val%S) := by
   rw [exact_credit R S (by omega) hR]
-  have hs : (12633602:ℝ) ≤ S := by exact_mod_cast hS
+  have hs : (12000000:ℝ) ≤ S := by exact_mod_cast hS
   have hp : (0:ℝ) < S := by linarith
   have hsq := pow_le_pow_left₀ (Nat.cast_nonneg R) hK 2
   have hl : (25026561/1000000:ℝ) ≤ 13*Real.log 13 - 12*Real.log 2 := by
@@ -132,7 +132,7 @@ theorem gain_lower (R S : ℕ) (hS : 12633602 ≤ S) (hR : 28*S ≤ R)
   linarith only [h1,h2,h3,sq_nonneg (S:ℝ)]
 
 theorem normalized_gram_upper (Q : Finset (Int × Int)) (D R S rho : Nat) (n : Real)
-    (hD : 0 < D) (hS : 12633602 ≤ S) (hR : 28*S ≤ R)
+    (hD : 0 < D) (hS : 12000000 ≤ S) (hR : 28*S ≤ R)
     (hK : (R : Real) ≤ (28000004/1000000 : Real)*S)
     (hrho : 1000 ≤ rho) (hrhoS : 64*rho ≤ 15*S) (hrhoR : rho < R)
     (hcard : 2*(R-1)+(S-1) < Q.card) (hnpos : 0 < n)
