@@ -88,7 +88,7 @@ theorem normalized_gram_upper (Q : Finset (Int × Int)) (D R S rho : Nat) (n : R
   have hs : (0 : Real) < S := by exact_mod_cast hSn
   have hr : (0 : Real) < R := by exact_mod_cast hRn
   have hscale := comparisonScale_pos R S hRn hSn
-  have hu := corrected_sum R S rho Q D hD (by omega) hS hrho hrhoS hcard hbound
+  have hu := corrected_sum R S rho Q D hD (by omega) (by omega) hrho hrhoS hcard hbound
   have hc : 0 < Q.card := by omega
   have hcomp : Real.log ((integerRectangularTraceGram Q D S R S).det : Real) ≤
       (∑ i : Fin (R*S), Real.log (2*n*S*rowSquareBound rho S (i.val/S) (i.val%S))) -
@@ -116,7 +116,7 @@ theorem normalized_gram_upper (Q : Finset (Int × Int)) (D R S rho : Nat) (n : R
     · rw [if_neg h, if_neg h, mul_one, sub_zero]
       exact hm
   rw [rectangular_row_sum R S (fun r s => Real.log (2*n*S*rowSquareBound rho S r s))] at hcomp
-  have gain := gain_lower R S hS hR hK
+  have gain := gain_lower R S (by omega) hR hK
   have hinner (r : Nat) :
     (∑ s ∈ Finset.range S, (2*s : Nat)*Phase484.radialLoss S r) =
       (S : Real)*((S : Real)-1)*Phase484.radialLoss S r := by
