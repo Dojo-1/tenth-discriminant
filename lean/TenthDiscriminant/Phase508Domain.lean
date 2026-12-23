@@ -440,7 +440,7 @@ def table1 : List ℕ := [
 def width (v i : ℕ) : ℕ :=
   if v = 32400 then table0[i]?.getD 0 else table1[i]?.getD 0
 
-theorem endpoints : (∑ i ∈ range 145, width 32400 i) = 8354818022 ∧
+theorem endpoints : (∑ i ∈ range 145, width 32400 i) = 8250894184 ∧
     (∑ i ∈ range 145, width 32761 i) = 8338248476 := by decide +kernel
 
 theorem pointCheck : ∀ i ∈ range 145,
@@ -468,7 +468,7 @@ theorem chord_bound (v : ℝ) (hl : 32400 ≤ v) (hu : v ≤ 32761)
 
 theorem chord_total (v : ℝ) (hl : 32400 ≤ v) (hu : v ≤ 32761) :
     (508929/1000000 : ℝ)*v^2 + 40000 ≤ ∑ i ∈ range 145, (2*(v*chord v i)-1) := by
-  have ha : (∑ i ∈ range 145, (width 32400 i : ℝ)) = 8354818022 := by
+  have ha : (∑ i ∈ range 145, (width 32400 i : ℝ)) = 8250894184 := by
     exact_mod_cast endpoints.1
   have hb : (∑ i ∈ range 145, (width 32761 i : ℝ)) = 8338248476 := by
     exact_mod_cast endpoints.2

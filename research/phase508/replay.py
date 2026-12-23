@@ -13,6 +13,8 @@ for k,v in enumerate((a,b)):
     data = source.split(f"def table{k} : List ℕ := [")[1].split("]")[0]
     assert widths == list(map(int,re.findall(r"\d+",data)))
     totals.append(sum(widths))
+    stated = re.findall(r"width " + str(v) + r" i[^\n]*?\) = (\d+)", source)
+    assert stated == [str(totals[-1])]*2, (v, stated, totals[-1])
     assert 2*v*sum(widths)-145*10**6 > 508929*v*v + 40000*10**6
 # The difference from the target quadratic is concave in sqrt(D).
 assert 2*(totals[1]-totals[0]) < 508929*(b-a)
