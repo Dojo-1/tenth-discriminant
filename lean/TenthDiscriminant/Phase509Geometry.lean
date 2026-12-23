@@ -14,7 +14,8 @@ theorem double_loss (b : ℕ) (hb : 0 < b) (hu : b ≤ 12) :
   have hq : 0 < sectionConstant b := by unfold sectionConstant; positivity
   have hm := Real.log_le_log (show (0:ℝ) < 2 * sectionConstant (2*b) by positivity)
     (show 2 * sectionConstant (2*b) ≤ (32/27:ℝ)/2 * (2 * sectionConstant b) by linarith)
-  rw [Real.log_mul (by norm_num) (by positivity), Real.log_div (by norm_num) (by norm_num)] at hm
+  rw [Real.log_mul (show (32/27:ℝ)/2 ≠ 0 by norm_num) (by positivity),
+      Real.log_div (show (32/27:ℝ) ≠ 0 by norm_num) (by norm_num)] at hm
   unfold loss
   linarith only [hm,Phase408.log_two_sharp.1,Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ)<32/27)]
 
