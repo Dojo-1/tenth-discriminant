@@ -446,7 +446,7 @@ theorem original_derivative_square_le (rho S r j : Nat) (hrho : 0 < rho)
     have hp : (0 : Real) < rho := by exact_mod_cast hrho
     exact (mul_le_mul_left (pow_pos hp (2*(r+0)))).1 h
 
-theorem derivative_square_le (rho S r j : Nat) (hrho : 0 < rho)
+theorem derivative_square_le_510 (rho S r j : Nat) (hrho : 0 < rho)
     (hS : 8900000 ≤ S) (_hrhoS : rho ≤ S)
     (hj : j < S) (hjr : j ≤ r) :
     ((r.descFactorial j : Real)/(rho : Real)^j)^2 ≤ cappedFactor rho S r := by
@@ -455,6 +455,12 @@ theorem derivative_square_le (rho S r j : Nat) (hrho : 0 < rho)
   · rw [two_mul, Real.exp_add, ← sq]
     exact pow_le_pow_left₀ (by positivity) (falling_exp rho r j hrho hjr) 2
   · exact original_derivative_square_le rho S r j hrho hS _hrhoS hj hjr
+
+theorem derivative_square_le (rho S r j : Nat) (hrho : 0 < rho)
+    (hS : 9000000 ≤ S) (_hrhoS : rho ≤ S)
+    (hj : j < S) (hjr : j ≤ r) :
+    ((r.descFactorial j : Real)/(rho : Real)^j)^2 ≤ cappedFactor rho S r := by
+  exact derivative_square_le_510 rho S r j hrho (by omega) _hrhoS hj hjr
 
 theorem baseCredit_sum (rho R S : ℕ) (hS : 12000000 ≤ S)
     (hR : 28*S ≤ R) (hK : (R : ℝ) ≤ (28000004/1000000 : ℝ)*S)
@@ -656,12 +662,12 @@ theorem actual_jet_square (rho S r s j : Nat) (hrho : 1000 ≤ rho)
     unfold rowSquareBound
     apply mul_le_mul_of_nonneg_left _ hb
     rw [Phase434.factorial_term_identity rho r s j hp hjr]
-    exact mul_le_mul_of_nonneg_left (derivative_square_le rho S r j hp hS hrhoS hj hjr)
+    exact mul_le_mul_of_nonneg_left (derivative_square_le_510 rho S r j hp hS hrhoS hj hjr)
       (by positivity)
   · rw [RadialJetMajorant.high_jet_zero _ r s j (by omega) z]
     simpa using (rowSquareBound_pos rho S r s hp (by omega)).le
 
-theorem actual_diagonal (Q : Finset (Int × Int)) (D R S rho : Nat)
+theorem actual_diagonal_510 (Q : Finset (Int × Int)) (D R S rho : Nat)
     (hrho : 1000 ≤ rho) (hS : 8900000 ≤ S) (hrhoS : rho ≤ S)
     (hbound : ∀ q ∈ Q, ‖pairEval D q‖ ≤ rho) (i : Fin (R*S)) :
     ((RadialOperator.gram Q D S R S (rho^2/2 : Nat)).map (Int.castRingHom Real)) i i ≤
@@ -684,6 +690,13 @@ theorem actual_diagonal (Q : Finset (Int × Int)) (D R S rho : Nat)
 
 /-- Full original determinant transport, before replacing the finite
 log sum by uniform integral and rational bounds. -/
+theorem actual_diagonal (Q : Finset (Int × Int)) (D R S rho : Nat)
+    (hrho : 1000 ≤ rho) (hS : 9000000 ≤ S) (hrhoS : rho ≤ S)
+    (hbound : ∀ q ∈ Q, ‖pairEval D q‖ ≤ rho) (i : Fin (R*S)) :
+    ((RadialOperator.gram Q D S R S (rho^2/2 : Nat)).map (Int.castRingHom Real)) i i ≤
+      2*(Q.card : Real)*S*rowSquareBound rho S (i.val/S) (i.val%S) := by
+  exact actual_diagonal_510 Q D R S rho hrho (by omega) hrhoS hbound i
+
 theorem integer_log_upper (Q : Finset (Int × Int)) (D R S rho : Nat) (n : Real)
     (hD : 0 < D) (hR : 1 ≤ R) (hS : 12000000 ≤ S) (hrho : 1000 ≤ rho)
     (hrhoS : 64*rho ≤ 15*S)

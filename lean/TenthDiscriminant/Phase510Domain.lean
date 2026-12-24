@@ -390,7 +390,7 @@ theorem normalized_upper_178 (D : Nat) (hD : 1003875856 ≤ D) :
     ring
   have hmain := mul_le_mul_of_nonneg_right hx
       /- Direct thin-radius logarithm, rather than a padded radius saving. -/
-    (show 0 ≤ (5/4 : Real)*Real.log D-386245/100000 by linarith)
+    (show 0 ≤ (5/4 : Real)*Real.log D-386275/100000 by linarith)
   nlinarith only [hfirst,hend,hrad,hRlog,hdrop,hmain]
 
 

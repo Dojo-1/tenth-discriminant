@@ -123,7 +123,7 @@ theorem cast_floor_uniform_508 (S q : Nat) (hq : 0 < q) (hS : 8900000 ≤ S) :
 
 end
 
-theorem combined_penalty (rho R S : Nat) (hS : 8900000 ≤ S)
+theorem combined_penalty_510 (rho R S : Nat) (hS : 8900000 ≤ S)
     (hR : 28*S ≤ R) (hK : (R : Real) ≤ (28000004/1000000 : Real)*S)
     (hrho : 64*rho ≤ 17*S) :
     (2434/100000 : Real) ≤
@@ -234,6 +234,15 @@ theorem combined_penalty (rho R S : Nat) (hS : 8900000 ≤ S)
 
 
 
+
+theorem combined_penalty (rho R S : Nat) (hS : 9000000 ≤ S)
+    (hR : 28*S ≤ R) (hK : (R : Real) ≤ (28000004/1000000 : Real)*S)
+    (hrho : 64*rho ≤ 17*S) :
+    (2434/100000 : Real) ≤
+      (((S : Real)-1)*(∑ r ∈ Finset.range R,radialLoss S r) +
+       factLinear S*(∑ r ∈ Finset.range R,invActive rho S r) +
+       factQuadratic S*(∑ r ∈ Finset.range R,invSqActive rho S r))/(R : Real)^2 := by
+  exact combined_penalty_510 rho R S (by omega) hR hK hrho
 
 theorem factorial_row (rho S r s : Nat) (n : Real)
     (hrho : 0 < rho) (hS : 3 ≤ S) (hn : 0 < n)

@@ -140,7 +140,7 @@ theorem integer_log_upper (Q : Finset (ℤ × ℤ)) (D : ℕ) (hD : 0 < D)
     exact h
   · rw [if_neg hi]
     exact (inactive_diagonal R S rho active Q D hD i hi).trans_le
-      (Phase484.actual_diagonal Q D R S rho hrho hS hs hbound i)
+      (Phase484.actual_diagonal_510 Q D R S rho hrho hS hs hbound i)
 
 end
 
@@ -176,7 +176,7 @@ theorem relative_square (rho S b r s : ℕ) (hp : 0 < rho)
   have hc : 0 ≤ reduced b := by
     unfold reduced Phase498.sectionConstant
     positivity
-  have hd := Phase484.derivative_square_le rho S r (S-1) hp hS hs (by omega) (by omega)
+  have hd := Phase484.derivative_square_le_510 rho S r (S-1) hp hS hs (by omega) (by omega)
   have hw : reduced b ^ (2*s) ≤
       (Phase484.radialBase S r * (2*reduced b))^(2*s) := by
     apply pow_le_pow_left₀ hc

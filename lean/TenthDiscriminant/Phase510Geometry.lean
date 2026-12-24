@@ -137,7 +137,7 @@ theorem normalized_gram_upper (Q : Finset (Int × Int)) (D R S rho : Nat) (n : R
   rw [rectangular_row_sum R S (fun r s => Real.log (2*n*S*rowSquareBound rho S r s))] at hcomp
   rw [Finset.sum_add_distrib] at hcomp
   have extra := bonus_lower R S hS hR hK
-  have gain := gain_lower R S hS hR hK
+  have gain := gain_lower_510 R S hS hR hK
   have hrow :
     (∑ r ∈ Finset.range R, ∑ s ∈ Finset.range S,
       Real.log (2*n*S*rowSquareBound rho S r s)) ≤
@@ -183,7 +183,7 @@ theorem normalized_gram_upper (Q : Finset (Int × Int)) (D R S rho : Nat) (n : R
     ring
   rw [hsum] at hrow
   have hbase := SharpRadialDetBound.baseline_sum R S rho n (by omega) hrhoR
-  have hpen := Phase508.combined_penalty rho R S hS hR hK hrhoS
+  have hpen := Phase508.combined_penalty_510 rho R S hS hR hK hrhoS
   have hp := (le_div_iff₀ (sq_pos_of_pos hr)).1 hpen
   have hscaled := mul_le_mul_of_nonneg_left hp hs.le
   have hpen' : (2434/100000 : Real)*comparisonScale R S ≤
