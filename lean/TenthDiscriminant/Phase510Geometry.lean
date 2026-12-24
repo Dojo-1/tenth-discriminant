@@ -7,7 +7,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 4000000
 noncomputable section
 
-theorem shift_loss (b : ℕ) :
+theorem shift_loss (b : ℕ) (hb : 0 < b) :
     loss b + 287/1000 ≤ -Real.log (2*reduced b) := by
   have hc : checkPositiveLogBounds 8 (4/3) 0 (287/1000) (288/1000) = true := by
     norm_num [checkPositiveLogBounds,binaryLogLowerRat,binaryLogUpperRat,
@@ -130,7 +130,7 @@ theorem normalized_gram_upper (Q : Finset (Int × Int)) (D R S rho : Nat) (n : R
       simp only [if_pos h]
       rw [Real.log_mul hpos.ne' (pow_ne_zero _ hx.ne'), Real.log_pow]
       push_cast
-      have hloss := shift_loss (indexOfRow S (i.val/S) (i.val%S))
+      have hloss := shift_loss (indexOfRow S (i.val/S) (i.val%S)) hp
       linarith only [hm,mul_le_mul_of_nonneg_left hloss (Nat.cast_nonneg (α := ℝ) (i.val%S))]
     · simp only [if_neg h, mul_one, add_zero, sub_zero]
       exact hm
