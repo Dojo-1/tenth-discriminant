@@ -51,8 +51,9 @@ theorem shift_loss (S s b : ℕ) (hs : s < S) (hb : 0 < b) (hu : b ≤ 12) :
     induction n with
     | zero => simp
     | succ n ih =>
-      rw [sum_range_succ, ← add_assoc, Nat.add_succ]
-      linarith only [ih (by omega), step_loss (b+n) (by omega) (by omega)]
+      rw [sum_range_succ, ← add_assoc, ← Nat.add_assoc b n 1]
+      exact (add_le_add (ih (by omega)) (le_refl _)).trans
+        (step_loss (b+n) (by omega) (by omega))
   have he : (∑ j ∈ range (2*b), if s < b*S/(b+j+1) then stepGain (b+j+1) else 0) ≤
       ∑ j ∈ range (pick S s b-b), stepGain (b+j+1) := by
     rw [← sum_subset (range_mono (show pick S s b-b ≤ 2*b by omega))

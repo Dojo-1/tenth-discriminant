@@ -56,5 +56,6 @@ jobs:
         run: |
           set -o pipefail
           python3 ../research/phase512/replay.py
+          python3 ../research/phase512/shell.py
           lake build TenthDiscriminant.Phase512Field 2>&1 | tee /tmp/run.log
           python3 ../research/phase512/audit.py /tmp/run.log

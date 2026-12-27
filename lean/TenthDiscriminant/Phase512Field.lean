@@ -1,3 +1,4 @@
+import TenthDiscriminant.Phase512Energy
 import TenthDiscriminant.Phase512Chains
 import TenthDiscriminant.Phase512Geometry
 import TenthDiscriminant.Phase512Arithmetic
@@ -181,3 +182,5 @@ end TenthDiscriminant.Phase512
 #print axioms TenthDiscriminant.Phase512.finite_gain
 #print axioms TenthDiscriminant.Phase512.step_loss
 #print axioms TenthDiscriminant.Phase512.slice_lower
+
+#print axioms TenthDiscriminant.Phase512.projection_energy
