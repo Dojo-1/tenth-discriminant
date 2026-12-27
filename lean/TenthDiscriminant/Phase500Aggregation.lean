@@ -114,12 +114,12 @@ private theorem log_thirteen_lower : (2564949/1000000 : Real) ≤ Real.log 13 :=
   norm_num at h
   linarith only [h.1]
 
-theorem gain_lower_511 (R S : ℕ) (hS : 8750000 ≤ S) (hR : 28*S ≤ R)
+theorem gain_lower_512 (R S : ℕ) (hS : 8500000 ≤ S) (hR : 28*S ≤ R)
     (hK : (R : ℝ) ≤ (28000004/1000000 : ℝ)*S) :
     (63843/1000000 : ℝ)*comparisonScale R S ≤
       ∑ i : Fin (R*S), credit S (i.val/S) (i.val%S) := by
   rw [exact_credit R S (by omega) hR]
-  have hs : (8750000:ℝ) ≤ S := by exact_mod_cast hS
+  have hs : (8500000:ℝ) ≤ S := by exact_mod_cast hS
   have hp : (0:ℝ) < S := by linarith
   have hsq := pow_le_pow_left₀ (Nat.cast_nonneg R) hK 2
   have hl : (25026561/1000000:ℝ) ≤ 13*Real.log 13 - 12*Real.log 2 := by
@@ -131,17 +131,23 @@ theorem gain_lower_511 (R S : ℕ) (hS : 8750000 ≤ S) (hR : 28*S ≤ R)
   unfold comparisonScale
   linarith only [h1,h2,h3,sq_nonneg (S:ℝ)]
 
+theorem gain_lower_511 (R S : ℕ) (hS : 8750000 ≤ S) (hR : 28*S ≤ R)
+    (hK : (R : ℝ) ≤ (28000004/1000000 : ℝ)*S) :
+    (63843/1000000 : ℝ)*comparisonScale R S ≤
+      ∑ i : Fin (R*S), credit S (i.val/S) (i.val%S) := by
+  exact gain_lower_512 R S (by omega) hR hK
+
 theorem gain_lower_510 (R S : ℕ) (hS : 8900000 ≤ S) (hR : 28*S ≤ R)
     (hK : (R : ℝ) ≤ (28000004/1000000 : ℝ)*S) :
     (63843/1000000 : ℝ)*comparisonScale R S ≤
       ∑ i : Fin (R*S), credit S (i.val/S) (i.val%S) := by
-  exact gain_lower_511 R S (by omega) hR hK
+  exact gain_lower_512 R S (by omega) hR hK
 
 theorem gain_lower (R S : ℕ) (hS : 9000000 ≤ S) (hR : 28*S ≤ R)
     (hK : (R : ℝ) ≤ (28000004/1000000 : ℝ)*S) :
     (63843/1000000 : ℝ)*comparisonScale R S ≤
       ∑ i : Fin (R*S), credit S (i.val/S) (i.val%S) := by
-  exact gain_lower_511 R S (by omega) hR hK
+  exact gain_lower_512 R S (by omega) hR hK
 
 theorem normalized_gram_upper (Q : Finset (Int × Int)) (D R S rho : Nat) (n : Real)
     (hD : 0 < D) (hS : 12000000 ≤ S) (hR : 28*S ≤ R)
