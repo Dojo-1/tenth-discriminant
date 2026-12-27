@@ -102,10 +102,10 @@ theorem invSq_sum_lower_508 (rho R S : Nat) (hS : 0 < S)
 
 
 
-theorem cast_floor_uniform_508 (S q : Nat) (hq : 0 < q) (hS : 8500000 ≤ S) :
-    ((1/(q : Real))-1/8500000)*(S : Real) ≤ ((S/q : Nat) : Real) := by
+theorem cast_floor_uniform_508 (S q : Nat) (hq : 0 < q) (hS : 8300000 ≤ S) :
+    ((1/(q : Real))-1/8300000)*(S : Real) ≤ ((S/q : Nat) : Real) := by
   have hqR : (0 : Real) < q := by exact_mod_cast hq
-  have hS0 : (8500000 : Real) ≤ S := by exact_mod_cast hS
+  have hS0 : (8300000 : Real) ≤ S := by exact_mod_cast hS
   have hn : S ≤ q*(S/q)+q := by
     have hdiv := Nat.mod_add_div S q
     have hmod := Nat.mod_lt S hq
@@ -114,8 +114,8 @@ theorem cast_floor_uniform_508 (S q : Nat) (hq : 0 < q) (hS : 8500000 ≤ S) :
   have hd : (S : Real)/(q : Real) ≤ ((S/q : Nat) : Real)+1 := by
     apply (div_le_iff₀ hqR).2
     nlinarith only [hc]
-  have he : ((1/(q : Real))-1/8500000)*(S : Real) =
-      (S : Real)/(q : Real)-(S : Real)/8500000 := by ring
+  have he : ((1/(q : Real))-1/8300000)*(S : Real) =
+      (S : Real)/(q : Real)-(S : Real)/8300000 := by ring
   rw [he]
   linarith only [hd,hS0]
 
@@ -123,7 +123,7 @@ theorem cast_floor_uniform_508 (S q : Nat) (hq : 0 < q) (hS : 8500000 ≤ S) :
 
 end
 
-theorem combined_penalty_512 (rho R S : Nat) (hS : 8500000 ≤ S)
+theorem combined_penalty_513 (rho R S : Nat) (hS : 8300000 ≤ S)
     (hR : 28*S ≤ R) (hK : (R : Real) ≤ (28000004/1000000 : Real)*S)
     (hrho : 64*rho ≤ 17*S) :
     (2434/100000 : Real) ≤
@@ -134,15 +134,15 @@ theorem combined_penalty_512 (rho R S : Nat) (hS : 8500000 ≤ S)
   have hrN : 0 < R := by omega
   have hs : (0 : Real) < S := by exact_mod_cast hsN
   have hr : (0 : Real) < R := by exact_mod_cast hrN
-  have hs0 : (8500000 : Real) ≤ S := by exact_mod_cast hS
-  let A : Real := 1-1/8500000
-  let B : Real := 1-2/8500000
-  let C : Real := 2-3/8500000
-  let E : Real := 1-64/8500000
+  have hs0 : (8300000 : Real) ≤ S := by exact_mod_cast hS
+  let A : Real := 1-1/8300000
+  let B : Real := 1-2/8300000
+  let C : Real := 2-3/8300000
+  let E : Real := 1-64/8300000
   let M0 : Real := 1007750212450037/1000000000000
   let M1 : Real := 3090757291619/1000000000000
   let M2 : Real := 749561898619/1000000000000
-  let c0 : Real := A*(1/64-1/8500000)*M0
+  let c0 : Real := A*(1/64-1/8300000)*M0
   let c1 : Real := A*B*E*M1
   let c2 : Real := A*B*C*E*M2/6
   have ha : A*(S : Real) ≤ (S : Real)-1 := by dsimp [A]; linarith
@@ -154,16 +154,16 @@ theorem combined_penalty_512 (rho R S : Nat) (hS : 8500000 ≤ S)
     radial_sum_lower_462 R S hsN hR
   have hfirst := inv_sum_lower_508 rho R S hsN hR hrho
   have hsecond := invSq_sum_lower_508 rho R S hsN hR hrho
-  have hradsum : (1/64-1/8500000 : Real)*S*M0 ≤
+  have hradsum : (1/64-1/8300000 : Real)*S*M0 ≤
       ∑ r ∈ Finset.range R,radialLoss S r := by
     apply (mul_le_mul_of_nonneg_right h64 (by dsimp [M0]; norm_num)).trans
     exact hrad
   have h64a : E ≤ ((S/64 : Nat) : Real)*(64/(S : Real)) := by
     have hm := mul_le_mul_of_nonneg_right h64
       (by positivity : 0 ≤ 64/(S : Real))
-    change ((1/64-1/8500000 : Real)*(S : Real))*(64/(S : Real)) ≤
+    change ((1/64-1/8300000 : Real)*(S : Real))*(64/(S : Real)) ≤
       ((S/64 : Nat) : Real)*(64/(S : Real)) at hm
-    have he : ((1/64-1/8500000 : Real)*(S : Real))*(64/(S : Real))=E := by
+    have he : ((1/64-1/8300000 : Real)*(S : Real))*(64/(S : Real))=E := by
       dsimp [E]
       field_simp [hs.ne'] <;> ring
     rw [he] at hm
@@ -182,7 +182,7 @@ theorem combined_penalty_512 (rho R S : Nat) (hS : 8500000 ≤ S)
   have h0 : c0*(S : Real)^2 ≤ ((S : Real)-1)*
       (∑ r ∈ Finset.range R,radialLoss S r) := by
     have hm := mul_le_mul ha hradsum
-      (mul_nonneg (mul_nonneg (by norm_num : (0 : Real) ≤ 1/64-1/8500000)
+      (mul_nonneg (mul_nonneg (by norm_num : (0 : Real) ≤ 1/64-1/8300000)
         hs.le) (by dsimp [M0]; norm_num))
       (by linarith : 0 ≤ (S : Real)-1)
     convert hm using 1 <;> dsimp [c0] <;> ring
@@ -235,6 +235,15 @@ theorem combined_penalty_512 (rho R S : Nat) (hS : 8500000 ≤ S)
 
 
 
+theorem combined_penalty_512 (rho R S : Nat) (hS : 8500000 ≤ S)
+    (hR : 28*S ≤ R) (hK : (R : Real) ≤ (28000004/1000000 : Real)*S)
+    (hrho : 64*rho ≤ 17*S) :
+    (2434/100000 : Real) ≤
+      (((S : Real)-1)*(∑ r ∈ Finset.range R,radialLoss S r) +
+       factLinear S*(∑ r ∈ Finset.range R,invActive rho S r) +
+       factQuadratic S*(∑ r ∈ Finset.range R,invSqActive rho S r))/(R : Real)^2 := by
+  exact combined_penalty_513 rho R S (by omega) hR hK hrho
+
 theorem combined_penalty_511 (rho R S : Nat) (hS : 8750000 ≤ S)
     (hR : 28*S ≤ R) (hK : (R : Real) ≤ (28000004/1000000 : Real)*S)
     (hrho : 64*rho ≤ 17*S) :
@@ -242,7 +251,7 @@ theorem combined_penalty_511 (rho R S : Nat) (hS : 8750000 ≤ S)
       (((S : Real)-1)*(∑ r ∈ Finset.range R,radialLoss S r) +
        factLinear S*(∑ r ∈ Finset.range R,invActive rho S r) +
        factQuadratic S*(∑ r ∈ Finset.range R,invSqActive rho S r))/(R : Real)^2 := by
-  exact combined_penalty_512 rho R S (by omega) hR hK hrho
+  exact combined_penalty_513 rho R S (by omega) hR hK hrho
 
 theorem combined_penalty_510 (rho R S : Nat) (hS : 8900000 ≤ S)
     (hR : 28*S ≤ R) (hK : (R : Real) ≤ (28000004/1000000 : Real)*S)
@@ -251,7 +260,7 @@ theorem combined_penalty_510 (rho R S : Nat) (hS : 8900000 ≤ S)
       (((S : Real)-1)*(∑ r ∈ Finset.range R,radialLoss S r) +
        factLinear S*(∑ r ∈ Finset.range R,invActive rho S r) +
        factQuadratic S*(∑ r ∈ Finset.range R,invSqActive rho S r))/(R : Real)^2 := by
-  exact combined_penalty_512 rho R S (by omega) hR hK hrho
+  exact combined_penalty_513 rho R S (by omega) hR hK hrho
 
 theorem combined_penalty (rho R S : Nat) (hS : 9000000 ≤ S)
     (hR : 28*S ≤ R) (hK : (R : Real) ≤ (28000004/1000000 : Real)*S)
@@ -260,7 +269,7 @@ theorem combined_penalty (rho R S : Nat) (hS : 9000000 ≤ S)
       (((S : Real)-1)*(∑ r ∈ Finset.range R,radialLoss S r) +
        factLinear S*(∑ r ∈ Finset.range R,invActive rho S r) +
        factQuadratic S*(∑ r ∈ Finset.range R,invSqActive rho S r))/(R : Real)^2 := by
-  exact combined_penalty_512 rho R S (by omega) hR hK hrho
+  exact combined_penalty_513 rho R S (by omega) hR hK hrho
 
 theorem factorial_row (rho S r s : Nat) (n : Real)
     (hrho : 0 < rho) (hS : 3 ≤ S) (hn : 0 < n)
