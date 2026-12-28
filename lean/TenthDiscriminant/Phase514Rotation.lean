@@ -60,12 +60,12 @@ theorem compress (D : Finset ℕ) (P : Finset (Finset ℕ)) (hp : P ⊆ D.powers
     simp only [F,sq,sum_mul,mul_sum]
     rw [sum_comm]
     have aux (U : Finset ℕ) (hu : U ∈ P) :
-        (∑ V ∈ D.powerset, ∑ W ∈ P, entry D U V a b * entry D W V a b) = L^2 := by
+        (∑ V ∈ D.powerset, ∑ W ∈ P, entry D W V a b * entry D U V a b) = L^2 := by
       rw [sum_comm]
       rw [sum_eq_single U]
       · rw [orthogonal D U U (mem_powerset.mp (hp hu)) (mem_powerset.mp (hp hu)),if_pos rfl,he]
       · intro W hw hn
-        rw [orthogonal D U W (mem_powerset.mp (hp hu)) (mem_powerset.mp (hp hw)), if_neg (Ne.symm hn)]
+        rw [orthogonal D W U (mem_powerset.mp (hp hw)) (mem_powerset.mp (hp hu)), if_neg hn]
       · exact fun hn => False.elim (hn hu)
     refine (sum_congr rfl aux).trans ?_
     simp [sq]
@@ -78,19 +78,23 @@ theorem compress (D : Finset ℕ) (P : Finset (Finset ℕ)) (hp : P ⊆ D.powers
   change |∑ V ∈ P, F V| ≤ _
   apply abs_le.mpr
   constructor
-  · apply (mul_le_mul_iff_left₀ hl).mp
-    linarith only [hcap,h2]
-  · apply (mul_le_mul_iff_left₀ hl).mp
-    linarith only [hcap,h1]
+  · by_contra! hbad
+    linarith only [mul_lt_mul_of_pos_left hbad hl,hcap,h2]
+  · by_contra! hbad
+    linarith only [mul_lt_mul_of_pos_left hbad hl,hcap,h1]
 
 theorem split_prod (A U : Finset ℕ) (a b : ℝ) :
     (∏ i ∈ A, if i ∈ U then a else b) =
     a^(A ∩ U).card * b^(A \ U).card := by
-  rw [← prod_inter_mul_prod_sdiff A U]
+
   have h1 : (∏ i ∈ A ∩ U, if i ∈ U then a else b) = ∏ _i ∈ A ∩ U, a :=
     prod_congr rfl (fun i hi => if_pos (mem_inter.mp hi).2)
   have h2 : (∏ i ∈ A \ U, if i ∈ U then a else b) = ∏ _i ∈ A \ U, b :=
     prod_congr rfl (fun i hi => if_neg (mem_sdiff.mp hi).2)
+  have hd : Disjoint (A ∩ U) (A \ U) := disjoint_left.mpr
+    (fun _ hi hj => (mem_sdiff.mp hj).2 (mem_inter.mp hi).2)
+  have he : A ∩ U ∪ (A \ U) = A := by ext i; simp; tauto
+  conv_lhs => rw [← he,prod_union hd]
   rw [h1,h2,prod_const,prod_const]
 
 def piece (s j : ℕ) (v x : ℝ) := x^(s-j)*(x-v)^j
@@ -114,7 +118,10 @@ theorem entry_formula (k s : ℕ) (U V : Finset ℕ) (hu : U ∈ layer k s) (hv 
     rw [inter_comm U V] at h3
     omega
   have h3 := card_sdiff_add_card_inter (D \ V) U
-  have h4 : (D \ V).card = D.card - V.card := card_sdiff_of_subset hV
+  have h4 : (D \ V).card = D.card - V.card := by
+    have hh := card_sdiff_add_card_inter D V
+    rw [inter_eq_right.mpr hV] at hh
+    omega
   change entry D U V a b = _
   unfold entry left right piece
   rw [split_prod,split_prod,h2]
@@ -162,7 +169,7 @@ theorem rotation (k s : ℕ) (v x : ℝ) (hv : 0 < v) (hx : 0 ≤ x) (h : x ≤ 
   rw [abs_div,abs_of_pos (pow_pos hp 2),← mul_div_assoc]
   calc
     _ ≤ _ := div_le_div_of_nonneg_right hc (sq_nonneg _)
-    _ = _ := by field_simp
+    _ = _ := by field_simp <;> ring
 
 end
 end TenthDiscriminant.Phase514

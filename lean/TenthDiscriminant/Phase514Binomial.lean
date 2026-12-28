@@ -80,7 +80,8 @@ theorem binomial (a s : ℕ) (ha : 0 < a) :
   unfold Phase498.sectionConstant
   rw [div_pow, ← pow_mul, div_pow]
   field_simp
-  <;> nlinarith only [h]
+  apply (le_div_iff₀ (by positivity)).mpr
+  nlinarith only [h]
 
 def reduced (k : ℕ) : ℝ := 1/2 * Phase498.sectionConstant k
 

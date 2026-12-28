@@ -1,4 +1,4 @@
-name: Phase514 rotation estimates
+name: Phase514 discriminant below 173^4
 on:
   push:
     branches: ['research/phase467-cubic-residual']
@@ -52,7 +52,10 @@ jobs:
           lake update
           lake exe cache get
           lean --version
-      - name: Check rotation and binomial estimates
+      - name: Exact source and transitive axiom audit
         run: |
           set -o pipefail
-          lake build TenthDiscriminant.Phase514Rotation TenthDiscriminant.Phase514Binomial 2>&1 | tee /tmp/run.log
+          python3 ../research/phase514/replay.py
+          python3 ../research/phase514/shell.py
+          lake build TenthDiscriminant.Phase514Field 2>&1 | tee /tmp/run.log
+          python3 ../research/phase514/audit.py /tmp/run.log
