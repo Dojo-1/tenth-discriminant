@@ -306,7 +306,9 @@ theorem shifted_descent (b S m r s rho N : ℕ) (hN : s < N) (h12 : b ≤ 36) (h
       Complex.norm_real,Real.norm_eq_abs]
     have hsc := shifted_scalar b S (r-m-s) s rho N hN h12 hbig hb hs (by omega) hu (norm_nonneg z) hz
     have hmul := mul_le_mul_of_nonneg_left hsc (Nat.cast_nonneg (α := ℝ) (r.descFactorial m))
-    exact hmul.trans_eq (by unfold A; ring)
+    unfold A
+    refine hmul.trans_eq ?_
+    ring
   have hd := jet_descent _ z (b*S) m A (lower_at_zero (coeff b s rho) m r s (conj z) (by omega)) ht h hh 1 ⟨zero_le_one, le_rfl⟩
   simpa [A] using hd
 
