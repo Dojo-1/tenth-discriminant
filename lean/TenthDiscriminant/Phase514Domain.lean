@@ -449,6 +449,9 @@ theorem pointCheck : ∀ i ∈ range 139,
 def chord (v : ℝ) (i : ℕ) : ℝ :=
   ((30625-v)*width 29929 i+(v-29929)*width 30625 i)/696000000
 
+/-- For a fixed row the allowed half-width is a square root of an
+affine function of v = √D. The chord between certified endpoint widths
+therefore fits throughout the interval. We verify this by squaring. -/
 theorem chord_bound (v : ℝ) (hl : 29929 ≤ v) (hu : v ≤ 30625)
     (i : ℕ) (hi : i ∈ range 139) :
     (chord v i)^2 + ((i : ℝ)-69)^2 ≤ (403000/1000000 : ℝ)^2*v := by
@@ -464,6 +467,8 @@ theorem chord_bound (v : ℝ) (hl : 29929 ≤ v) (hu : v ≤ 30625)
   ring_nf at h1 h2 h3 ⊢
   linarith only [h1,h2,h3]
 
+/-- Each symmetric integer row contributes at least twice its real
+half-width minus one. Sum those rounding losses before comparing densities. -/
 theorem chord_total (v : ℝ) (hl : 29929 ≤ v) (hu : v ≤ 30625) :
     (508929/1000000 : ℝ)*v^2 + 30000 ≤ ∑ i ∈ range 139, (2*(v*chord v i)-1) := by
   have ha : (∑ i ∈ range 139, (width 29929 i : ℝ)) = 7634504122 := by

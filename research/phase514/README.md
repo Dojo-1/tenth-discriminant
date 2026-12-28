@@ -1,5 +1,80 @@
 # Phase 514. Full-degree rotation and recurring correlations
 
+## Why this phase works
+
+Suppose a totally complex quadratic field has class number one. The previous
+phase already ruled out absolute discriminants at least $175^4$. Can we
+exclude the short interval from $173^4$ up to $175^4$ too?
+
+The proof measures the same quantity twice. Imagine a collection of vectors
+spanning a box with slanted sides. Its Gram determinant measures the square
+of its volume. Arithmetic forces divisibility of the integer determinant,
+so once we know it is positive, it has a minimum possible size. Geometry
+gives a maximum by multiplying the squared lengths of the vectors.
+
+That maximum can be wasteful. For example, the vectors $(1,0)$ and $(10,1)$
+enclose area one, but multiplying their squared lengths gives 101. Subtract
+ten copies of the first vector from the second. The area stays one, and now
+the upper bound is one too. Our row transformation uses the same principle
+on many rows of derivative values. The hard part is choosing the subtractions
+so that the resulting rows are short throughout an ellipse.
+
+### Where the coefficients come from
+
+Take $k=s=1$ and fix one of four positions. Choose another position uniformly.
+One choice matches and gives $x$. Three choices differ and give $x-v$.
+Averaging produces
+
+$$P(x)=\tfrac14 x+\tfrac34(x-v)=x-\tfrac34v.$$
+
+With $v=1$, the weighted expression $x|P(x)|$ is at most $1/4$ on $[0,1]$.
+On $[0,3/4]$ its maximum is $9/64$ at $x=3/8$. On $[3/4,1]$ it increases
+to $1/4$. The leading coefficient stays one. That is why the row operation
+keeps the original volume. This example illustrates the exact rotation
+bound. The improvement over Phase 513 comes from using the construction at
+the full degree and adding the savings across rows.
+
+### Where the contradiction occurs
+
+Write $u=\log D$ and divide the logarithm of the Gram determinant
+by the common comparison scale. In the odd-discriminant case this value
+would have to lie above the arithmetic floor and below the geometric ceiling.
+The arithmetic line rises faster, with slope $0.999997$ versus $89/112$.
+Already at the conservative lower endpoint $u=20.6131$, the floor exceeds
+the ceiling by about $0.00248223$. Thus there is no possible value between
+them. The even-discriminant case uses the earlier result for that case.
+
+The strict cutoff is $173^4=895745041$. This improves an intermediate
+estimate. The classification of class-number-one fields is unchanged.
+
+### How to read the Lean proof
+
+Start with [the field argument](../../lean/TenthDiscriminant/Phase514Field.lean).
+Read `odd_large_classNumber_ne_one_173` first. The names `overlap` and
+`gap` show the contradiction. The final `linarith` combines just those two facts.
+
+| Question | Lean entry point |
+| --- | --- |
+| Why do two endpoint tables suffice for every intermediate discriminant? | [Domain](../../lean/TenthDiscriminant/Phase514Domain.lean) · `chord_bound`, `chord_total` |
+| What replaces the four choices at higher degree? | [Rotation](../../lean/TenthDiscriminant/Phase514Rotation.lean) · `entry_formula`, `rotation` |
+| How large is the denominator? | [Binomial](../../lean/TenthDiscriminant/Phase514Binomial.lean) · `binomial`, `improve` |
+| Why does the polynomial control derivatives too? | [Jet](../../lean/TenthDiscriminant/Phase514Jet.lean) · `top_derivative`, `shifted_descent` |
+| Why does changing rows preserve the determinant? | [Gram](../../lean/TenthDiscriminant/Phase514Gram.lean) · `mixed_det` |
+| What does the transformation cost? | [Geometry](../../lean/TenthDiscriminant/Phase514Geometry.lean) · `normalized_gram_upper` |
+| Where does divisibility enter? | [Arithmetic](../../lean/TenthDiscriminant/Phase514Arithmetic.lean) · `original_source_lower` |
+| How much room is left? | [Field](../../lean/TenthDiscriminant/Phase514Field.lean) · `scalar_separation` |
+
+### Why the separate correlation question matters
+
+Shorter vectors can still point in similar directions. The determinant
+argument only needs an upper bound on volume. For interactions we instead
+normalize the rows to length one and ask how strongly they correlate.
+[Energy](../../lean/TenthDiscriminant/Phase514Energy.lean) proves what
+follows **if** enough mass repeatedly lies in a small set of coordinates.
+The shell argument below explains why we expect those hypotheses for the
+specified family. Its geometric estimates remain outside Lean. This separate
+argument is not needed to prove the discriminant cutoff.
+
 ## The determinant estimate
 
 For section parameter $1\le k\le36$, degree $s$ and $n=(2k+2)s$, choose two independent uniform $s$-subsets $U,V$ of an $n$-set. Put $J=|V\setminus U|$, $v=\rho^2$ and
@@ -37,4 +112,3 @@ The finite projection inequality now yields
 $$E_t\ge 0.98^2 N/(2H)-1\ge 0.98^2 t^2/(2508\sqrt L)-1.$$
 
 In particular the means grow without bound and their series diverges. At $t=173$ the exact values $N=92460$, $H=1608$ give $E_t\ge26$. This rules out uniform control of this mean over the growing family at spacing $t$. It does not estimate cross-scale inner products, a fixed pair of labels, or all possible choices of gaps.
-

@@ -8,6 +8,8 @@ open Matrix Polynomial
 noncomputable section
 set_option autoImplicit false
 
+/-- Differentiating X^(r-t) m times produces a falling factorial.
+The ratio compensates for that change so each term has the same multiplier. -/
 def weight (a : ℕ → ℝ) (m r s t : ℕ) : ℝ :=
   a t *
     ((r.descFactorial m : ℝ) / ((r-t).descFactorial m : ℝ))
@@ -56,6 +58,8 @@ theorem lower_at_zero (a : ℕ → ℝ) (m r s : ℕ) (w : ℂ) (h : m+s ≤ r)
     iterate_derivative_C_mul, iterate_derivative_X_pow_eq_C_mul]
   simp [zero_pow (show r-t-j ≠ 0 by omega)]
 
+/-- Offset t sends (r,s) to (r-t,s-t). This preserves r-s and puts every
+positive offset strictly earlier in the flattened row order. -/
 def target (S r s t : Nat) : Nat := (r-t)*S+(s-t)
 
 def matrix (R S m : ℕ) (a : ℕ → ℝ) (active : Fin (R*S) → Prop)
@@ -182,6 +186,8 @@ theorem jet_action (i : Fin (R*S)) (ha : active i) (w z : ℂ) (j : ℕ) :
 
 omit valid
 open Finset
+/-- Expand the averaged monic polynomial in descending powers. The offset
+zero coefficient is one, which preserves the diagonal of the row map. -/
 def coeff (k s rho t : ℕ) : ℝ :=
   average k s (fun j => (-((rho:ℝ)^2))^t * j.choose t)
 
@@ -219,6 +225,8 @@ theorem eval_coeff (k s rho : ℕ) (x : ℝ) :
   intro U _
   exact expansion s (V \ U).card ((card_le_card sdiff_subset).trans_eq (mem_powersetCard.mp hv).2) _ _
 
+/-- Convert the exact binomial denominator into a power saving.
+The price 75N covers the factor dim + 1 uniformly for every s < N. -/
 theorem full_max (b s rho N : ℕ) (hb : 0 < b) (hu : b ≤ 36) (hr : 1000 ≤ rho)
     (hs : s < N) {x : ℝ} (hx : 0 ≤ x) (hv : x ≤ (rho:ℝ)^2) :
     x^(b*s) * |evalR (coeff b s rho) s x| ≤

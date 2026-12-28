@@ -366,12 +366,15 @@ theorem normalized_gram_upper (Q : Finset (Int × Int)) (D R S rho : Nat) (n : R
   have hscale := comparisonScale_pos R S hRn hSn
   have hu := Phase514.corrected_sum R S rho Q D hD (by omega) hS hrho (by omega) hcard hbound
   have hc : 0 < Q.card := by omega
+  -- Squaring the jet bound adds twice log (75 S) to an active row.
+  -- Charging it to every row gives a simpler uniform upper estimate.
   have hfee : 2*Real.log (75*(S:ℝ)) ≤ (S:ℝ)/5000 := by
     have hmin : (7900000:ℝ) ≤ S := by exact_mod_cast hS
     have h := Real.log_le_sub_one_of_pos (show (0:ℝ) < 75*(S:ℝ)/2^20 by positivity)
     rw [Real.log_div (by positivity) (by positivity),Real.log_pow] at h
     push_cast at h
     linarith only [h,hmin,log_two_sharp.2]
+  -- After normalization the entire charge costs at most 13 millionths.
   have hcost : (∑ _i : Fin (R*S), (S:ℝ)/5000) ≤ (13/1000000:ℝ)*comparisonScale R S := by
     simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,Nat.cast_mul]
     have h28 : 28*(S:ℝ) ≤ R := by exact_mod_cast hR

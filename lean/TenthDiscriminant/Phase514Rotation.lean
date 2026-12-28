@@ -5,6 +5,8 @@ open Finset
 noncomputable section
 set_option maxHeartbeats 3000000
 
+/-- A row of degree s uses (2k+2)s binary choices. We keep the subsets
+of size s, so the number of retained coordinates is a binomial coefficient. -/
 def dim (k s : ℕ) := (2*k+2)*s
 def layer (k s : ℕ) := (range (dim k s)).powersetCard s
 def left (a b : ℝ) (U : Finset ℕ) (i : ℕ) := if i ∈ U then a else b
@@ -12,6 +14,8 @@ def right (a b : ℝ) (U : Finset ℕ) (i : ℕ) := if i ∈ U then -b else a
 def entry (D U V : Finset ℕ) (a b : ℝ) :=
   (∏ i ∈ V, left a b U i) * ∏ i ∈ D \ V, right a b U i
 
+/-- Sum over every output subset. Distinct inputs differ at some coordinate,
+where the two contributions cancel. Equal inputs give a² + b² at each step. -/
 theorem orthogonal (D U W : Finset ℕ) (hU : U ⊆ D) (hW : W ⊆ D)
     (a b : ℝ) :
     ∑ V ∈ D.powerset, entry D U V a b * entry D W V a b =
@@ -52,6 +56,8 @@ theorem orthogonal (D U W : Finset ℕ) (hU : U ⊆ D) (hW : W ⊆ D)
     obtain ⟨i,hi,hz⟩ := hn
     exact prod_eq_zero hi hz
 
+/-- Add the selected columns first. Orthogonality controls the squared norm
+of the sum. Keeping only the selected output coordinates can only reduce it. -/
 theorem compress (D : Finset ℕ) (P : Finset (Finset ℕ)) (hp : P ⊆ D.powerset)
     (a b L : ℝ) (hl : 0 < L) (he : (a^2+b^2)^D.card = L^2) :
     |∑ V ∈ P, ∑ U ∈ P, entry D U V a b| ≤ P.card*L := by
@@ -97,6 +103,8 @@ theorem split_prod (A U : Finset ℕ) (a b : ℝ) :
   conv_lhs => rw [← he,prod_union hd]
   rw [h1,h2,prod_const,prod_const]
 
+/-- If two s-subsets differ by j replacements, j factors change from x
+to x − v. All terms still have leading coefficient one. -/
 def piece (s j : ℕ) (v x : ℝ) := x^(s-j)*(x-v)^j
 
 theorem entry_formula (k s : ℕ) (U V : Finset ℕ) (hu : U ∈ layer k s) (hv : V ∈ layer k s)
@@ -141,6 +149,8 @@ theorem layer_pos (k s : ℕ) : 0 < ((layer k s).card:ℝ) := by
   rw [layer_card]
   exact_mod_cast Nat.choose_pos (show s ≤ dim k s by unfold dim; nlinarith)
 
+/-- Set a² = x and b² = v − x. After averaging, one factor of the
+layer size survives in the denominator. This is the gain used by the jets. -/
 theorem rotation (k s : ℕ) (v x : ℝ) (hv : 0 < v) (hx : 0 ≤ x) (h : x ≤ v) :
     x^(k*s)*|average k s (fun j => piece s j v x)| ≤ v^((k+1)*s)/((layer k s).card:ℝ) := by
   have hp := layer_pos k s

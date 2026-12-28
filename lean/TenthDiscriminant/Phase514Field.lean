@@ -12,12 +12,15 @@ open scoped BigOperators Classical
 set_option autoImplicit false
 noncomputable section
 
+/-- Both sides of the argument estimate this same number. We take the log
+of the original integer Gram determinant and divide by the comparison scale. -/
 def originalSourceValue (D : Nat) : Real :=
   Real.log ((integerRectangularTraceGram
     (ellipsePairs D (Phase514.radius173 D)) D
     (Phase485.S28 D) (Tuned.R D) (Phase485.S28 D)).det : Real) /
       comparisonScale (Tuned.R D) (Phase485.S28 D)
 
+/-- Geometry gives the upper bound without any class number assumption. -/
 theorem thin_original_gram_upper_173 (D : Nat) (hD : 895745041 ≤ D) (hmax : D < 937890625) :
     originalSourceValue D ≤
       (89/112 : Real)*Real.log D-104612/100000-123360/1000000 := by
@@ -44,6 +47,7 @@ theorem thin_original_gram_upper_173 (D : Nat) (hD : 895745041 ≤ D) (hmax : D 
     hD0 hs h28 hK hrho hrhoS hRrho hcard hnpos hn' hbound
   linarith only [hupper,Phase514.normalized_upper_173 D hD]
 
+/-- Class number one would force the determinant to be large by divisibility. -/
 theorem original_source_corrected_lower_173
     (D : Nat) (hD : 895745041 ≤ D) (hmax : D < 937890625)
     [Fact ((D : Int)%4=3)] (hsq : Squarefree D)
@@ -79,18 +83,41 @@ theorem original_source_corrected_lower_173
   linarith only [hsource,hlogR,htwo]
 
 
+/-- The two affine functions below take the natural logarithm of D as input.
+The final subtraction is the saving from the Gram estimate. -/
+def geometricCeiling (logD : ℝ) : ℝ :=
+  (89/112 : ℝ) * logD - 104612/100000 - 123360/1000000
+
+/-- This lower bound is available under the class number one hypothesis. -/
+def arithmeticFloor (logD : ℝ) : ℝ :=
+  (999997/1000000 : ℝ) * logD - 593066/100000 +
+    9189/100000 + 22793/100000 + 693147/4000000 +
+    1681/100000 + 1239/100000 + 8370/1000000
+
+/-- The arithmetic line has the larger slope. Even at our conservative
+lower estimate for log (173^4), it clears the geometric line by 0.00248. -/
+theorem scalar_separation (logD : ℝ) (hlog : (206131/10000 : ℝ) ≤ logD) :
+    geometricCeiling logD + 248/100000 ≤ arithmeticFloor logD := by
+  unfold geometricCeiling arithmeticFloor
+  linarith only [hlog]
+
+/-- Phase 513 handles D ≥ 175^4. In the remaining interval the two
+estimates would put the same determinant on opposite sides of a gap. -/
 theorem odd_large_classNumber_ne_one_173
     (D : Nat) (hD : 895745041 ≤ D)
     [Fact ((D : Int)%4=3)] (hsq : Squarefree D) :
     NumberField.classNumber
       (QuadraticField (((D : Int)+1)/4)) ≠ 1 := by
+  -- Split at the previous cutoff before choosing the new ellipse.
   by_cases hmax : D < 937890625
   case neg => exact Phase513.odd_large_classNumber_ne_one_175 D (by omega) hsq
   intro hc
   have hupper := Phase514.thin_original_gram_upper_173 D (by omega) hmax
   have hlower := Phase514.original_source_corrected_lower_173 D (by omega) hmax hsq hc
-  have hu := Phase514.log_floor_from_173 D hD
-  linarith only [hu,hupper,hlower]
+  have overlap : arithmeticFloor (Real.log D) ≤ geometricCeiling (Real.log D) :=
+    hlower.trans hupper
+  have gap := scalar_separation (Real.log D) (log_floor_from_173 D hD)
+  linarith only [overlap, gap]
 
 /-- Preserve the original odd/even maximal-order chart split. -/
 theorem imaginaryQuadratic_large_classNumber_ne_one_173
@@ -113,6 +140,8 @@ theorem imaginaryQuadratic_classNumber_one_discriminant_bound_173
     (hc : NumberField.classNumber (ImaginaryQuadraticField d)=1) :
     (NumberField.discr (ImaginaryQuadraticField d)).natAbs <
       895745041 := by
+  -- The field discriminant can be four times the squarefree parameter.
+  -- In that case the earlier even-discriminant theorem leaves only d = 1 or 2.
   have hrad : d < 895745041 := by
     by_contra h
     exact imaginaryQuadratic_large_classNumber_ne_one_173 d hsq
@@ -201,3 +230,4 @@ end TenthDiscriminant.Phase514
 #print axioms TenthDiscriminant.Phase514.shifted_jet
 #print axioms TenthDiscriminant.Phase514.shell_obstruction
 #print axioms TenthDiscriminant.Phase514.recurring_shell_not_summable
+#print axioms TenthDiscriminant.Phase514.scalar_separation
