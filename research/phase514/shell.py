@@ -23,6 +23,14 @@ def certificate(d, gap):
     alpha = (1-F(r,2*s+1)**2)*(1-F(1,d))
     assert alpha>=F(98,100)
     if d==173**4 and gap==173: assert (n,shell)==(92460,1608)
+    t = isqrt(isqrt(d))
+    if t**4 == d and gap == t:
+        L = d.bit_length()
+        assert 5*L <= t and L >= 30
+        assert r*1000 <= 404*t**3 and s*113 >= d
+        assert delta <= 19*t*t*L
+        assert shell**2 <= 22**2*t*t*L and 4*shell <= n
+        assert 57*n >= t**3
     return n, shell, alpha**2*n/(2*shell)-1
 
 
@@ -32,3 +40,6 @@ if __name__ == "__main__":
             n, shell, lower = certificate(t**4,gap)
             assert lower > 0
             print(t, gap, n, shell, "mean off-diagonal energy >=", int(lower))
+    for t in range(173,801):
+        certificate(t**4,t)
+    print("Shell bounds checked at all integer scales 173 through 800")

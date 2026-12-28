@@ -180,6 +180,7 @@ theorem jet_action (i : Fin (R*S)) (ha : active i) (w z : ℂ) (j : ℕ) :
   rw [← polynomial_action R S m a active valid i ha w,iterate_derivative_sum,eval_finset_sum]
   simp only [iterate_derivative_C_mul,eval_mul,eval_C]
 
+omit valid
 open Finset
 def coeff (k s rho t : ℕ) : ℝ :=
   average k s (fun j => (-((rho:ℝ)^2))^t * j.choose t)
@@ -216,7 +217,7 @@ theorem eval_coeff (k s rho : ℕ) (x : ℝ) :
   rw [sum_comm]
   apply sum_congr rfl
   intro U _
-  exact expansion s _ ((card_le_card sdiff_subset).trans_eq (mem_powersetCard.mp hv).2) _ _
+  exact expansion s (V \ U).card ((card_le_card sdiff_subset).trans_eq (mem_powersetCard.mp hv).2) _ _
 
 theorem full_max (b s rho N : ℕ) (hb : 0 < b) (hu : b ≤ 36) (hr : 1000 ≤ rho)
     (hs : s < N) {x : ℝ} (hx : 0 ≤ x) (hv : x ≤ (rho:ℝ)^2) :
