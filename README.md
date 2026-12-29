@@ -20,6 +20,8 @@
 
 ## 00 / The question that remains
 
+**Phase 517 · research branch only.** [Six Lean checks passed](https://github.com/Dojo-1/tenth-discriminant/actions/runs/52531713975). Under explicit degree, radius and counting conditions, ordinary jets retain at least 98.1% of their squared energy on the top derivative in the shell. The [proof guide and exhaustive scan](research/phase517_shell/README.md) explain why the field bound remains unchanged.
+
 Can arithmetic force an integer determinant to be **larger** than geometry allows?
 
 This repository investigates a version of [Terence Tao's experimental tenth-discriminant challenge](https://terrytao.wordpress.com/2026/10/20/an-experimental-ai-math-challenge-using-tenth-discriminant-bounds-to-explore-arguments-ruling-out-siegel-zeroes/), using original ordinary polynomial jets, an **integer trace Gram**, exact lattice-point geometry and Lean 4.
