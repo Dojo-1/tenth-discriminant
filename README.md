@@ -20,7 +20,7 @@
 
 ## 00 / The question that remains
 
-**Phase 517 · research branch only.** [Six Lean checks passed](https://github.com/Dojo-1/tenth-discriminant/actions/runs/52531713975). Under explicit degree, radius and counting conditions, ordinary jets retain at least 98.1% of their squared energy on the top derivative in the shell. The [proof guide and exhaustive scan](research/phase517_shell/README.md) explain why the field bound remains unchanged.
+**Phase 518 · research branch only.** [Lean verified](https://github.com/Dojo-1/tenth-discriminant/actions/runs/52539364860) the transfer from scalar jet concentration to the Gram matrix of normalized real and imaginary coordinates. The [proof guide](research/phase518_gram/README.md) separates the general inequality from the numerical shell count. The field cutoff is unchanged.
 
 Can arithmetic force an integer determinant to be **larger** than geometry allows?
 
