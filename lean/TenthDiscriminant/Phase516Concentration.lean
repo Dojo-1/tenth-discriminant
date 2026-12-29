@@ -37,7 +37,7 @@ theorem excluded_mass {α : Type} (P : Finset α) (w : α → ℝ) (D : ℕ)
     _ = (P.card:ℝ) * (1/(D:ℝ)^2) := by rw [sum_const,nsmul_eq_mul]
     _ ≤ (D:ℝ) * (1/(D:ℝ)^2) :=
       mul_le_mul_of_nonneg_right (by exact_mod_cast count) (by positivity)
-    _ = 1/(D:ℝ) := by field_simp
+    _ = 1/(D:ℝ) := by field_simp <;> ring
     _ ≤ _ := one_div_le_one_div_of_le (by norm_num) hd
 
 /-- The measured loss budget is 18 thousandths below the top derivative
