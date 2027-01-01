@@ -31,3 +31,9 @@ $$\det(VV^T)\le1024^{2748}50^{-n}.$$
 **R**. Verification pending. The application uses conjugate exponent
 zero. Extending it to the full rectangular trace Gram and comparing
 with Phase 515 remain separate obligations. Production imports unchanged.
+
+## Checks
+
+[First build](https://github.com/Dojo-1/tenth-discriminant/actions/runs/53162281612) at `eea9cdf6f2f7ff693b3de5f360cd4d533daa3938` failed at lines 100 and 138. The pinned library uses a different spelling of the insertion lemma and the ellipse box needed namespace qualification. No mathematical statement changed in the repair.
+
+[Graded scaling](../../lean/TenthDiscriminant/Phase521Graded.lean) also tests the Phase 515 transformed polynomial. For high rows the aim is to retain a factor of seven per derivative step in the envelope.

@@ -54,5 +54,5 @@ jobs:
         run: |
           set -o pipefail
           python3 ../research/phase520/transport.py
-          lake build TenthDiscriminant.Phase521Transport 2>&1 | tee /tmp/run.log
+          lake build TenthDiscriminant.Phase521Graded 2>&1 | tee /tmp/run.log
           python3 ../research/phase521/audit.py /tmp/run.log

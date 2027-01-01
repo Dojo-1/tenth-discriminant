@@ -97,7 +97,7 @@ theorem restore (F : Matrix (Fin n) C ℝ) (P : Finset C) :
         simp [scale,changeOne,hc]
         <;> ring
       · simp [scale,changeOne,hj]
-    rw [e,card_insert_of_notMem hc,pow_succ,mul_assoc]
+    rw [e,Finset.card_insert_of_not_mem hc,pow_succ,mul_assoc]
     exact ih.trans (mul_le_mul_of_nonneg_left (one_column _ _) (by positivity))
 
 theorem diagonal_cost (F : Matrix (Fin n) C ℝ) (P : Finset C) (i : Fin n) :
@@ -135,7 +135,7 @@ theorem ellipse_det (D : ℕ) (lo : 873600000 ≤ D) (hi : D < 895745041)
     simp [point, p]
   have hm : p ∈ ellipse D := by
     apply mem_filter.mpr
-    exact ⟨by simp [box, p], he.le⟩
+    exact ⟨by simp [Phase519.box, p], he.le⟩
   let b : ↥(ellipse D) := ⟨p, hm⟩
   have hb : ‖z D b‖ = (Phase516.radius516 D : ℝ) := he
 
