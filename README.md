@@ -20,7 +20,7 @@
 
 ## 00 / The question that remains
 
-**Phase 520 · research branch only.** [Lean verified](https://github.com/Dojo-1/tenth-discriminant/actions/runs/53156737977) the [1,374-point shell bound](research/phase520/README.md) and hence mean off-diagonal squared correlation energy above 30 per row. A [separate determinant argument](research/phase520/determinant.md) uses the original diagonal product. The field cutoff is unchanged.
+**Phase 521 · research branch only.** The [column scaling proof](research/phase521/README.md) targets a determinant bound for normalized ordinary jets of arbitrary high degrees. Lean verification is pending. The field cutoff is unchanged.
 
 Can arithmetic force an integer determinant to be **larger** than geometry allows?
 

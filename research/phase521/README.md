@@ -1,0 +1,33 @@
+# Phase 521. How often do we pay for a shared column?
+
+Starting from [Phase 520](../phase520/determinant.md) at `5a474608ce8a018a7702e116a8846a014e16745c`,
+read [Phase521Transport.lean](../../lean/TenthDiscriminant/Phase521Transport.lean)
+from `affine` to `ellipse_det`.
+
+Take a real feature matrix $F$ and hold all but one column fixed.
+If the remaining column is $v$, its contribution to the Gram is $vv^T$.
+Write $A$ for the Gram with that column zeroed. Then
+
+$$\det(A+t vv^T)=t\det(A+vv^T)+(1-t)\det A.$$
+
+To see why, put $v$ to the right of $A$ and append the last row
+$(-t v^T,1)$. The Schur complement of the bottom-right 1 gives
+the left side. The last row is affine in $t$, and the determinant
+is linear in that row. This works even if $A$ is singular.
+
+Dividing one column by 32 takes $t=1/1024$. Since $\det A\ge0$,
+restoring the column costs a factor of at most 1024. Induction over
+the shared set $P$ pays once per column. A row of squared length $d$
+with energy $e$ in those columns now has squared length
+$d-(1023/1024)e$. The theorem `transport` applies Hadamard to these
+new lengths, allowing any verified upper bounds on them.
+
+For the Phase 519 ellipse, take any $n$ degrees at least $m+2S$.
+Each normalized ordinary jet has $d=1$ and $e\ge0.981$ on the same
+at most 2748 real coordinates. Hence the target is
+
+$$\det(VV^T)\le1024^{2748}50^{-n}.$$
+
+**R**. Verification pending. The application uses conjugate exponent
+zero. Extending it to the full rectangular trace Gram and comparing
+with Phase 515 remain separate obligations. Production imports unchanged.
