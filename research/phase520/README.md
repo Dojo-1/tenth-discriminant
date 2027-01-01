@@ -31,7 +31,15 @@ An empty row costs nothing. Summing the upper bounds $2w$ over the
 
 **M**. The [integer check](../phase519/certificate.py) gives the same
 total. Run `python3 research/phase519/certificate.py` from the root.
-**R**. Lean verification pending. The intended endpoint is
+**P**. [Focused Lean CI](https://github.com/Dojo-1/tenth-discriminant/actions/runs/53156737977) passed at
+[`71d972ebf7ebfce6dd917f78d46ebe84c1f3465f`](https://github.com/Dojo-1/tenth-discriminant/commit/71d972ebf7ebfce6dd917f78d46ebe84c1f3465f).
+All eleven declarations passed the audit allowing only `propext`,
+`Classical.choice` and `Quot.sound`. The theorem `shell_count` supplies
+the last counting premise of Phase 519. The resulting theorem `gram` gives
 $\sum_i\sum_{j\ne i}G_{ij}^2>30N$ for the Phase 519 normalized
-counting-measure matrix. This leaves the determinant saving for
-the original integer trace Gram open. Production imports are unchanged.
+counting-measure matrix. Production imports are unchanged. The focused run built this dependency
+chain only.
+
+**S / R**. A [column-scaling argument](determinant.md) gives a separate
+saving against the original diagonal product on paper. Formal verification
+and compatibility with the transformed Phase 515 bound remain open.
