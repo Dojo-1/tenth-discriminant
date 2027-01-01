@@ -55,3 +55,7 @@ endpoint is a separate task. No smaller field cutoff follows here.
 failed in Phase522 after the prerequisites built. The errors included a
 namespace collision, an extra sum rewrite, dependent rewriting in the
 row count and normalization of the determinant cast inside the log.
+
+[12d6cfde](https://github.com/Dojo-1/tenth-discriminant/actions/runs/53181519053)
+failed on opposing power rewrites and an ambiguous diagonal name in
+`assembly`. Five independent endpoints passed their axiom prints.

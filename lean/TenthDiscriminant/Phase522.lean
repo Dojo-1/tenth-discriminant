@@ -3,7 +3,7 @@ import TenthDiscriminant.Phase516Field
 
 namespace TenthDiscriminant.Phase522
 open Matrix Finset Phase515 Phase521 Polynomial
-open Phase499 (jet diagonal)
+open Phase499 (jet)
 open scoped Classical ComplexConjugate
 noncomputable section
 set_option maxHeartbeats 4000000
@@ -185,13 +185,16 @@ theorem assembly (R S rho : ℕ) (Q : Finset (ℤ × ℤ)) (D : ℕ) (hD : 0 < D
             active valid i hi (conj (c.2 : ℂ)) (c.2 : ℂ) c.1] at h
           simpa only [A,jet,mixed,if_pos hi,eval_mono499,weight,E] using h
         _ = _ := by
+          have sq7 : ((7:ℝ)^k)^2 = 49^k := by
+            rw [← pow_mul,Nat.mul_comm k 2,pow_mul]
+            norm_num
           simp only [sum_const,card_univ,Fintype.card_prod,Fintype.card_fin,Fintype.card_coe,
-            nsmul_eq_mul,Nat.cast_mul,hc,div_pow,← pow_mul, Nat.mul_comm k 2, pow_mul (7:ℝ) 2 k,E]
+            nsmul_eq_mul,Nat.cast_mul,hc,div_pow,sq7,E]
           ring
     · rw [if_neg high,pow_zero,div_one]
       refine le_trans ?_ (old i)
       unfold H
-      rw [diagonal]
+      rw [Phase499.diagonal]
       apply mul_le_mul_of_nonneg_left _ (by norm_num)
       apply sum_le_sum
       intro c _
