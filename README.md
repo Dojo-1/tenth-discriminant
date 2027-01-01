@@ -20,7 +20,7 @@
 
 ## 00 / The question that remains
 
-**Phase 519 · research branch only.** A [70-height argument](research/phase519/README.md) bounds the narrower shell by 1,374 points and raises the lower bound on mean off-diagonal energy per row from 23 to 30. Integer checks passed. Lean verification is pending and the shell count is an explicit hypothesis. The field cutoff is unchanged.
+**Phase 519 · research branch only.** A [70-height argument](research/phase519/README.md) bounds the narrower shell by 1,374 points and raises the lower bound on mean off-diagonal energy per row from 23 to 30. The exhaustive scan peaked at 1,282. The first Lean run failed on a cast, a retry is pending and the shell count is an explicit hypothesis. The field cutoff is unchanged.
 
 Can arithmetic force an integer determinant to be **larger** than geometry allows?
 

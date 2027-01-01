@@ -36,7 +36,8 @@ theorem box_count (D : ℕ) (lo : 873600000 ≤ D) (hi : D < 895745041) :
     _ ≤ D := by
       rw [box, card_product, Int.card_Icc, Int.card_Icc]
       norm_num
-      <;> omega
+      rw [show (139 : ℤ).toNat = 139 by rfl]
+      omega
 
 theorem log_guard (D : ℕ) (lo : 873600000 ≤ D) (hi : D < 895745041) :
     Real.log D ≤ 21 := by
@@ -46,7 +47,7 @@ theorem log_guard (D : ℕ) (lo : 873600000 ≤ D) (hi : D < 895745041) :
   apply (Real.log_le_log hp hu).trans
   rw [Real.log_pow]
   norm_num
-  <;> linarith [Real.log_two_lt_d9]
+  linarith [Real.log_two_lt_d9]
 
 /-- The remaining counting obligation is stated for the actual filtered columns. -/
 theorem ellipse_gram (D : ℕ) (lo : 873600000 ≤ D) (hi : D < 895745041)
