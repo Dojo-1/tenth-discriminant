@@ -20,7 +20,7 @@
 
 ## 00 / The question that remains
 
-**Phase 518 · research branch only.** [Lean verified](https://github.com/Dojo-1/tenth-discriminant/actions/runs/52539364860) the transfer from scalar jet concentration to the Gram matrix of normalized real and imaginary coordinates. The [proof guide](research/phase518_gram/README.md) separates the general inequality from the numerical shell count. The field cutoff is unchanged.
+**Phase 519 · research branch only.** A [70-height argument](research/phase519/README.md) bounds the narrower shell by 1,374 points and raises the lower bound on mean off-diagonal energy per row from 23 to 30. Integer checks passed. Lean verification is pending and the shell count is an explicit hypothesis. The field cutoff is unchanged.
 
 Can arithmetic force an integer determinant to be **larger** than geometry allows?
 
