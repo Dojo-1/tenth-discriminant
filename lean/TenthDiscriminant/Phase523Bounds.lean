@@ -10,7 +10,7 @@ open scoped Classical ComplexConjugate BigOperators
 open FirstCertificate Phase435 Phase436 Phase443
 
 theorem original_derivative_square_le_523 (rho S r j : Nat) (hrho : 0 < rho)
-    (hS : 7785000 ≤ S) (_hrhoS : rho ≤ S)
+    (hS : 7500000 ≤ S) (_hrhoS : rho ≤ S)
     (hj : j < S) (hjr : j ≤ r) :
     ((r.descFactorial j : Real)/(rho : Real)^j)^2 ≤ Phase434.derivativeFactor rho S r := by
   unfold Phase434.derivativeFactor
@@ -23,7 +23,7 @@ theorem original_derivative_square_le_523 (rho S r j : Nat) (hrho : 0 < rho)
     exact (mul_le_mul_left (pow_pos hp (2*(r+0)))).1 h
 
 theorem derivative_square_le_515_523 (rho S r j : Nat) (hrho : 0 < rho)
-    (hS : 7785000 ≤ S) (_hrhoS : rho ≤ S)
+    (hS : 7500000 ≤ S) (_hrhoS : rho ≤ S)
     (hj : j < S) (hjr : j ≤ r) :
     ((r.descFactorial j : Real)/(rho : Real)^j)^2 ≤ cappedFactor rho S r := by
   unfold cappedFactor
@@ -33,7 +33,7 @@ theorem derivative_square_le_515_523 (rho S r j : Nat) (hrho : 0 < rho)
   · exact original_derivative_square_le_523 rho S r j hrho hS _hrhoS hj hjr
 
 theorem actual_jet_square_523 (rho S r s j : Nat) (hrho : 1000 ≤ rho)
-    (hS : 7785000 ≤ S) (hrhoS : rho ≤ S) (hs : s < S) (hj : j < S)
+    (hS : 7500000 ≤ S) (hrhoS : rho ≤ S) (hs : s < S) (hj : j < S)
     (z : Complex) (hz : ‖z‖ ≤ rho) :
     ‖RadialJetMajorant.jet (rho^2/2 : Nat) r s j z‖^2 ≤
       rowSquareBound rho S r s := by
@@ -58,7 +58,7 @@ theorem actual_jet_square_523 (rho S r s j : Nat) (hrho : 1000 ≤ rho)
     simpa using (rowSquareBound_pos rho S r s hp (by omega)).le
 
 theorem actual_diagonal_515_523 (Q : Finset (Int × Int)) (D R S rho : Nat)
-    (hrho : 1000 ≤ rho) (hS : 7785000 ≤ S) (hrhoS : rho ≤ S)
+    (hrho : 1000 ≤ rho) (hS : 7500000 ≤ S) (hrhoS : rho ≤ S)
     (hbound : ∀ q ∈ Q, ‖pairEval D q‖ ≤ rho) (i : Fin (R*S)) :
     ((RadialOperator.gram Q D S R S (rho^2/2 : Nat)).map (Int.castRingHom Real)) i i ≤
       2*(Q.card : Real)*S*rowSquareBound rho S (i.val/S) (i.val%S) := by
@@ -104,12 +104,12 @@ private theorem log_thirteen_lower : (2564949/1000000 : Real) ≤ Real.log 13 :=
   norm_num at h
   linarith only [h.1]
 
-theorem gain_lower_515_523 (R S : ℕ) (hS : 7785000 ≤ S) (hR : 28*S ≤ R)
+theorem gain_lower_515_523 (R S : ℕ) (hS : 7500000 ≤ S) (hR : 28*S ≤ R)
     (hK : (R : ℝ) ≤ (28000004/1000000 : ℝ)*S) :
     (63843/1000000 : ℝ)*comparisonScale R S ≤
       ∑ i : Fin (R*S), credit S (i.val/S) (i.val%S) := by
   rw [exact_credit R S (by omega) hR]
-  have hs : (7785000:ℝ) ≤ S := by exact_mod_cast hS
+  have hs : (7500000:ℝ) ≤ S := by exact_mod_cast hS
   have hp : (0:ℝ) < S := by linarith
   have hsq := pow_le_pow_left₀ (Nat.cast_nonneg R) hK 2
   have hl : (25026561/1000000:ℝ) ≤ 13*Real.log 13 - 12*Real.log 2 := by
@@ -129,10 +129,10 @@ noncomputable section
 open scoped Classical ComplexConjugate BigOperators
 open FirstCertificate Phase435 Phase436 Phase484 Phase499 Phase500
 
-theorem cast_floor_uniform_508_523 (S q : Nat) (hq : 0 < q) (hS : 7785000 ≤ S) :
-    ((1/(q : Real))-1/7785000)*(S : Real) ≤ ((S/q : Nat) : Real) := by
+theorem cast_floor_uniform_508_523 (S q : Nat) (hq : 0 < q) (hS : 7500000 ≤ S) :
+    ((1/(q : Real))-1/7500000)*(S : Real) ≤ ((S/q : Nat) : Real) := by
   have hqR : (0 : Real) < q := by exact_mod_cast hq
-  have hS0 : (7785000 : Real) ≤ S := by exact_mod_cast hS
+  have hS0 : (7500000 : Real) ≤ S := by exact_mod_cast hS
   have hn : S ≤ q*(S/q)+q := by
     have hdiv := Nat.mod_add_div S q
     have hmod := Nat.mod_lt S hq
@@ -141,13 +141,13 @@ theorem cast_floor_uniform_508_523 (S q : Nat) (hq : 0 < q) (hS : 7785000 ≤ S)
   have hd : (S : Real)/(q : Real) ≤ ((S/q : Nat) : Real)+1 := by
     apply (div_le_iff₀ hqR).2
     nlinarith only [hc]
-  have he : ((1/(q : Real))-1/7785000)*(S : Real) =
-      (S : Real)/(q : Real)-(S : Real)/7785000 := by ring
+  have he : ((1/(q : Real))-1/7500000)*(S : Real) =
+      (S : Real)/(q : Real)-(S : Real)/7500000 := by ring
   rw [he]
   linarith only [hd,hS0]
 
 
-theorem combined_penalty_515_523 (rho R S : Nat) (hS : 7785000 ≤ S)
+theorem combined_penalty_515_523 (rho R S : Nat) (hS : 7500000 ≤ S)
     (hR : 28*S ≤ R) (hK : (R : Real) ≤ (28000004/1000000 : Real)*S)
     (hrho : 64*rho ≤ 17*S) :
     (2434/100000 : Real) ≤
@@ -158,15 +158,15 @@ theorem combined_penalty_515_523 (rho R S : Nat) (hS : 7785000 ≤ S)
   have hrN : 0 < R := by omega
   have hs : (0 : Real) < S := by exact_mod_cast hsN
   have hr : (0 : Real) < R := by exact_mod_cast hrN
-  have hs0 : (7785000 : Real) ≤ S := by exact_mod_cast hS
-  let A : Real := 1-1/7785000
-  let B : Real := 1-2/7785000
-  let C : Real := 2-3/7785000
-  let E : Real := 1-64/7785000
+  have hs0 : (7500000 : Real) ≤ S := by exact_mod_cast hS
+  let A : Real := 1-1/7500000
+  let B : Real := 1-2/7500000
+  let C : Real := 2-3/7500000
+  let E : Real := 1-64/7500000
   let M0 : Real := 1007750212450037/1000000000000
   let M1 : Real := 3090757291619/1000000000000
   let M2 : Real := 749561898619/1000000000000
-  let c0 : Real := A*(1/64-1/7785000)*M0
+  let c0 : Real := A*(1/64-1/7500000)*M0
   let c1 : Real := A*B*E*M1
   let c2 : Real := A*B*C*E*M2/6
   have ha : A*(S : Real) ≤ (S : Real)-1 := by dsimp [A]; linarith
@@ -178,16 +178,16 @@ theorem combined_penalty_515_523 (rho R S : Nat) (hS : 7785000 ≤ S)
     radial_sum_lower_462 R S hsN hR
   have hfirst := inv_sum_lower_508 rho R S hsN hR hrho
   have hsecond := invSq_sum_lower_508 rho R S hsN hR hrho
-  have hradsum : (1/64-1/7785000 : Real)*S*M0 ≤
+  have hradsum : (1/64-1/7500000 : Real)*S*M0 ≤
       ∑ r ∈ Finset.range R,radialLoss S r := by
     apply (mul_le_mul_of_nonneg_right h64 (by dsimp [M0]; norm_num)).trans
     exact hrad
   have h64a : E ≤ ((S/64 : Nat) : Real)*(64/(S : Real)) := by
     have hm := mul_le_mul_of_nonneg_right h64
       (by positivity : 0 ≤ 64/(S : Real))
-    change ((1/64-1/7785000 : Real)*(S : Real))*(64/(S : Real)) ≤
+    change ((1/64-1/7500000 : Real)*(S : Real))*(64/(S : Real)) ≤
       ((S/64 : Nat) : Real)*(64/(S : Real)) at hm
-    have he : ((1/64-1/7785000 : Real)*(S : Real))*(64/(S : Real))=E := by
+    have he : ((1/64-1/7500000 : Real)*(S : Real))*(64/(S : Real))=E := by
       dsimp [E]
       field_simp [hs.ne'] <;> ring
     rw [he] at hm
@@ -206,7 +206,7 @@ theorem combined_penalty_515_523 (rho R S : Nat) (hS : 7785000 ≤ S)
   have h0 : c0*(S : Real)^2 ≤ ((S : Real)-1)*
       (∑ r ∈ Finset.range R,radialLoss S r) := by
     have hm := mul_le_mul ha hradsum
-      (mul_nonneg (mul_nonneg (by norm_num : (0 : Real) ≤ 1/64-1/7785000)
+      (mul_nonneg (mul_nonneg (by norm_num : (0 : Real) ≤ 1/64-1/7500000)
         hs.le) (by dsimp [M0]; norm_num))
       (by linarith : 0 ≤ (S : Real)-1)
     convert hm using 1 <;> dsimp [c0] <;> ring
@@ -318,7 +318,7 @@ open scoped Classical ComplexConjugate BigOperators
 open Polynomial
 
 theorem relative_square_523 (rho S b r s : ℕ) (hp : 0 < rho)
-    (hS : 7785000 ≤ S) (hs : 3*rho ≤ S) (hr : S-1+s ≤ r) :
+    (hS : 7500000 ≤ S) (hs : 3*rho ≤ S) (hr : S-1+s ≤ r) :
     (envelope rho S b r s)^2 ≤
       Phase484.rowSquareBound rho S r s * ((2*sharpFactor b/(2*Phase484.radialBase S r))^(2*s) * (75*(S:ℝ))^2) := by
   have hb := Phase484.radialBase_pos S r
@@ -353,7 +353,7 @@ theorem relative_square_523 (rho S b r s : ℕ) (hp : 0 < rho)
       ring
 
 theorem compare_sections_523 (R S rho : ℕ) (Q : Finset (ℤ × ℤ))
-    (hS : 7785000 ≤ S) (hrho : 1000 ≤ rho)
+    (hS : 7500000 ≤ S) (hrho : 1000 ≤ rho)
     (hs : 3*rho ≤ S) (hcard : 2*(R-1)+(S-1) < Q.card) :
       ∑ i : Fin (R*S), Real.log (2*(Q.card : ℝ)*S*
         (if enabled S (i.val/S) (i.val%S) then (envelope rho S (pick S (i.val%S) (bandNo S (i.val/S) (i.val%S))) (i.val/S) (i.val%S))^2
@@ -389,9 +389,9 @@ noncomputable section
 open scoped Classical ComplexConjugate BigOperators
 open Phase408 FirstCertificate Phase435 Phase436 Phase484 Phase499 Phase500 Phase498 Finset
 
-theorem slice_lower_523 (S b : ℕ) (hS : 7785000 ≤ S) (hb : 0 < b) :
+theorem slice_lower_523 (S b : ℕ) (hS : 7500000 ≤ S) (hb : 0 < b) :
     sliceValue b * (S:ℝ)^2 ≤ ∑ s ∈ range S, 2*rate S s b*s := by
-  have hs : (7785000:ℝ) ≤ S := by exact_mod_cast hS
+  have hs : (7500000:ℝ) ≤ S := by exact_mod_cast hS
   have lower (k : ℕ) (a : ℝ) (ha : 0 ≤ a) (hk : a*S ≤ (k:ℝ)-1) :
       (a*S)^2 ≤ 2*(∑ i ∈ range k, (i:ℝ)) := by
     rw [sum_linear_real]
@@ -446,7 +446,7 @@ theorem slice_lower_523 (S b : ℕ) (hS : 7785000 ≤ S) (hb : 0 < b) :
   rw [if_pos (mem_range.mp hi)]
 
 
-theorem bonus_lower_523 (R S : ℕ) (hS : 7785000 ≤ S) (hR : 28*S ≤ R)
+theorem bonus_lower_523 (R S : ℕ) (hS : 7500000 ≤ S) (hR : 28*S ≤ R)
     (hK : (R:ℝ) ≤ (28000004/1000000:ℝ)*S) :
     (35170/1000000:ℝ)*comparisonScale R S ≤
       ∑ i : Fin (R*S), bonus S (i.val/S) (i.val%S) := by
@@ -466,7 +466,7 @@ theorem bonus_lower_523 (R S : ℕ) (hS : 7785000 ≤ S) (hR : 28*S ≤ R)
   unfold comparisonScale
   nlinarith only [mul_le_mul_of_nonneg_right hh (Nat.cast_nonneg (α := ℝ) S)]
 
-theorem terminal_lower_523 (R S : ℕ) (hS : 7785000 ≤ S) (hR : 28*S ≤ R)
+theorem terminal_lower_523 (R S : ℕ) (hS : 7500000 ≤ S) (hR : 28*S ≤ R)
     (hK : (R:ℝ) ≤ (28000004/1000000:ℝ)*S) :
     (1480/1000000:ℝ)*comparisonScale R S ≤
       ∑ i : Fin (R*S), terminal S (i.val/S) (i.val%S) := by
@@ -481,15 +481,15 @@ theorem terminal_lower_523 (R S : ℕ) (hS : 7785000 ≤ S) (hR : 28*S ≤ R)
       push_cast
       ring
   rw [he]
-  have hs : (7785000:ℝ) ≤ S := by exact_mod_cast hS
+  have hs : (7500000:ℝ) ≤ S := by exact_mod_cast hS
   have hsq := pow_le_pow_left₀ (Nat.cast_nonneg R) hK 2
-  have h2 : (7785000:ℝ)^2 ≤ (S:ℝ)^2 := pow_le_pow_left₀ (by norm_num) hs 2
+  have h2 : (7500000:ℝ)^2 ≤ (S:ℝ)^2 := pow_le_pow_left₀ (by norm_num) hs 2
   unfold comparisonScale
   nlinarith only [mul_le_mul_of_nonneg_right hsq (Nat.cast_nonneg (α := ℝ) S),
     mul_le_mul_of_nonneg_right h2 (Nat.cast_nonneg (α := ℝ) S),Nat.cast_nonneg (α := ℝ) S]
 
 theorem normalized_of_corrected_sum_523 (Q : Finset (Int × Int)) (R S rho : Nat) (n : Real)
-    (hS : 7785000 ≤ S) (hR : 28*S ≤ R)
+    (hS : 7500000 ≤ S) (hR : 28*S ≤ R)
     (hK : (R : Real) ≤ (28000004/1000000 : Real)*S)
     (hrho : 1000 ≤ rho) (hrhoS : 64*rho ≤ 17*S) (hrhoR : rho < R)
     (hcard : 2*(R-1)+(S-1) < Q.card) (hnpos : 0 < n)
@@ -511,7 +511,7 @@ theorem normalized_of_corrected_sum_523 (Q : Finset (Int × Int)) (R S rho : Nat
   -- Squaring the jet bound adds twice log (75 S) to an active row.
   -- Charging it to every row gives a simpler uniform upper estimate.
   have hfee : 2*Real.log (75*(S:ℝ)) ≤ (S:ℝ)/5000 := by
-    have hmin : (7785000:ℝ) ≤ S := by exact_mod_cast hS
+    have hmin : (7500000:ℝ) ≤ S := by exact_mod_cast hS
     have h := Real.log_le_sub_one_of_pos (show (0:ℝ) < 75*(S:ℝ)/2^20 by positivity)
     rw [Real.log_div (by positivity) (by positivity),Real.log_pow] at h
     push_cast at h
@@ -648,7 +648,7 @@ noncomputable section
 open scoped Classical ComplexConjugate BigOperators
 open Matrix Finset Phase515 Polynomial
 
-theorem scale_floor_523 (S s rho b : ℕ) (hS : 7785000 ≤ S) (hs : s < S)
+theorem scale_floor_523 (S s rho b : ℕ) (hS : 7500000 ≤ S) (hs : s < S)
     (hr : 64*rho ≤ 17*S) (hb : 3 ≤ b) :
     7*rho ≤ pick S s b * auxSize S s + 1 := by
   have ht : 0 < auxSize S s := by unfold auxSize; omega
@@ -667,7 +667,7 @@ theorem scale_floor_523 (S s rho b : ℕ) (hS : 7785000 ≤ S) (hs : s < S)
     omega
 
 /-- The Phase 515 transformed polynomial, evaluated with the same frozen conjugate. -/
-theorem graded_jet_523 (S r s rho k j : ℕ) (hS : 7785000 ≤ S) (hs : s < S)
+theorem graded_jet_523 (S r s rho k j : ℕ) (hS : 7500000 ≤ S) (hs : s < S)
     (hr : 64*rho ≤ 17*S) (hbig : 1000 ≤ rho) (high : 8*S ≤ r)
     (hj : j < S) (z : ℂ) (hz : ‖z‖ ≤ (rho : ℝ)) :
     let b := pick S s (bandNo S r s)
@@ -716,7 +716,7 @@ theorem graded_jet_523 (S r s rho k j : ℕ) (hS : 7785000 ≤ S) (hs : s < S)
     (pow_le_pow_right₀ (by norm_num) (show k ≤ h + (k-h) by omega))
 
 /-- Compare the exponent saved on high rows to the cost of the real columns. -/
-theorem budget_523 (S k N M : ℕ) (hs : 7785000 ≤ S) (hk : k = S/6)
+theorem budget_523 (S k N M : ℕ) (hs : 7500000 ≤ S) (hk : k = S/6)
     (rowsHigh : 20*S^2 ≤ N) (points : M ≤ 58*S) :
     17*S^3 + 10*M*k*(k+1) ≤ 10*N*k := by
   have a : 6*k ≤ S := by omega
@@ -753,7 +753,7 @@ private theorem eval_mono499 (r s j : Nat) (z : Complex) :
 
 
 theorem assembly_523 (R S rho : ℕ) (Q : Finset (ℤ × ℤ)) (D : ℕ) (hD : 0 < D)
-    (hR : 28*S ≤ R) (hS : 7785000 ≤ S) (hrho : 1000 ≤ rho)
+    (hR : 28*S ≤ R) (hS : 7500000 ≤ S) (hrho : 1000 ≤ rho)
     (hrat : 64*rho ≤ 17*S) (hcard : 2*(R-1)+(S-1) < Q.card)
     (hbound : ∀ q ∈ Q, ‖pairEval D q‖ ≤ rho) (count : Q.card ≤ 58*S) :
     Real.log ((integerRectangularTraceGram Q D S R S).det : ℝ) +

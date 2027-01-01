@@ -45,6 +45,7 @@ theorem ceiling (D : Nat) (hD : 872000000 ≤ D) (hmax : D < 895745041) :
     have h : ((ellipsePairs D (Phase523.radius516 D)).card:ℝ) ≤ 58*Phase485.S28 D := by
       linarith only [hu,hd',hs']
     exact_mod_cast h
+  have hs : 7500000 ≤ Phase485.S28 D := by omega
   have hx := (Phase522.assembly_523 _ _ _ _ D hD0 h28 hs hrho hrhoS hcard hbound count).trans
     (Phase515.compare_sections_523 _ _ _ _ hs hrho (by omega) hcard)
   have hu := Phase515.normalized_of_corrected_sum_523 _ _ _ _ _ hs h28 hK hrho hrhoS hRrho hcard hnpos hn' _ hx
