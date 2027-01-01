@@ -20,7 +20,7 @@
 
 ## 00 / The question that remains
 
-**Phase 523 · research branch only.** [Lean verified](https://github.com/Dojo-1/tenth-discriminant/actions/runs/53184654144) $|\mathrm{disc}(K)|<872000000$ for totally complex degree-two number fields of class number one. The [proof guide](research/phase523/README.md) shows how the Phase 522 determinant saving lowers the previous cutoff by 1,600,000.
+**Phase 524 · research branch only.** [Lean verified](https://github.com/Dojo-1/tenth-discriminant/actions/runs/53190408068) $|\mathrm{disc}(K)|<841000000$ for totally complex degree-two number fields of class number one. The [137-row count and revised prime estimates](research/phase524/README.md) lower the previous cutoff by 31,000,000.
 
 Can arithmetic force an integer determinant to be **larger** than geometry allows?
 
