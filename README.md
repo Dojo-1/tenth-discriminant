@@ -20,7 +20,7 @@
 
 ## 00 / The question that remains
 
-**Phase 522 · research branch only.** [Lean verified](https://github.com/Dojo-1/tenth-discriminant/actions/runs/53181783526) the [original integer Gram bound](research/phase522/README.md). The normalized geometric ceiling drops by 0.00843 on $873600000\le D<173^4$. The field cutoff is unchanged.
+**Phase 523 · research branch only.** [Lean verified](https://github.com/Dojo-1/tenth-discriminant/actions/runs/53184654144) $|\mathrm{disc}(K)|<872000000$ for totally complex degree-two number fields of class number one. The [proof guide](research/phase523/README.md) shows how the Phase 522 determinant saving lowers the previous cutoff by 1,600,000.
 
 Can arithmetic force an integer determinant to be **larger** than geometry allows?
 
