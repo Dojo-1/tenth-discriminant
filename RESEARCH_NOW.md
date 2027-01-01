@@ -1,6 +1,6 @@
 # Start here — current Tenth Discriminant research state
 
-**Phase 521 · research branch only.** The [column scaling proof](research/phase521/README.md) targets a determinant bound for normalized ordinary jets of arbitrary high degrees. The first build failed on two names. A retry includes graded scaling for Phase 515. The field cutoff is unchanged.
+**Phase 521 · research branch only.** The [column scaling proof](research/phase521/README.md) targets a determinant bound for normalized ordinary jets of arbitrary high degrees. The graded estimate is under review after a failed intermediate budget proof. The field cutoff is unchanged.
 
 **P**. The [Phase 516 field result](https://github.com/Dojo-1/tenth-discriminant/actions/runs/52519706889) remains $|\mathrm{disc}(K)|<873600000$ under the stated class-number-one hypotheses. **P**. Phase 520 discharges the Phase 519 shell hypothesis. **M**. The measured maximum remains 1,282. **R**. Formalize the column-scaling estimate and check whether it survives the Phase 515 row operations. The production import list is unchanged. Earlier entries below refer to their respective snapshots.
 

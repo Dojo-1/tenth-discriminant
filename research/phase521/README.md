@@ -37,3 +37,7 @@ with Phase 515 remain separate obligations. Production imports unchanged.
 [First build](https://github.com/Dojo-1/tenth-discriminant/actions/runs/53162281612) at `eea9cdf6f2f7ff693b3de5f360cd4d533daa3938` failed at lines 100 and 138. The pinned library uses a different spelling of the insertion lemma and the ellipse box needed namespace qualification. No mathematical statement changed in the repair.
 
 [Graded scaling](../../lean/TenthDiscriminant/Phase521Graded.lean) also tests the Phase 515 transformed polynomial. For high rows the aim is to retain a factor of seven per derivative step in the envelope.
+
+[Second build](https://github.com/Dojo-1/tenth-discriminant/actions/runs/53164231004) at `5a3023f3fb4c2a3111ac2a9f9fd21aa25570bc35` failed in `budget` at line 142. The auxiliary inequality charged 58 instead of 580 after clearing the denominator 10. The repair strengthens the intermediate estimate to $103S+580(k+1)\le200S$. The endpoint is unchanged.
+
+[How graded scaling applies after mixing](graded.md) gives the proposed full comparison and its remaining proof obligations.

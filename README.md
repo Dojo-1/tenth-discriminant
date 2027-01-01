@@ -20,7 +20,7 @@
 
 ## 00 / The question that remains
 
-**Phase 521 · research branch only.** The [column scaling proof](research/phase521/README.md) targets a determinant bound for normalized ordinary jets of arbitrary high degrees. The first build failed on two names. A retry includes graded scaling for Phase 515. The field cutoff is unchanged.
+**Phase 521 · research branch only.** The [column scaling proof](research/phase521/README.md) targets a determinant bound for normalized ordinary jets of arbitrary high degrees. The graded estimate is under review after a failed intermediate budget proof. The field cutoff is unchanged.
 
 Can arithmetic force an integer determinant to be **larger** than geometry allows?
 
