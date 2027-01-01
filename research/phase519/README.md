@@ -47,7 +47,7 @@ fall short of 31. No determinant saving for the integer trace Gram follows.
 
 **R**. [Lean source](../../lean/TenthDiscriminant/Phase519Ellipse.lean)
 uses the complex points $x+iu\sqrt D$ in the bounding rectangle, filtered
-by norm. Verification pending. The shell hypothesis still needs a Lean proof
+by norm. **P**. Lean verified the conditional Gram inequality. The shell hypothesis still needs a Lean proof
 relating the norm filter to the integer widths above. Production imports unchanged.
 
 ## Independent check of the narrower shell
@@ -74,3 +74,8 @@ at `aeaa39fcc8939aa2dcd7cfc16d2c07cd218cdff8` failed in `box_count` at line 39.
 The arithmetic tactic left the product by `Int.toNat 139` opaque.
 Consequently the dependent Gram endpoint was unverified. The retry
 reduces this constant explicitly with the same hypotheses and audit.
+
+[Retry passed](https://github.com/Dojo-1/tenth-discriminant/actions/runs/53146155671) at `c6c94a99d8d14f49c708a59e97705152bcb85d51`.
+The integer checks and all three axiom audits passed. The audit allows
+only `propext`, `Classical.choice` and `Quot.sound`. The focused build
+covers the Phase 519 dependency chain. It does not rebuild the full root.

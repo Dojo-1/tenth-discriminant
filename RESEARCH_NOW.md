@@ -1,6 +1,6 @@
 # Start here — current Tenth Discriminant research state
 
-**Phase 519 · research branch only.** A [70-height argument](research/phase519/README.md) bounds the narrower shell by 1,374 points and raises the lower bound on mean off-diagonal energy per row from 23 to 30. The exhaustive scan peaked at 1,282. The first Lean run failed on a cast, a retry is pending and the shell count is an explicit hypothesis. The field cutoff is unchanged.
+**Phase 519 · research branch only.** A [70-height argument](research/phase519/README.md) bounds the narrower shell by 1,374 points and raises the lower bound on mean off-diagonal energy per row from 23 to 30. The exhaustive scan peaked at 1,282. [Lean verified](https://github.com/Dojo-1/tenth-discriminant/actions/runs/53146155671) the ellipse inequality assuming the shell bound. The field cutoff is unchanged.
 
 **P**. The [Phase 516 field result](https://github.com/Dojo-1/tenth-discriminant/actions/runs/52519706889) remains $|\mathrm{disc}(K)|<873600000$ under the stated class-number-one hypotheses. **M**. The 21-unit shell has at most 1,374 points by integer width checks. **R**. Prove the width count for the Lean norm filter. The production import list is unchanged. Earlier entries below refer to their respective snapshots.
 
