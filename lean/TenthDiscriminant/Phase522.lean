@@ -2,7 +2,8 @@ import TenthDiscriminant.Phase521Graded
 import TenthDiscriminant.Phase516Field
 
 namespace TenthDiscriminant.Phase522
-open Matrix Finset Phase515 Phase521 Phase499 (jet diagonal)
+open Matrix Finset Phase515 Phase521 Polynomial
+open Phase499 (jet diagonal)
 open scoped Classical ComplexConjugate
 noncomputable section
 set_option maxHeartbeats 4000000
@@ -22,7 +23,7 @@ theorem factor (P : Finset ℂ) (A : Matrix (Fin (R*S)) (Fin (R*S)) ℝ) :
   simp only [Matrix.conjTranspose_eq_transpose_of_trivial, mul_add, add_mul, split]
   ext i j
   simp only [gram, Matrix.mul_apply, transpose_apply, Matrix.add_apply]
-  rw [Fintype.sum_prod_type, ← sum_add_distrib, ← sum_add_distrib, ← sum_add_distrib]
+  rw [Fintype.sum_prod_type, ← sum_add_distrib, ← sum_add_distrib]
   apply sum_congr rfl
   intro c _
   simp [features, jet, Complex.re_sum, Complex.im_sum, traceRealFeatures, traceImagFeatures]
@@ -68,14 +69,16 @@ theorem savings (R S k : ℕ) (hr : 28*S ≤ R) :
       (if 8*S*S ≤ i then k else 0) := by
     by_cases h : S = 0
     · simp [h]
-    · rw [Nat.le_div_iff_mul_le (by omega : 0 < S)]
+    · simp only [Nat.le_div_iff_mul_le (by omega : 0 < S)]
   simp_rw [e]
-  rw [Fin.sum_univ_eq_sum_range]
+  rw [Fin.sum_univ_eq_sum_range (fun i => if 8*S*S ≤ i then k else 0)]
   have h := Nat.mul_le_mul_right S (show 8*S ≤ R by omega)
   rw [Nat.sub_mul]
   generalize R*S = n at h ⊢
   conv_lhs => rw [← Nat.add_sub_of_le h, sum_range_add]
-  rw [sum_eq_zero (fun i hi => if_neg (not_le.mpr (mem_range.mp hi)))]
+  have lo : (∑ i ∈ range (8*S*S), if 8*S*S ≤ i then k else 0) = 0 :=
+    sum_eq_zero fun i hi => if_neg (not_le.mpr (mem_range.mp hi))
+  rw [lo]
   simp
 
 private theorem eval_mono499 (r s j : Nat) (z : Complex) :
@@ -213,7 +216,7 @@ theorem assembly (R S rho : ℕ) (Q : Finset (ℤ × ℤ)) (D : ℕ) (hD : 0 < D
   have hb : (17:ℝ)*S^3 + 10*Q.card*k*((k:ℝ)+1) ≤ 10*(((R-8*S)*S:ℕ):ℝ)* (k:ℝ) := by
     exact_mod_cast budget S k _ _ hS rfl hn count
   have hh := mul_le_mul_of_nonneg_right hb (Real.log_nonneg (by norm_num : (1:ℝ) ≤ 49))
-  push_cast at hl hh
+  simp only [Nat.cast_mul,Nat.cast_add,Nat.cast_one] at hl hh
   change _ ≤ ∑ i, Real.log (B i)
   linarith only [hl,hh]
 
