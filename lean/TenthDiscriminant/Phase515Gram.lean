@@ -229,18 +229,17 @@ theorem relative_square (rho S b r s : ℕ) (hp : 0 < rho)
       rw [mul_pow (Phase484.radialBase S r)]
       ring
 
-/-- Multiplicative correction to each former diagonal bound. -/
-theorem corrected_sum (R S rho : ℕ) (Q : Finset (ℤ × ℤ)) (D : ℕ) (hD : 0 < D)
-    (hR : 1 ≤ R) (hS : 7800000 ≤ S) (hrho : 1000 ≤ rho)
-    (hs : 3*rho ≤ S) (hcard : 2*(R-1)+(S-1) < Q.card)
-    (hbound : ∀ q ∈ Q, ‖pairEval D q‖ ≤ rho) :
-    Real.log ((integerRectangularTraceGram Q D S R S).det : ℝ) ≤
+theorem compare_sections (R S rho : ℕ) (Q : Finset (ℤ × ℤ))
+    (hS : 7800000 ≤ S) (hrho : 1000 ≤ rho)
+    (hs : 3*rho ≤ S) (hcard : 2*(R-1)+(S-1) < Q.card) :
+      ∑ i : Fin (R*S), Real.log (2*(Q.card : ℝ)*S*
+        (if enabled S (i.val/S) (i.val%S) then (envelope rho S (pick S (i.val%S) (bandNo S (i.val/S) (i.val%S))) (i.val/S) (i.val%S))^2
+         else Phase484.rowSquareBound rho S (i.val/S) (i.val%S))) ≤
       ∑ i : Fin (R*S), Real.log (2*(Q.card : ℝ)*S*
         Phase484.rowSquareBound rho S (i.val/S) (i.val%S) *
         (if enabled S (i.val/S) (i.val%S)
          then (2*sharpFactor (pick S (i.val%S) (bandNo S (i.val/S) (i.val%S)))/(2*Phase484.radialBase S (i.val/S)))^(2*(i.val%S)) * (75*(S:ℝ))^2
          else 1)) := by
-  refine (twelve_sections R S rho Q D hD hR hS hrho hs hcard hbound).trans ?_
   apply Finset.sum_le_sum
   intro i _
   by_cases h : enabled S (i.val/S) (i.val%S)
@@ -258,6 +257,20 @@ theorem corrected_sum (R S rho : ℕ) (Q : Finset (ℤ × ℤ)) (D : ℕ) (hD : 
     apply mul_le_mul_of_nonneg_left _ (by positivity)
     exact relative_square rho S _ _ _ hp hS hs (by omega)
   · rw [if_neg h, if_neg h, mul_one]
+
+/-- Multiplicative correction to each former diagonal bound. -/
+theorem corrected_sum (R S rho : ℕ) (Q : Finset (ℤ × ℤ)) (D : ℕ) (hD : 0 < D)
+    (hR : 1 ≤ R) (hS : 7800000 ≤ S) (hrho : 1000 ≤ rho)
+    (hs : 3*rho ≤ S) (hcard : 2*(R-1)+(S-1) < Q.card)
+    (hbound : ∀ q ∈ Q, ‖pairEval D q‖ ≤ rho) :
+    Real.log ((integerRectangularTraceGram Q D S R S).det : ℝ) ≤
+      ∑ i : Fin (R*S), Real.log (2*(Q.card : ℝ)*S*
+        Phase484.rowSquareBound rho S (i.val/S) (i.val%S) *
+        (if enabled S (i.val/S) (i.val%S)
+         then (2*sharpFactor (pick S (i.val%S) (bandNo S (i.val/S) (i.val%S)))/(2*Phase484.radialBase S (i.val/S)))^(2*(i.val%S)) * (75*(S:ℝ))^2
+         else 1)) := by
+  exact (twelve_sections R S rho Q D hD hR hS hrho hs hcard hbound).trans
+    (compare_sections R S rho Q hS hrho hs hcard)
 
 end
 end TenthDiscriminant.Phase515

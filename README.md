@@ -20,7 +20,7 @@
 
 ## 00 / The question that remains
 
-**Phase 521 · research branch only.** [Lean verified](https://github.com/Dojo-1/tenth-discriminant/actions/runs/53166598814) a [determinant bound for high ordinary jets](research/phase521/README.md) and a derivative estimate after the Phase 515 row change. The [full integer determinant comparison](research/phase521/graded.md) remains open in Lean. The field cutoff is unchanged.
+**Phase 522 · research branch only.** The [mixed Gram proof](research/phase522/README.md) targets a 0.00843 reduction in the normalized geometric ceiling. Rational controls passed. Lean verification is pending. The field cutoff is unchanged.
 
 Can arithmetic force an integer determinant to be **larger** than geometry allows?
 

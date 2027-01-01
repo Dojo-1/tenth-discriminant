@@ -365,20 +365,25 @@ theorem terminal_lower (R S : ℕ) (hS : 7800000 ≤ S) (hR : 28*S ≤ R)
   nlinarith only [mul_le_mul_of_nonneg_right hsq (Nat.cast_nonneg (α := ℝ) S),
     mul_le_mul_of_nonneg_right h2 (Nat.cast_nonneg (α := ℝ) S),Nat.cast_nonneg (α := ℝ) S]
 
-theorem normalized_gram_upper (Q : Finset (Int × Int)) (D R S rho : Nat) (n : Real)
-    (hD : 0 < D) (hS : 7800000 ≤ S) (hR : 28*S ≤ R)
+theorem normalized_of_corrected_sum (Q : Finset (Int × Int)) (R S rho : Nat) (n : Real)
+    (hS : 7800000 ≤ S) (hR : 28*S ≤ R)
     (hK : (R : Real) ≤ (28000004/1000000 : Real)*S)
     (hrho : 1000 ≤ rho) (hrhoS : 64*rho ≤ 17*S) (hrhoR : rho < R)
     (hcard : 2*(R-1)+(S-1) < Q.card) (hnpos : 0 < n)
-    (hn : (Q.card : Real) ≤ n) (hbound : ∀ q ∈ Q, ‖pairEval D q‖ ≤ rho) :
-    Real.log ((integerRectangularTraceGram Q D S R S).det : Real)/
+    (hn : (Q.card : Real) ≤ n)
+    (X : ℝ) (hu : X ≤
+      ∑ i : Fin (R*S), Real.log (2*(Q.card : ℝ)*S*
+        Phase484.rowSquareBound rho S (i.val/S) (i.val%S) *
+        (if enabled S (i.val/S) (i.val%S)
+         then (2*sharpFactor (pick S (i.val%S) (bandNo S (i.val/S) (i.val%S)))/(2*Phase484.radialBase S (i.val/S)))^(2*(i.val%S)) * (75*(S:ℝ))^2
+         else 1))) :
+    X/
       comparisonScale R S ≤ enderUpperB R S S rho n/comparisonScale R S-124820/1000000 := by
   have hSn : 0 < S := by omega
   have hRn : 0 < R := by omega
   have hs : (0 : Real) < S := by exact_mod_cast hSn
   have hr : (0 : Real) < R := by exact_mod_cast hRn
   have hscale := comparisonScale_pos R S hRn hSn
-  have hu := Phase515.corrected_sum R S rho Q D hD (by omega) hS hrho (by omega) hcard hbound
   have hc : 0 < Q.card := by omega
   -- Squaring the jet bound adds twice log (75 S) to an active row.
   -- Charging it to every row gives a simpler uniform upper estimate.
@@ -395,7 +400,7 @@ theorem normalized_gram_upper (Q : Finset (Int × Int)) (D R S rho : Nat) (n : R
     unfold comparisonScale
     nlinarith only [mul_le_mul_of_nonneg_right h28 (show 0 ≤ (R:ℝ)*S by positivity),
       show 0 ≤ (R:ℝ)^2*S by positivity]
-  have hcomp : Real.log ((integerRectangularTraceGram Q D S R S).det : Real) ≤
+  have hcomp : X ≤
       (∑ i : Fin (R*S), Real.log (2*n*S*rowSquareBound rho S (i.val/S) (i.val%S))) +
       (∑ _i : Fin (R*S), (S:ℝ)/5000) -
       ∑ i : Fin (R*S), (credit S (i.val/S) (i.val%S) + bonus S (i.val/S) (i.val%S) + terminal S (i.val/S) (i.val%S)) := by
@@ -504,13 +509,24 @@ theorem normalized_gram_upper (Q : Finset (Int × Int)) (D R S rho : Nat) (n : R
        factQuadratic S*(∑ r ∈ Finset.range R,invSqActive rho S r)) := by
     unfold comparisonScale
     nlinarith only [hscaled]
-  have hlog : Real.log ((integerRectangularTraceGram Q D S R S).det : Real) ≤
+  have hlog : X ≤
       enderUpperB R S S rho n-(124820/1000000 : Real)*comparisonScale R S := by
     unfold comparisonScale at hpen' gain extra tail hcost ⊢
     linarith only [hcomp,hcost,extra,tail,gain,hrow,hbase,hpen']
   have hh := div_le_div_of_nonneg_right hlog hscale.le
   rw [sub_div,mul_div_assoc,div_self hscale.ne',mul_one] at hh
   exact hh
+
+theorem normalized_gram_upper (Q : Finset (Int × Int)) (D R S rho : Nat) (n : Real)
+    (hD : 0 < D) (hS : 7800000 ≤ S) (hR : 28*S ≤ R)
+    (hK : (R : Real) ≤ (28000004/1000000 : Real)*S)
+    (hrho : 1000 ≤ rho) (hrhoS : 64*rho ≤ 17*S) (hrhoR : rho < R)
+    (hcard : 2*(R-1)+(S-1) < Q.card) (hnpos : 0 < n)
+    (hn : (Q.card : Real) ≤ n) (hbound : ∀ q ∈ Q, ‖pairEval D q‖ ≤ rho) :
+    Real.log ((integerRectangularTraceGram Q D S R S).det : Real)/
+      comparisonScale R S ≤ enderUpperB R S S rho n/comparisonScale R S-124820/1000000 := by
+  exact normalized_of_corrected_sum Q R S rho n hS hR hK hrho hrhoS hrhoR hcard hnpos hn _
+    (corrected_sum R S rho Q D hD (by omega) hS hrho (by omega) hcard hbound)
 
 end
 end TenthDiscriminant.Phase515
