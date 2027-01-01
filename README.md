@@ -20,7 +20,7 @@
 
 ## 00 / The question that remains
 
-**Phase 519 · research branch only.** A [70-height argument](research/phase519/README.md) bounds the narrower shell by 1,374 points and raises the lower bound on mean off-diagonal energy per row from 23 to 30. The exhaustive scan peaked at 1,282. [Lean verified](https://github.com/Dojo-1/tenth-discriminant/actions/runs/53146155671) the ellipse inequality assuming the shell bound. The field cutoff is unchanged.
+**Phase 520 · research branch only.** The [shell proof](research/phase520/README.md) counts the retained points of the Phase 519 ellipse directly. The integer cross-check gives 1,374 slots. Lean verification is pending. The field cutoff is unchanged.
 
 Can arithmetic force an integer determinant to be **larger** than geometry allows?
 
